@@ -408,11 +408,11 @@ async function buildAndDownloadPDF() {
             <div class="section-title">Editorial Roles</div>
             <div class="entry-row avoid-break">
                 <div class="entry-date">Current</div>
-                <div class="entry-content"><div class="entry-title">Associate Editor — Proceedings of the Institution of Civil Engineers - Transport</div><div class="entry-inst">International journal · Scopus Expanded</div><div class="entry-desc"><a href="https://www.emerald.com/jtran" target="_blank" rel="noopener noreferrer">Journal website</a></div></div>
+                <div class="entry-content"><div class="entry-title">Associate Editor — Proceedings of the Institution of Civil Engineers - Transport</div><div class="entry-inst">International journal · SCI Expanded</div><div class="entry-desc"><a href="https://www.emerald.com/jtran" target="_blank" rel="noopener noreferrer">Journal website</a></div></div>
             </div>
             <div class="entry-row avoid-break">
                 <div class="entry-date">Current</div>
-                <div class="entry-content"><div class="entry-title">Associate Editor — Samsun Aviation and Aeronautical Research Journal</div><div class="entry-inst">Local journal · DergiPark</div><div class="entry-desc"><a href="https://dergipark.org.tr/en/pub/saarj" target="_blank" rel="noopener noreferrer">Journal website</a></div></div>
+                <div class="entry-content"><div class="entry-title">Associate Editor — Samsun Aviation and Aeronautical Research Journal</div><div class="entry-inst">International journal · DergiPark</div><div class="entry-desc"><a href="https://dergipark.org.tr/en/pub/saarj" target="_blank" rel="noopener noreferrer">Journal website</a></div></div>
             </div>
 
             <!-- JOURNAL PUBLICATIONS -->
