@@ -404,6 +404,17 @@ async function buildAndDownloadPDF() {
             <div class="entry-row"><div class="entry-date">Oct 2025 – Aug 2026</div><div class="entry-content"><div class="entry-title">Vice Dean</div><div class="entry-inst">Özdemir Bayraktar Faculty of Aeronautics & Astronautics</div></div></div>
             <div class="entry-row"><div class="entry-date">2023 – 2025</div><div class="entry-content"><div class="entry-title">Head of Department</div><div class="entry-inst">Aircraft Maintenance & Repair Dept., Samsun University</div></div></div>
 
+            <!-- EDITORIAL ROLES -->
+            <div class="section-title">Editorial Roles</div>
+            <div class="entry-row avoid-break">
+                <div class="entry-date">Current</div>
+                <div class="entry-content"><div class="entry-title">Associate Editor — Proceedings of the Institution of Civil Engineers - Transport</div><div class="entry-inst">International journal · Scopus Expanded</div><div class="entry-desc"><a href="https://www.emerald.com/jtran" target="_blank" rel="noopener noreferrer">Journal website</a></div></div>
+            </div>
+            <div class="entry-row avoid-break">
+                <div class="entry-date">Current</div>
+                <div class="entry-content"><div class="entry-title">Associate Editor — Samsun Aviation and Aeronautical Research Journal</div><div class="entry-inst">Local journal · DergiPark</div><div class="entry-desc"><a href="https://dergipark.org.tr/en/pub/saarj" target="_blank" rel="noopener noreferrer">Journal website</a></div></div>
+            </div>
+
             <!-- JOURNAL PUBLICATIONS -->
             <div class="section-title">Journal Publications</div>
             <div class="pub-legend avoid-break"><span class="selected-star">&#9733;</span> indicates selected works</div>
