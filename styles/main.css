@@ -1266,8 +1266,8 @@ section {
 
 .bio-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 360px;
-    gap: 36px;
+    grid-template-columns: minmax(0, 1fr) 430px;
+    gap: 28px;
     align-items: start;
     margin-top: 6px;
 }
@@ -1293,12 +1293,14 @@ section {
     font-size: 1rem;
     font-weight: 700;
     color: var(--text);
+    white-space: nowrap;
 }
 
 .bio-fact span {
     font-size: 0.875rem;
     font-weight: 400;
     color: var(--text-muted);
+    white-space: nowrap;
 }
 
 .bio-more {
