@@ -1266,8 +1266,8 @@ section {
 
 .bio-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 290px;
-    gap: 48px;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: 36px;
     align-items: start;
     margin-top: 6px;
 }
@@ -1278,7 +1278,7 @@ section {
     display: flex;
     flex-direction: column;
     gap: 18px;
-    padding-left: 28px;
+    padding-left: 24px;
     border-left: 1px solid var(--border);
 }
 
