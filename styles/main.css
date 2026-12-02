@@ -1298,7 +1298,7 @@ section {
     color: var(--text);
 }
 
-.bio-fact span:last-child {
+.bio-fact strong + span {
     font-size: 0.86rem;
     color: var(--text-muted);
 }
