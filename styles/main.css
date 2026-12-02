@@ -1288,18 +1288,16 @@ section {
     gap: 3px;
 }
 
-.bio-fact .label {
-    margin-bottom: 3px;
-    color: var(--text-dim);
-}
-
-.bio-fact strong {
-    font-size: 0.98rem;
+.bio-fact h3 {
+    margin: 0 0 3px;
+    font-size: 1rem;
+    font-weight: 700;
     color: var(--text);
 }
 
-.bio-fact strong + span {
-    font-size: 0.86rem;
+.bio-fact span {
+    font-size: 0.875rem;
+    font-weight: 400;
     color: var(--text-muted);
 }
 
