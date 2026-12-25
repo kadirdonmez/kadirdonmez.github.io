@@ -23,7 +23,7 @@
             document.documentElement.setAttribute('data-theme', theme);
         })();
     </script>
-    <link rel="stylesheet" href="../../styles/main.css?v=11">
+    <link rel="stylesheet" href="../../styles/main.css?v=12">
     <link rel="stylesheet" href="../../styles/reviews.css">
 </head>
 
@@ -58,7 +58,7 @@
                     <div><dt>Open</dt><dd>1 / 15 weeks</dd></div>
                     <div><dt>Level</dt><dd>Undergraduate</dd></div>
                     <div><dt>Since</dt><dd>2022</dd></div>
-                    <div><dt>Materials</dt><dd>Turkish</dd></div>
+                    <div><dt>Materials</dt><dd>TR / EN</dd></div>
                 </dl>
                 <figure class="course-trailer">
                     <figcaption>
@@ -76,16 +76,19 @@
 
         <section class="course-weeks-section">
             <div class="container">
-                <p class="course-note">Each week is a self-contained interactive page that runs in the browser on a laptop, tablet or phone. Pages are in Turkish; use the presentation view on the page to show it in class. Answers you enter stay in your own browser. New weeks open as the semester progresses. <a href="#accidents"><strong><u>Accident case studies</u> ↓</strong></a></p>
+                <p class="course-note">Choose Türkçe or English where both editions are available. Use presentation mode in class or work through the interactive exercises at your own pace. Your answers stay in your browser. New weeks open as the semester progresses. <a href="#accidents"><strong><u>Accident case studies</u> ↓</strong></a></p>
             <div class="week-group">
                 <h2 class="week-group-title"><span class="label">Weekly lecture pages</span><span class="week-group-range">Weeks 1–15</span></h2>
                 <div class="week-grid">
-                <a class="week-card" href="week-01.html">
+                <article class="week-card">
                     <span class="week-num"><span>Week 01</span></span>
                     <h3 lang="tr">Pitot-statik sistem</h3>
-                    <p lang="tr">Pitot-static system</p>
-                    <span class="week-open">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-                </a>
+                    <p lang="en">Pitot-static system</p>
+                    <div class="week-editions">
+                        <a href="week-01.html" lang="tr" hreflang="tr">Türkçe</a>
+                        <a href="week-01-en.html" hreflang="en">English</a>
+                    </div>
+                </article>
                 <div class="week-card is-locked" aria-disabled="true">
                     <span class="week-num"><span>Week 02</span></span>
                     <h3 lang="tr">Hava hızı göstergesi ve hız türleri</h3>
@@ -175,12 +178,15 @@
             <div class="week-group" id="accidents">
                 <h2 class="week-group-title"><span class="label">Accident case studies</span><span class="week-group-range">1 / 9 open</span></h2>
                 <div class="week-grid">
-                <a class="week-card is-special" href="accident-birgenair-301.html">
+                <article class="week-card is-special">
                     <span class="week-num"><span>Case 01</span></span>
                     <h3 lang="tr">Birgenair 301: tıkalı pitot ve çelişen uyarılar</h3>
                     <p lang="en">Birgenair Flight 301 · Boeing 757-200 · 6 February 1996</p>
-                    <span class="week-open">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-                </a>
+                    <div class="week-editions">
+                        <a href="accident-birgenair-301.html" lang="tr" hreflang="tr">Türkçe</a>
+                        <a href="accident-birgenair-301-en.html" hreflang="en">English</a>
+                    </div>
+                </article>
                 <div class="week-card is-special is-locked" aria-disabled="true">
                     <span class="week-num"><span>Case 02</span></span>
                     <h3 lang="tr">Northwest 6231: açılmayan pitot ısıtma</h3>

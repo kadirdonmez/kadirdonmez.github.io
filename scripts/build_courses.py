@@ -10,6 +10,7 @@ usage: python3 scripts/build_courses.py <dersler-folder> [site-repo]
 * copies each course's weekly HTML pages (unchanged) to courses/<slug>/week-NN.html;
   when a week has several files (e.g. "week 3.html" and "week 3 (1).html")
   the most recently modified one is used
+* publishes the listed English editions alongside their originals only while open
 * writes a course page courses/<slug>/index.html in the site design
 * rewrites the Courses section of index.html
 
@@ -85,13 +86,17 @@ COURSES = [
         "native": "Uçuş Gösterge Sistemleri",
         "level": "Undergraduate · UUM-421",
         "status": "Ongoing",
-        "facts": ["Since 2022", "3 hrs / week", "Materials in Turkish"],
+        "facts": ["Since 2022", "3 hrs / week", "Turkish & English"],
         "lede": ("How the instruments in a cockpit work: from the pitot-static system and the standard atmosphere "
                  "to gyroscopic instruments, the magnetic compass, the air data computer, and AHRS/IRS. Each week is "
                  "an interactive page with a hands-on lab, a self-test, a glossary and sources."),
-        "meta": [("Open", "{open}"), ("Level", "Undergraduate"), ("Since", "2022"), ("Materials", "Turkish")],
+        "meta": [("Open", "{open}"), ("Level", "Undergraduate"), ("Since", "2022"), ("Materials", "TR / EN")],
         "pages_lang": "tr",
         "weeks_src": ("AEROSPACE INSTRUMENTS/2027/*.html", r"\(Hafta (\d+)\)"),
+        "english_editions": {
+            "week-01.html": "AEROSPACE INSTRUMENTS/2027/English/Pitot-static system - Week 1.html",
+            "accident-birgenair-301.html": "AEROSPACE INSTRUMENTS/2027/English/Birgenair 301 - Accident case study.html",
+        },
         "week_label": "Week",
         "extras_title": "Accident case studies",
         "extras_key": "open_accidents",
@@ -117,7 +122,10 @@ COURSES = [
                  "and a word bank. The course builds from B1 to C1."),
         "meta": [("Open", "{open}"), ("Level", "B1 → C1"), ("Starts", "2027"), ("Language", "English")],
         "pages_lang": "en",
-        "weeks_src": ("İŞ HAYATI İÇİN İNGİLİZCE/Aviation reader week *.html", r"week (\d+)\b"),
+        "weeks_src": ("İŞ HAYATI İÇİN İNGİLİZCE/Aviation reader week *.html", r"week (\d+)(?: \(\d+\))?\.html$"),
+        "english_editions": {
+            "week-01.html": "İŞ HAYATI İÇİN İNGİLİZCE/Aviation reader week 1 (English edition).html",
+        },
         "week_label": "Week",
         "levels": [("B1", 1, 5), ("B2", 6, 10), ("C1", 11, 15)],
         "midterm": ("İŞ HAYATI İÇİN İNGİLİZCE/Aviation reader midterm review*.html", "midterm-review.html", 8),
@@ -126,6 +134,7 @@ COURSES = [
         "slug": "optimization",
         "title_html": "Optimization Techniques <i>in Engineering</i>",
         "title": "Optimization Techniques in Engineering",
+        "trailer": {"width": 1920, "height": 1080, "duration": "1:03"},
         "native": "Mühendislikte Optimizasyon Teknikleri",
         "level": "Graduate",
         "status": "Ongoing",
@@ -246,6 +255,13 @@ for c in COURSES:
         c["open_count"], c["total_count"] = c["extras_open"], len(c["extra_items"])
     # only open pages stay in the site; locked or moved pages are removed
     keep = {w["file"] for w in c["weeks"] if w["open"]} | {i["file"] for i in c["extra_items"] if i["open"]}
+    for item in c["weeks"] + c["extra_items"]:
+        edition = c.get("english_editions", {}).get(item["file"])
+        if item["open"] and edition:
+            target = item["file"].removesuffix(".html") + "-en.html"
+            shutil.copyfile(os.path.join(SRC, edition), os.path.join(out_dir, target))
+            item["english_file"] = target
+            keep.add(target)
     keep.add("index.html")
     if c.get("midterm_item") and c["midterm_item"]["open"]:
         keep.add(c["midterm_item"]["file"])
@@ -280,12 +296,34 @@ with open(os.path.join(REPO, "index.html"), encoding="utf-8", newline="") as fh:
     INDEX_RAW = fh.read()
 CRLF = "\r\n" in INDEX_RAW
 FAVICON = re.search(r'<link rel="icon"[^>]*>', INDEX_RAW).group(0)
-CSS_VERSION = "11"
+CSS_VERSION = "12"
+
+
+def edition_labels(c):
+    return ("Türkçe", "English") if c["pages_lang"] == "tr" else ("With Turkish help", "English only")
+
+
+def edition_card(c, item, tag, level=""):
+    original, english = edition_labels(c)
+    lang = c["pages_lang"]
+    special = " is-special" if "kind" in item else ""
+    summary = item["sub"].split(" Read, listen,")[0]
+    return f'''                <article class="week-card{special}">
+                    <span class="week-num"><span>{esc(tag)}</span>{level}</span>
+                    <h3 lang="{lang}">{esc(item["title"])}</h3>
+                    <p lang="en">{esc(summary)}</p>
+                    <div class="week-editions">
+                        <a href="{item["file"]}" lang="{lang}" hreflang="{lang}">{original}</a>
+                        <a href="{item["english_file"]}" hreflang="en">{english}</a>
+                    </div>
+                </article>'''
 
 
 def week_card(c, w):
     lang = c["pages_lang"]
     level = f'<span class="week-level">{w["level"]}</span>' if w.get("level") else ""
+    if w.get("english_file"):
+        return edition_card(c, w, f'{c["week_label"]} {w["n"]:02d}', level)
     if not w["open"]:
         return f'''                <div class="week-card is-locked" aria-disabled="true">
                     <span class="week-num"><span>{esc(c["week_label"])} {w["n"]:02d}</span>{level}</span>
@@ -302,6 +340,8 @@ def week_card(c, w):
 
 
 def special_card(c, item, tag):
+    if item.get("english_file"):
+        return edition_card(c, item, tag)
     lang = c["pages_lang"] if tag != "Reading" else "tr"
     sub_lang = c.get("extras_sub_lang", lang)
     if not item["open"]:
@@ -363,15 +403,18 @@ def course_page(c):
     if not c["weeks"]:
         note = ("Each reading is a self-contained page that runs in the browser on a laptop, tablet or phone. "
                 "The readings are in Turkish. Further readings open during the semester.")
+    elif c["slug"] == "aerospace-instruments":
+        note = ("Choose Türkçe or English where both editions are available. Use presentation mode in class "
+                "or work through the interactive exercises at your own pace. Your answers stay in your browser. "
+                "New weeks open as the semester progresses.")
     elif c["pages_lang"] == "tr":
         note = ("Each week is a self-contained interactive page that runs in the browser on a laptop, tablet or phone. "
                 "Pages are in Turkish; use the presentation view on the page to show it in class. Answers you enter "
                 "stay in your own browser. New weeks open as the semester progresses.")
     else:
-        note = ("Each week is a self-contained interactive page: click a word for its meaning, a sentence for its "
-                "Turkish translation, listen to the readings and check your answers. Use <b>Sunum modu</b> to show "
-                "a page in class. Your answers and scores stay in your own browser. New weeks open as the semester "
-                "progresses.")
+        note = ("Choose <b>With Turkish help</b> for Turkish translations or <b>English only</b> where available. "
+                "Listen to the readings, click a word for its meaning and check your answers. Your answers and "
+                "scores stay in your browser. New weeks open as the semester progresses.")
     if c["weeks"] and c["extra_items"]:
         note += ' <a href="#accidents"><strong><u>Accident case studies</u> ↓</strong></a>'
     title = esc(c["title"])
@@ -490,11 +533,22 @@ for c in COURSES:
 # ------------------------------------------------------------------ homepage section
 
 
+def edition_list_item(c, item, number, topic):
+    original, english = edition_labels(c)
+    base = f'courses/{c["slug"]}/'
+    return (f'                            <li class="topic-editions"><span class="wk">{number}</span>'
+            f'<div>{esc(topic)}<div class="week-editions">'
+            f'<a href="{base}{item["file"]}" lang="{c["pages_lang"]}">{original}</a>'
+            f'<a href="{base}{item["english_file"]}">{english}</a></div></div></li>')
+
+
 def week_list_item(c, w, label_attr):
     shown = w["sub"] if c["slug"] == "aerospace-instruments" else (
         w["sub"] if c["slug"] == "optimization" else w["title"])
     lang = "en" if c["slug"] in ("aerospace-instruments", "business-english") else "tr"
     tip = w["title"] if c["slug"] != "business-english" else w["sub"]
+    if w.get("english_file"):
+        return edition_list_item(c, w, f'{w["n"]:02d}', shown)
     if not w["open"]:
         return (f'                            <li><span class="is-locked" title="Opens later">'
                 f'<span class="wk">{w["n"]:02d}</span><span lang="{lang}">{esc(shown)}</span>{LOCK}</span></li>')
@@ -517,7 +571,9 @@ def course_card(c):
     extras = []
     prefix = "C" if c["weeks"] else "R"
     for i, item in enumerate(c["extra_items"], start=1):
-        if item["open"]:
+        if item.get("english_file"):
+            extras.append(edition_list_item(c, item, f"{prefix}{i}", item["sub"]))
+        elif item["open"]:
             extras.append(f'                            <li><a href="courses/{c["slug"]}/{item["file"]}">'
                           f'<span class="wk">{prefix}{i}</span><span lang="tr">{esc(item["title"])}</span></a></li>')
         else:
