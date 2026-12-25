@@ -138,13 +138,16 @@ COURSES = [
         "native": "Mühendislikte Optimizasyon Teknikleri",
         "level": "Graduate",
         "status": "Ongoing",
-        "facts": ["Since 2022", "3 hrs / week", "Materials in Turkish"],
+        "facts": ["Since 2022", "3 hrs / week", "Turkish & English"],
         "lede": ("Operations research from first principles: modelling, linear programming, the simplex method, "
                  "integer and scheduling models, then optimisation in Python with Pyomo for linear, integer, "
                  "nonlinear and mixed-integer problems. Every week opens with a hands-on puzzle."),
-        "meta": [("Open", "{open}"), ("Level", "Graduate"), ("Since", "2022"), ("Materials", "Turkish")],
+        "meta": [("Open", "{open}"), ("Level", "Graduate"), ("Since", "2022"), ("Materials", "TR / EN")],
         "pages_lang": "tr",
         "weeks_src": ("MÜHENDİSLİKTE OPTİMİZASYON TEKNİKLERİ/2027/Haftalık sayfalar/Hafta_*.html", r"Hafta_(\d+)"),
+        "english_editions": {
+            "week-01.html": "MÜHENDİSLİKTE OPTİMİZASYON TEKNİKLERİ/2027/Haftalık sayfalar/Week_01.html",
+        },
         "week_label": "Week",
         "strip_prefix": r"^\d+\.\s*hafta:\s*",
     },
@@ -261,6 +264,9 @@ for c in COURSES:
             target = item["file"].removesuffix(".html") + "-en.html"
             shutil.copyfile(os.path.join(SRC, edition), os.path.join(out_dir, target))
             item["english_file"] = target
+            if c["slug"] == "optimization":
+                _, subtitle = head_info(os.path.join(out_dir, target))
+                item["sub"] = re.sub(r"^Week \d+:\s*", "", subtitle, flags=re.I)
             keep.add(target)
     keep.add("index.html")
     if c.get("midterm_item") and c["midterm_item"]["open"]:
@@ -403,7 +409,7 @@ def course_page(c):
     if not c["weeks"]:
         note = ("Each reading is a self-contained page that runs in the browser on a laptop, tablet or phone. "
                 "The readings are in Turkish. Further readings open during the semester.")
-    elif c["slug"] == "aerospace-instruments":
+    elif c["pages_lang"] == "tr" and c.get("english_editions"):
         note = ("Choose Türkçe or English where both editions are available. Use presentation mode in class "
                 "or work through the interactive exercises at your own pace. Your answers stay in your browser. "
                 "New weeks open as the semester progresses.")
