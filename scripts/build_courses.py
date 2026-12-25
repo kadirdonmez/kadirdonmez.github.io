@@ -128,13 +128,13 @@ COURSES = [
         "title": "Advanced Optimization Techniques",
         "native": "Aeronautical and Aerospace Engineering · PhD programme",
         "level": "PhD",
-        "status": "New",
+        "status": "From 2027",
         "status_new": True,
-        "facts": ["Doctoral course", "Materials in Turkish"],
+        "facts": ["Starts 2027", "3 hrs / week", "Materials in Turkish"],
         "lede": ("Doctoral course in the Aeronautical and Aerospace Engineering programme. The course readings follow "
                  "the classic papers behind the methods in Hillier & Lieberman and Winston, and the real-world "
                  "applications that show what these models achieved in practice."),
-        "meta": [("Level", "PhD"), ("Open", "{open}"), ("Materials", "Turkish"), ("Status", "New")],
+        "meta": [("Open", "{open}"), ("Level", "PhD"), ("Starts", "2027"), ("Materials", "Turkish")],
         "pages_lang": "tr",
         "extras_title": "Course readings",
         "extras_note": "Reading pages for the doctoral course (in Turkish).",
