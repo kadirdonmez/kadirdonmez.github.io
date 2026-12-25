@@ -81,6 +81,7 @@ COURSES = [
         "slug": "aerospace-instruments",
         "title_html": "Aerospace <i>Instruments</i>",
         "title": "Aerospace Instruments",
+        "trailer": {"width": 1080, "height": 1350, "duration": "1:00"},
         "native": "Uçuş Gösterge Sistemleri",
         "level": "Undergraduate · UUM-421",
         "status": "Ongoing",
@@ -105,6 +106,7 @@ COURSES = [
         "slug": "business-english",
         "title_html": "Business English <i>for Aviation</i>",
         "title": "Business English for Aviation",
+        "trailer": {"width": 1080, "height": 1080, "duration": "0:56"},
         "native": "İş Hayatı İçin İngilizce (Havacılık)",
         "level": "Undergraduate",
         "status": "From 2027",
@@ -278,7 +280,7 @@ with open(os.path.join(REPO, "index.html"), encoding="utf-8", newline="") as fh:
     INDEX_RAW = fh.read()
 CRLF = "\r\n" in INDEX_RAW
 FAVICON = re.search(r'<link rel="icon"[^>]*>', INDEX_RAW).group(0)
-CSS_VERSION = "10"
+CSS_VERSION = "11"
 
 
 def week_card(c, w):
@@ -373,6 +375,21 @@ def course_page(c):
     if c["weeks"] and c["extra_items"]:
         note += ' <a href="#accidents"><strong><u>Accident case studies</u> ↓</strong></a>'
     title = esc(c["title"])
+    trailer = c.get("trailer")
+    video = ""
+    if trailer:
+        video = f'''
+                <figure class="course-trailer">
+                    <figcaption>
+                        <span class="label">Course trailer</span>
+                        <span>{trailer["duration"]}</span>
+                    </figcaption>
+                    <video controls playsinline preload="none" poster="trailer.jpg"
+                        width="{trailer["width"]}" height="{trailer["height"]}"
+                        aria-label="{title} course trailer" src="trailer.mp4">
+                        <a href="trailer.mp4">Watch the {title} course trailer</a>
+                    </video>
+                </figure>'''
     return f'''<!DOCTYPE html>
 <html lang="en" data-theme="dark">
 
@@ -431,7 +448,7 @@ def course_page(c):
                 <p class="course-lede">{esc(c["lede"])}</p>
                 <dl class="course-meta-strip">
 {meta}
-                </dl>
+                </dl>{video}
             </div>
         </section>
 
