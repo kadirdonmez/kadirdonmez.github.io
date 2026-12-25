@@ -88,9 +88,9 @@ COURSES = [
     },
     {
         "slug": "business-english",
-        "title_html": "Business <i>English</i>",
-        "title": "Business English",
-        "native": "İş Hayatı İçin İngilizce · Business English for Aviation",
+        "title_html": "Business English <i>for Aviation</i>",
+        "title": "Business English for Aviation",
+        "native": "İş Hayatı İçin İngilizce (Havacılık)",
         "level": "Undergraduate",
         "status": "From 2027",
         "status_new": True,
