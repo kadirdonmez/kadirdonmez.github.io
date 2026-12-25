@@ -18,7 +18,8 @@ Which pages are open is set in data/courses.json:
   {"aerospace-instruments": {"open_weeks": 1, "open_accidents": 1}, ...}
 Accident case studies unlock independently, in the order listed in Kazalar.
 Only open pages are copied into the site; locked weeks appear as "locked" cards
-(title only, no link) and their files are not published at all.
+(titles and summaries only, no link) and their files are not published at all.
+English text missing from the original week headings lives in data/weekly-topics-en.json.
 
 The styles for these pages live in styles/main.css ("Courses & course materials").
 """
@@ -194,6 +195,8 @@ def level_of(course, n):
 # ------------------------------------------------------------------ open / locked pages
 
 CONFIG_PATH = os.path.join(REPO, "data", "courses.json")
+with open(os.path.join(os.path.dirname(__file__), "..", "data", "weekly-topics-en.json"), encoding="utf-8") as fh:
+    TOPICS_EN = json.load(fh)
 DEFAULT_CONFIG = {
     "aerospace-instruments": {"open_weeks": 1, "open_accidents": 1},
     "business-english": {"open_weeks": 1, "midterm_open": False},
@@ -233,7 +236,16 @@ for c in COURSES:
         title, sub = head_info(src)
         if c.get("strip_prefix"):
             sub = re.sub(c["strip_prefix"], "", sub, flags=re.I)
+        if c["pages_lang"] == "en":
+            en_title, description = title, sub
+            if target in c.get("english_editions", {}):
+                description = sub.split(" Read, listen,")[0]
+        else:
+            topic = TOPICS_EN[c["slug"]][str(n)]
+            en_title = topic.get("title", sub)
+            description = topic["description"]
         c["weeks"].append({"n": n, "file": target, "title": title, "sub": sub, "level": level_of(c, n),
+                           "en_title": en_title, "description": description,
                            "open": is_open, "source": os.path.relpath(src, SRC)})
     c["extra_items"] = []
     for i, (src_rel, target, kind) in enumerate(c.get("extras", []), start=1):
@@ -266,10 +278,7 @@ for c in COURSES:
             target = item["file"].removesuffix(".html") + "-en.html"
             shutil.copyfile(os.path.join(SRC, edition), os.path.join(out_dir, target))
             item["english_file"] = target
-            if c["slug"] == "optimization":
-                _, subtitle = head_info(os.path.join(out_dir, target))
-                item["sub"] = re.sub(r"^Week \d+:\s*", "", subtitle, flags=re.I)
-            elif item.get("kind") == "Reading":
+            if item.get("kind") == "Reading":
                 item["sub"], _ = head_info(os.path.join(out_dir, target))
             keep.add(target)
     keep.add("index.html")
@@ -306,22 +315,34 @@ with open(os.path.join(REPO, "index.html"), encoding="utf-8", newline="") as fh:
     INDEX_RAW = fh.read()
 CRLF = "\r\n" in INDEX_RAW
 FAVICON = re.search(r'<link rel="icon"[^>]*>', INDEX_RAW).group(0)
-CSS_VERSION = "12"
+CSS_VERSION = "13"
 
 
 def edition_labels(c):
     return ("Türkçe", "English") if c["pages_lang"] == "tr" else ("With Turkish help", "English only")
 
 
+def card_text(c, item):
+    lang = c["pages_lang"]
+    lines = [f'<h3 lang="{lang}">{esc(item["title"])}</h3>']
+    if "n" not in item:
+        lines.append(f'<p lang="en">{esc(item["sub"])}</p>')
+    else:
+        if lang == "tr":
+            if item["sub"] != item["en_title"]:
+                lines.append(f'<p class="week-subject" lang="tr">{esc(item["sub"])}</p>')
+            lines.append(f'<h4 lang="en">{esc(item["en_title"])}</h4>')
+        lines.append(f'<p class="week-description" lang="en">{esc(item["description"])}</p>')
+    return "\n                    ".join(lines)
+
+
 def edition_card(c, item, tag, level=""):
     original, english = edition_labels(c)
     lang = c["pages_lang"]
     special = " is-special" if "kind" in item else ""
-    summary = item["sub"].split(" Read, listen,")[0]
     return f'''                <article class="week-card{special}">
                     <span class="week-num"><span>{esc(tag)}</span>{level}</span>
-                    <h3 lang="{lang}">{esc(item["title"])}</h3>
-                    <p lang="en">{esc(summary)}</p>
+                    {card_text(c, item)}
                     <div class="week-editions">
                         <a href="{item["file"]}" lang="{lang}" hreflang="{lang}">{original}</a>
                         <a href="{item["english_file"]}" hreflang="en">{english}</a>
@@ -330,21 +351,18 @@ def edition_card(c, item, tag, level=""):
 
 
 def week_card(c, w):
-    lang = c["pages_lang"]
     level = f'<span class="week-level">{w["level"]}</span>' if w.get("level") else ""
     if w.get("english_file"):
         return edition_card(c, w, f'{c["week_label"]} {w["n"]:02d}', level)
     if not w["open"]:
         return f'''                <div class="week-card is-locked" aria-disabled="true">
                     <span class="week-num"><span>{esc(c["week_label"])} {w["n"]:02d}</span>{level}</span>
-                    <h3 lang="{lang}">{esc(w["title"])}</h3>
-                    <p lang="{lang}">{esc(w["sub"])}</p>
+                    {card_text(c, w)}
                     <span class="week-open">{LOCK} Opens later</span>
                 </div>'''
     return f'''                <a class="week-card" href="{w["file"]}">
                     <span class="week-num"><span>{esc(c["week_label"])} {w["n"]:02d}</span>{level}</span>
-                    <h3 lang="{lang}">{esc(w["title"])}</h3>
-                    <p lang="{lang}">{esc(w["sub"])}</p>
+                    {card_text(c, w)}
                     <span class="week-open">Open {ARROW}</span>
                 </a>'''
 
@@ -544,33 +562,32 @@ for c in COURSES:
 # ------------------------------------------------------------------ homepage section
 
 
-def edition_list_item(c, item, number, topic):
+def edition_list_item(c, item, number, topic_html):
     original, english = edition_labels(c)
     base = f'courses/{c["slug"]}/'
     return (f'                            <li class="topic-editions"><span class="wk">{number}</span>'
-            f'<div>{esc(topic)}<div class="week-editions">'
+            f'<div>{topic_html}<div class="week-editions">'
             f'<a href="{base}{item["file"]}" lang="{c["pages_lang"]}">{original}</a>'
             f'<a href="{base}{item["english_file"]}">{english}</a></div></div></li>')
 
 
-def week_list_item(c, w, label_attr):
-    shown = w["sub"] if c["slug"] == "aerospace-instruments" else (
-        w["sub"] if c["slug"] == "optimization" else w["title"])
-    lang = "en" if c["slug"] in ("aerospace-instruments", "business-english") else "tr"
-    tip = w["title"] if c["slug"] != "business-english" else w["sub"]
+def week_list_item(c, w):
+    original = f'<span lang="tr">{esc(w["title"])}</span>' if c["pages_lang"] == "tr" else ""
+    topic = (f'<span class="week-topic">{original}<strong lang="en">{esc(w["en_title"])}</strong>'
+             f'<span lang="en">{esc(w["description"])}</span></span>')
     if w.get("english_file"):
-        return edition_list_item(c, w, f'{w["n"]:02d}', shown)
+        return edition_list_item(c, w, f'{w["n"]:02d}', topic)
     if not w["open"]:
         return (f'                            <li><span class="is-locked" title="Opens later">'
-                f'<span class="wk">{w["n"]:02d}</span><span lang="{lang}">{esc(shown)}</span>{LOCK}</span></li>')
-    return (f'                            <li><a href="courses/{c["slug"]}/{w["file"]}" title="{esc(tip)}">'
-            f'<span class="wk">{w["n"]:02d}</span><span lang="{lang}">{esc(shown)}</span></a></li>')
+                f'<span class="wk">{w["n"]:02d}</span>{topic}{LOCK}</span></li>')
+    return (f'                            <li><a href="courses/{c["slug"]}/{w["file"]}">'
+            f'<span class="wk">{w["n"]:02d}</span>{topic}</a></li>')
 
 
 def course_card(c):
     items = []
     for w in c["weeks"]:
-        items.append(week_list_item(c, w, ""))
+        items.append(week_list_item(c, w))
         mid = c.get("midterm_item")
         if mid and w["n"] == mid["after"]:
             if mid["open"]:
@@ -583,7 +600,7 @@ def course_card(c):
     prefix = "C" if c["weeks"] else "R"
     for i, item in enumerate(c["extra_items"], start=1):
         if item.get("english_file"):
-            extras.append(edition_list_item(c, item, f"{prefix}{i}", item["sub"]))
+            extras.append(edition_list_item(c, item, f"{prefix}{i}", esc(item["sub"])))
         elif item["open"]:
             extras.append(f'                            <li><a href="courses/{c["slug"]}/{item["file"]}">'
                           f'<span class="wk">{prefix}{i}</span><span lang="tr">{esc(item["title"])}</span></a></li>')

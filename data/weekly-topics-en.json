@@ -1,0 +1,111 @@
+{
+  "optimization": {
+    "1": {
+      "title": "The science of decision making",
+      "description": "Explore operations research by scheduling ten patrol teams. Turn hourly demand and shift lengths into an optimization model."
+    },
+    "2": {
+      "title": "Limited capacity, maximum profit",
+      "description": "Use linear programming to find the most profitable mix of two products when machine time and packing time are limited."
+    },
+    "3": {
+      "title": "How far can you go in the direction of the arrow?",
+      "description": "Move a flag to the edge of a feasible region. Use the graphical method to see how convexity and the objective affect the optimum."
+    },
+    "4": {
+      "title": "From corner to corner, all the way to the top",
+      "description": "Follow the simplex method from one vertex to the next. Use matrix operations and Gauss–Jordan elimination to work through each step."
+    },
+    "5": {
+      "title": "What goes in the backpack?",
+      "description": "Use binary variables and integer programming to choose the most valuable set of items that fits a 15 kg weight limit."
+    },
+    "6": {
+      "title": "Cover the week with the smallest team",
+      "description": "Schedule staff to meet daily demand, then model blending, production processes and product mix decisions."
+    },
+    "7": {
+      "title": "Ship to the islands at the lowest cost",
+      "description": "Choose routes from three ports to four islands. Explore transportation, assignment and inventory planning across multiple periods."
+    },
+    "8": {
+      "title": "Visit 13 cities and return to Samsun",
+      "description": "Find the shortest tour in a travelling salesman problem. Compare it with knapsack, wind turbine design and single-machine scheduling models."
+    },
+    "9": {
+      "title": "Make the right cut",
+      "description": "Decide which orders to accept and how much fabric to buy. Build compact production models that account for shifts and overtime."
+    },
+    "10": {
+      "title": "Across the river in 30 minutes",
+      "description": "Plan a crossing for five people with one boat. Explore how constraints shape maintenance schedules, project plans and Sudoku solutions."
+    },
+    "11": {
+      "title": "The robot does exactly what you write",
+      "description": "Debug a robot’s production plan in Python. See how Pyomo represents decision variables, objectives and constraints."
+    },
+    "12": {
+      "title": "Tables or chairs?",
+      "description": "Build a linear program in Pyomo to maximize furniture sales revenue with limited lumber, finishing time and carpentry hours."
+    },
+    "13": {
+      "title": "Which machines should we rent?",
+      "description": "Use integer models in Pyomo to decide which machines to rent and how much to produce when each rental carries a fixed cost."
+    },
+    "14": {
+      "title": "Six plates, the smallest box",
+      "description": "Pack six plates into a box with the shortest possible perimeter. Try different starting layouts to explore local optima in nonlinear Pyomo models."
+    },
+    "15": {
+      "title": "The lightest spring for a jumping platform",
+      "description": "Choose a wire size and coil count for a lightweight spring. Combine discrete choices and nonlinear constraints in a mixed-integer nonlinear model."
+    }
+  },
+  "aerospace-instruments": {
+    "1": {
+      "description": "Trace pressure from the pitot tube and static port to the airspeed indicator, altimeter and vertical speed indicator. Explore how blockages affect their readings."
+    },
+    "2": {
+      "description": "See how a pressure difference moves the needle. Compare indicated, calibrated and true airspeed, then interpret the coloured arcs on the dial."
+    },
+    "3": {
+      "description": "Explore how temperature, pressure and density change with altitude in the standard atmosphere and why instruments use it as a reference."
+    },
+    "4": {
+      "description": "Follow the motion of the aneroid capsules and gears as the altimeter converts static pressure into an altitude reading."
+    },
+    "5": {
+      "description": "Compare QNH, QFE and standard pressure settings. See how changing the reference changes what the altimeter displays."
+    },
+    "6": {
+      "description": "Compare indicated, true, absolute, pressure and density altitude for the same aircraft. Explore how temperature affects density altitude."
+    },
+    "7": {
+      "description": "See how a calibrated leak creates a pressure difference that reveals the rate of climb or descent and explains the instrument’s lag."
+    },
+    "8": {
+      "description": "Trace how the compass aligns with Earth’s magnetic field and explore why its readings can shift during turns and acceleration."
+    },
+    "9": {
+      "description": "Explore gyroscopic rigidity and precession, then see how the attitude indicator displays pitch and bank relative to the horizon."
+    },
+    "10": {
+      "description": "Compare a directional gyro with a remote compass. Explore heading drift and how magnetic sensing helps correct it."
+    },
+    "11": {
+      "description": "Read the turn coordinator and the ball together to distinguish a coordinated turn from a slip or a skid."
+    },
+    "12": {
+      "description": "Compare a bimetallic thermometer with a total air temperature probe, then see how a vane senses the angle of attack."
+    },
+    "13": {
+      "description": "Follow a radio signal to the ground and back. Compare the height it measures above terrain with the altitude shown by a barometric altimeter."
+    },
+    "14": {
+      "description": "Relate Mach number to the local speed of sound. Explore how an air data computer uses pressure and temperature measurements."
+    },
+    "15": {
+      "description": "Compare how an attitude and heading reference system tracks aircraft orientation and how an inertial reference system also estimates velocity and position."
+    }
+  }
+}

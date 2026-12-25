@@ -3188,6 +3188,27 @@ p.institution-text {
     color: var(--accent);
 }
 
+.week-topic {
+    display: grid;
+    gap: 4px;
+    color: var(--text-muted);
+    overflow-wrap: anywhere;
+}
+
+.week-topic strong {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.week-topic > span[lang="en"] {
+    font-size: 0.82rem;
+    line-height: 1.55;
+}
+
+.course-weeks li:has(.week-topic) + li {
+    border-top: 1px solid var(--border);
+}
+
 .course-actions {
     display: flex;
     flex-wrap: wrap;
@@ -3636,8 +3657,23 @@ p.institution-text {
     color: var(--text-muted);
 }
 
-.week-card.is-locked p {
+.week-card.is-locked.is-special p {
     color: var(--text-dim);
+}
+
+.week-card h4 {
+    margin: 4px 0 0;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font: 600 0.98rem/1.4 var(--font-sans);
+    color: var(--text);
+}
+
+.week-card .week-subject,
+.week-card .week-description {
+    display: block;
+    overflow: visible;
+    color: var(--text-muted);
 }
 
 .week-card.is-locked .week-num,
