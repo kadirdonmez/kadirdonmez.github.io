@@ -376,6 +376,7 @@ def course_page(c):
         }})();
     </script>
     <link rel="stylesheet" href="../../styles/main.css?v={CSS_VERSION}">
+    <link rel="stylesheet" href="../../styles/reviews.css">
 </head>
 
 <body class="course-page">
@@ -415,6 +416,7 @@ def course_page(c):
             <div class="container">
                 <p class="course-note">{note}</p>
 {chr(10).join(blocks)}
+                <section class="course-reviews" data-course="{esc(c['slug'])}" aria-labelledby="reviews-title" hidden></section>
             </div>
         </section>
     </main>
@@ -434,6 +436,7 @@ def course_page(c):
     </footer>
 
     <script src="../../js/course.js"></script>
+    <script src="../../js/reviews.js"></script>
 </body>
 
 </html>
