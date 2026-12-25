@@ -159,14 +159,16 @@ COURSES = [
         "level": "PhD",
         "status": "From 2027",
         "status_new": True,
-        "facts": ["Starts 2027", "3 hrs / week", "Materials in Turkish"],
+        "facts": ["Starts 2027", "3 hrs / week", "Turkish & English"],
         "lede": ("Doctoral course in the Aeronautical and Aerospace Engineering programme. The course readings follow "
                  "the classic papers behind the methods in Hillier & Lieberman and Winston, and the real-world "
                  "applications that show what these models achieved in practice."),
-        "meta": [("Open", "{open}"), ("Level", "PhD"), ("Starts", "2027"), ("Materials", "Turkish")],
+        "meta": [("Open", "{open}"), ("Level", "PhD"), ("Starts", "2027"), ("Materials", "TR / EN")],
         "pages_lang": "tr",
         "extras_title": "Course readings",
-        "extras_note": "Reading pages for the doctoral course (in Turkish).",
+        "english_editions": {
+            "reading-classic-papers.html": "MÜHENDİSLİKTE OPTİMİZASYON TEKNİKLERİ/2027/Doktora okumaları/Classic_Papers.html",
+        },
         "extras": [
             ("MÜHENDİSLİKTE OPTİMİZASYON TEKNİKLERİ/2027/Doktora okumaları/Klasik_Makaleler.html",
              "reading-classic-papers.html", "Reading"),
@@ -267,6 +269,8 @@ for c in COURSES:
             if c["slug"] == "optimization":
                 _, subtitle = head_info(os.path.join(out_dir, target))
                 item["sub"] = re.sub(r"^Week \d+:\s*", "", subtitle, flags=re.I)
+            elif item.get("kind") == "Reading":
+                item["sub"], _ = head_info(os.path.join(out_dir, target))
             keep.add(target)
     keep.add("index.html")
     if c.get("midterm_item") and c["midterm_item"]["open"]:
@@ -407,8 +411,9 @@ def course_page(c):
     meta = "\n".join(f'                    <div><dt>{esc(k)}</dt><dd>{esc(v.replace("{open}", opened))}</dd></div>'
                      for k, v in c["meta"])
     if not c["weeks"]:
-        note = ("Each reading is a self-contained page that runs in the browser on a laptop, tablet or phone. "
-                "The readings are in Turkish. Further readings open during the semester.")
+        note = ("Choose Türkçe or English to explore the stories behind 18 classic papers. "
+                "Select a volume on the bookshelf to read its story and find the original reference. "
+                "Further readings open during the semester.")
     elif c["pages_lang"] == "tr" and c.get("english_editions"):
         note = ("Choose Türkçe or English where both editions are available. Use presentation mode in class "
                 "or work through the interactive exercises at your own pace. Your answers stay in your browser. "
