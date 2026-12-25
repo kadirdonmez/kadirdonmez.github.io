@@ -14,7 +14,8 @@ usage: python3 scripts/build_courses.py <dersler-folder> [site-repo]
 * rewrites the Courses section of index.html
 
 Which pages are open is set in data/courses.json:
-  {"aerospace-instruments": {"open_weeks": 1}, "business-english": {"open_weeks": 1, "midterm_open": false}, ...}
+  {"aerospace-instruments": {"open_weeks": 1, "open_accidents": 1}, ...}
+Accident case studies unlock independently, in the order listed in Kazalar.
 Only open pages are copied into the site; locked weeks appear as "locked" cards
 (title only, no link) and their files are not published at all.
 
@@ -69,6 +70,12 @@ def collect(pattern, number_re):
 
 # ------------------------------------------------------------------ courses
 
+# Keep the order from the teaching plan in Kazalar, regardless of filename or mtime.
+ACCIDENTS = [
+    "Birgenair 301", "Northwest 6231", "Aeroperu 603", "American Airlines 1572",
+    "Varig 254", "Korean Air Cargo 8509", "Air France 447", "XL Airways Germany 888T", "THY 1951",
+]
+
 COURSES = [
     {
         "slug": "aerospace-instruments",
@@ -85,6 +92,14 @@ COURSES = [
         "pages_lang": "tr",
         "weeks_src": ("AEROSPACE INSTRUMENTS/2027/*.html", r"\(Hafta (\d+)\)"),
         "week_label": "Week",
+        "extras_title": "Accident case studies",
+        "extras_key": "open_accidents",
+        "extras_sub_lang": "en",
+        "extras": [
+            (f"AEROSPACE INSTRUMENTS/2027/Kazalar/{name} (Kaza incelemesi).html",
+             f"accident-{name.lower().replace(' ', '-')}.html", f"Case {i:02d}")
+            for i, name in enumerate(ACCIDENTS, 1)
+        ],
     },
     {
         "slug": "business-english",
@@ -164,7 +179,7 @@ def level_of(course, n):
 
 CONFIG_PATH = os.path.join(REPO, "data", "courses.json")
 DEFAULT_CONFIG = {
-    "aerospace-instruments": {"open_weeks": 1},
+    "aerospace-instruments": {"open_weeks": 1, "open_accidents": 1},
     "business-english": {"open_weeks": 1, "midterm_open": False},
     "optimization": {"open_weeks": 1},
     "advanced-optimization": {"open_readings": 1},
@@ -184,7 +199,7 @@ else:
 for c in COURSES:
     cfg = CONFIG.get(c["slug"], {})
     open_weeks = int(cfg.get("open_weeks", 0))
-    open_readings = int(cfg.get("open_readings", 0))
+    open_extras = int(cfg.get(c.get("extras_key", "open_readings"), 0))
     out_dir = os.path.join(REPO, "courses", c["slug"])
     os.makedirs(out_dir, exist_ok=True)
     weeks = {}
@@ -207,7 +222,7 @@ for c in COURSES:
     c["extra_items"] = []
     for i, (src_rel, target, kind) in enumerate(c.get("extras", []), start=1):
         src = os.path.join(SRC, src_rel)
-        is_open = i <= open_readings
+        is_open = i <= open_extras
         if is_open:
             shutil.copyfile(src, os.path.join(out_dir, target))
         title, sub = head_info(src)
@@ -222,10 +237,11 @@ for c in COURSES:
         title, sub = head_info(src)
         c["midterm_item"] = {"file": target, "title": title, "sub": sub, "after": after, "open": is_open,
                              "source": os.path.relpath(src, SRC)}
+    c["extras_open"] = sum(item["open"] for item in c["extra_items"])
     if c["weeks"]:
         c["open_count"], c["total_count"] = sum(w["open"] for w in c["weeks"]), len(c["weeks"])
     else:
-        c["open_count"], c["total_count"] = sum(i["open"] for i in c["extra_items"]), len(c["extra_items"])
+        c["open_count"], c["total_count"] = c["extras_open"], len(c["extra_items"])
     # only open pages stay in the site; locked or moved pages are removed
     keep = {w["file"] for w in c["weeks"] if w["open"]} | {i["file"] for i in c["extra_items"] if i["open"]}
     keep.add("index.html")
@@ -285,17 +301,18 @@ def week_card(c, w):
 
 def special_card(c, item, tag):
     lang = c["pages_lang"] if tag != "Reading" else "tr"
+    sub_lang = c.get("extras_sub_lang", lang)
     if not item["open"]:
         return f'''                <div class="week-card is-special is-locked" aria-disabled="true">
                     <span class="week-num"><span>{esc(tag)}</span></span>
                     <h3 lang="{lang}">{esc(item["title"])}</h3>
-                    <p lang="{lang}">{esc(item["sub"])}</p>
+                    <p lang="{sub_lang}">{esc(item["sub"])}</p>
                     <span class="week-open">{LOCK} Opens later</span>
                 </div>'''
     return f'''                <a class="week-card is-special" href="{item["file"]}">
                     <span class="week-num"><span>{esc(tag)}</span></span>
                     <h3 lang="{lang}">{esc(item["title"])}</h3>
-                    <p lang="{lang}">{esc(item["sub"])}</p>
+                    <p lang="{sub_lang}">{esc(item["sub"])}</p>
                     <span class="week-open">Open {ARROW}</span>
                 </a>'''
 
@@ -327,14 +344,18 @@ def course_page(c):
             </div>''')
     if c.get("extra_items"):
         cards = "\n".join(special_card(c, item, item["kind"]) for item in c["extra_items"])
-        blocks.append(f'''            <div class="week-group">
-                <h2 class="week-group-title"><span class="label">{esc(c["extras_title"])}</span><span class="week-group-range">{esc(c["extras_note"])}</span></h2>
+        group_id = ' id="accidents"' if c["weeks"] else ""
+        group_note = c.get("extras_note", f'{c["extras_open"]} / {len(c["extra_items"])} open')
+        blocks.append(f'''            <div class="week-group"{group_id}>
+                <h2 class="week-group-title"><span class="label">{esc(c["extras_title"])}</span><span class="week-group-range">{esc(group_note)}</span></h2>
                 <div class="week-grid">
 {cards}
                 </div>
             </div>''')
 
     opened = f'{c["open_count"]} / {c["total_count"]}'
+    if c["weeks"] and c["extra_items"]:
+        opened += " weeks"
     meta = "\n".join(f'                    <div><dt>{esc(k)}</dt><dd>{esc(v.replace("{open}", opened))}</dd></div>'
                      for k, v in c["meta"])
     if not c["weeks"]:
@@ -349,6 +370,8 @@ def course_page(c):
                 "Turkish translation, listen to the readings and check your answers. Use <b>Sunum modu</b> to show "
                 "a page in class. Your answers and scores stay in your own browser. New weeks open as the semester "
                 "progresses.")
+    if c["weeks"] and c["extra_items"]:
+        note += ' <a href="#accidents"><strong><u>Accident case studies</u> ↓</strong></a>'
     title = esc(c["title"])
     return f'''<!DOCTYPE html>
 <html lang="en" data-theme="dark">
@@ -474,17 +497,28 @@ def course_card(c):
             else:
                 items.append(f'                            <li><span class="is-locked" title="Opens later">'
                              f'<span class="wk">MT</span><span>Midterm review</span>{LOCK}</span></li>')
-    for i, item in enumerate(c.get("extra_items", []), start=1):
+    extras = []
+    prefix = "C" if c["weeks"] else "R"
+    for i, item in enumerate(c["extra_items"], start=1):
         if item["open"]:
-            items.append(f'                            <li><a href="courses/{c["slug"]}/{item["file"]}">'
-                         f'<span class="wk">R{i}</span><span lang="tr">{esc(item["title"])}</span></a></li>')
+            extras.append(f'                            <li><a href="courses/{c["slug"]}/{item["file"]}">'
+                          f'<span class="wk">{prefix}{i}</span><span lang="tr">{esc(item["title"])}</span></a></li>')
         else:
-            items.append(f'                            <li><span class="is-locked" title="Opens later">'
-                         f'<span class="wk">R{i}</span><span lang="tr">{esc(item["title"])}</span>{LOCK}</span></li>')
+            extras.append(f'                            <li><span class="is-locked" title="Opens later">'
+                          f'<span class="wk">{prefix}{i}</span><span lang="tr">{esc(item["title"])}</span>{LOCK}</span></li>')
     facts = "".join(f"<li>{esc(f)}</li>" for f in c["facts"])
     unit = "weeks" if c["weeks"] else "readings"
     facts = f'<li><strong>{c["open_count"]}</strong> / {c["total_count"]} {unit} open</li>' + facts
-    summary = "Weekly topics" if c["weeks"] else "Readings"
+    groups = [("Weekly topics", items)] if c["weeks"] else []
+    if extras:
+        summary = f'{c["extras_title"]} · {c["extras_open"]} / {len(extras)} open' if c["weeks"] else "Readings"
+        groups.append((summary, extras))
+    details = "\n".join(f'''                    <details class="course-weeks">
+                        <summary>{esc(summary)}</summary>
+                        <ol>
+{chr(10).join(entries)}
+                        </ol>
+                    </details>''' for summary, entries in groups)
     status_cls = "course-status is-new" if c.get("status_new") else "course-status"
     return f'''                <article class="bento-card course-card" id="course-{c["slug"]}">
                     <div class="course-card-top">
@@ -495,12 +529,7 @@ def course_card(c):
                     <p class="course-native">{esc(c["native"])}</p>
                     <p>{esc(c["lede"])}</p>
                     <ul class="course-facts">{facts}</ul>
-                    <details class="course-weeks">
-                        <summary>{summary}</summary>
-                        <ol>
-{chr(10).join(items)}
-                        </ol>
-                    </details>
+{details}
                     <div class="course-actions">
                         <a class="btn primary" href="courses/{c["slug"]}/">Course materials {ARROW}</a>
                     </div>
@@ -549,4 +578,4 @@ for c in COURSES:
     if c.get("midterm_item"):
         print(f'  MT  {"open  " if c["midterm_item"]["open"] else "locked"}  {c["midterm_item"]["title"][:52]:52}')
     for item in c.get("extra_items", []):
-        print(f'  R   {"open  " if item["open"] else "locked"}  {item["title"][:52]:52}  <- {item["source"]}')
+        print(f'  {item["kind"]}  {"open  " if item["open"] else "locked"}  {item["title"][:52]:52}  <- {item["source"]}')

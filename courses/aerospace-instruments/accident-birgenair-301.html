@@ -1,0 +1,1746 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Birgenair 301 (Kaza incelemesi)</title>
+<meta name="claude:search" content="Birgenair 301 kaza incelemesi tıkalı pitot tüpü eşek arısı hava hızı göstergesi stick shaker Boeing 757 Puerto Plata 1996">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111417);--ink:light-dark(#15191d,#e6e9ec);--mut:light-dark(#59626b,#9ca6af);--soft:light-dark(#f2f4f6,#1a1e22);--line:light-dark(#dde2e7,#2b3137);--panel:#1d2125;--panel2:#272c31;--pit:light-dark(#0a7d55,#3ccf94);--sta:light-dark(#1c5fc4,#62a0ff);--red:light-dark(#d1222a,#ff5a5f);--warn:light-dark(#a86400,#f5b041);--ok:light-dark(#0a7d55,#3ccf94)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,'Segoe UI',Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Barlow Semi Condensed',Barlow,Arial,sans-serif;line-height:1.08;margin:0 0 .5em}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:600}h3{font-size:21px;font-weight:600}
+p{margin:0 0 .9em}a{color:var(--sta)}:not(svg)>svg{max-width:100%;height:auto;display:block}
+button,input,select{font:inherit;color:inherit}
+.band{padding-block:clamp(32px,5vw,64px);padding-inline:max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.muted{color:var(--mut)}.small{font-size:14px}.scroll{overflow-x:auto}
+.term{all:unset;cursor:pointer;border-bottom:2px dotted currentColor;color:inherit;font-weight:500}.term:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--sta);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* top bar, hero */
+.top{display:flex;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;align-items:center;background:#14171a;color:#d7dce1;padding:10px max(5vw,16px);font-size:14px}.top b{color:#fff;font-weight:600}
+.hero{background:radial-gradient(120% 90% at 80% 20%,#2c3238 0,#1b1f23 55%,#121518 100%);color:#eef1f3}
+.hero .wrap{display:grid;gap:clamp(20px,4vw,48px);grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center}
+.hero h1{font-size:clamp(38px,5.4vw,60px);font-weight:700;margin-bottom:.25em}
+.hero .wk{font-size:17px;color:#9fb3c4;margin:0 0 10px;font-weight:600}.hero .en{color:#aeb8c1;font-size:20px;margin-bottom:18px}
+.hero .lead{font-size:18px;color:#d5dbe0;max-width:56ch}
+.hero figure{margin:0}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.toc .scroll{display:flex;gap:4px;padding:6px max(5vw,16px);max-width:1340px;margin:0 auto;scrollbar-width:thin}
+nav.toc a{flex:none;text-decoration:none;color:var(--mut);padding:9px 12px;border-radius:8px;font-size:15px;white-space:nowrap}nav.toc a:hover{background:var(--soft);color:var(--ink)}
+@media(max-width:900px){nav.toc{position:static}}
+
+/* "this week" */
+.week{display:grid;gap:32px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:860px){.week{grid-template-columns:minmax(0,1fr)}}
+.outc{list-style:none;padding:0;margin:0;display:grid;gap:10px}.outc li{padding:12px 14px 12px 46px;background:var(--soft);border-radius:10px;position:relative}
+.outc li::before{content:counter(o);counter-increment:o;position:absolute;left:12px;top:11px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:14px;display:grid;place-items:center;font-weight:600}.outc{counter-reset:o}
+.order{list-style:none;padding:0;margin:0;border-left:3px solid var(--line)}.order li{padding:6px 0 6px 18px;position:relative}.order li::before{content:"";position:absolute;left:-7px;top:15px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:3px solid var(--sta)}
+.order a{color:var(--ink);text-decoration:none;font-weight:500}.order a:hover{text-decoration:underline}.order span{color:var(--mut);font-size:14px;margin-left:6px}
+
+/* topic sections */
+.alt{background:var(--soft)}
+.topic .head{display:flex;gap:4px 14px;flex-wrap:wrap;align-items:baseline;margin-bottom:6px}.topic .sl{color:var(--mut);font-size:14px}
+.cols{display:grid;gap:clamp(20px,3vw,40px);grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:start}
+.cols.wide{grid-template-columns:minmax(0,1fr)}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
+.txt{max-width:68ch}.txt ul{padding-left:1.2em;margin:0 0 1em}.txt li{margin-bottom:.35em}
+.fig{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:clamp(10px,2vw,18px)}
+.fig figcaption{font-size:14px;color:var(--mut);margin-top:8px}
+.fig+.fig{margin-top:16px}
+.key{display:inline-block;font-family:'Barlow Semi Condensed',sans-serif;font-weight:600;font-size:clamp(22px,3vw,30px);padding:6px 16px;border-radius:10px;background:var(--panel);color:#fff;margin:4px 0 14px}
+.key .p{color:#7fe0b4}.key .s{color:#8fbaff}
+.note{border-left:4px solid var(--warn);background:color-mix(in srgb,var(--warn) 9%,transparent);padding:10px 14px;border-radius:0 10px 10px 0;font-size:15.5px;margin:0 0 1em}
+.pill{display:inline-flex;gap:6px;flex-wrap:wrap}.pill button,.seg button{min-height:44px;padding:8px 14px;border:1px solid var(--line);background:var(--bg);border-radius:999px;cursor:pointer}
+.pill button[aria-pressed=true],.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ctl{display:grid;gap:6px;margin:10px 0}.ctl label{display:flex;justify-content:space-between;gap:10px;font-size:15px}.ctl output{font-variant-numeric:tabular-nums;font-weight:600}
+input[type=range]{width:100%;height:44px;accent-color:var(--sta);margin:0}
+.readout{display:flex;flex-wrap:wrap;gap:8px 18px;font-variant-numeric:tabular-nums}.readout b{font-size:22px;font-family:'Barlow Semi Condensed',sans-serif}
+table.t{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}.t th,.t td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:center}.t th:first-child,.t td:first-child{text-align:left}.t thead th{background:var(--soft)}
+.t td.hl{background:color-mix(in srgb,var(--sta) 18%,transparent);font-weight:600}
+
+/* lab */
+.lab{background:#15181b;color:#e7ebee}
+.lab h2{color:#fff}.lab .muted{color:#9aa6b1}
+.labgrid{display:grid;gap:18px 24px;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-areas:"p c" "w c" "s c";grid-template-rows:auto auto 1fr;align-items:start}
+.lp{grid-area:p}.lc{grid-area:c;display:grid;gap:12px}.lw{grid-area:w}.ls{grid-area:s;display:grid;gap:12px}
+@media(max-width:980px){.labgrid{grid-template-columns:minmax(0,1fr);grid-template-areas:"p" "c" "w" "s"}.lp{position:sticky;top:0;z-index:6}}
+.brow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.sl2{display:flex;justify-content:space-between;font-size:13px;color:#9aa6b1;margin:-4px 0 8px}
+.labintro{max-width:80ch}.lab .th{margin-top:32px;color:#fff}
+.gauges figcaption b{color:#fff;font-variant-numeric:tabular-nums;display:block;font-size:16px}
+.panel{background:linear-gradient(#2a2f34,#202428);border-radius:18px;padding:clamp(10px,2vw,18px);box-shadow:inset 0 1px 0 #3c4247,0 10px 30px #0006}
+.gauges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,1.5vw,14px)}
+.gauges figure{margin:0;text-align:center}.gauges figcaption{font-size:14px;color:#b9c3cc;margin-top:4px}
+.box{background:#1e2226;border:1px solid #30363c;border-radius:14px;padding:14px 16px}
+.box h3{font-size:18px;color:#fff;margin-bottom:8px}
+.lab .ctl label{color:#cfd6dc}.lab input[type=range]{accent-color:#6fb0ff}
+.sw{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer;padding:4px 0;font-size:15.5px}
+.sw input{appearance:none;width:46px;height:26px;border-radius:13px;background:#3a4148;position:relative;flex:none;cursor:pointer;transition:background .2s}
+.sw input::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#dfe4e8;transition:transform .2s}
+.sw input:checked{background:#d1222a}.sw input:checked::after{transform:translateX(20px)}.sw input.g:checked{background:#1f9d63}
+.lab .seg button{background:#22272c;border-color:#3a4148;color:#dde3e8}.lab .seg button[aria-pressed=true]{background:#e7ebee;color:#111}
+.why{background:#0f1215;border:1px solid #2d3a47;border-radius:14px;padding:14px 16px;min-height:120px}
+.why h3{color:#9cc8ff;font-size:17px}
+.why p{margin:0 0 .6em;font-size:16px}
+.vals{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}.vals td,.vals th{padding:5px 6px;border-bottom:1px solid #2c3238;text-align:right}.vals th{color:#9aa6b1;font-weight:500}.vals td:first-child,.vals th:first-child{text-align:left}
+.vals .bad{color:#ff8a8f;font-weight:600}
+.tasks{display:grid;gap:12px}
+.task{background:#1e2226;border:1px solid #30363c;border-radius:14px;padding:14px 16px}.task.ok{border-color:#1f9d63}
+.task h3{font-size:18px;color:#fff;display:flex;gap:8px;align-items:center}.task .st{font-size:13px;font-weight:600;padding:2px 8px;border-radius:999px;background:#3a4148;color:#dfe4e8}.task.ok .st{background:#1f9d63;color:#fff}
+.task ol{margin:0 0 8px;padding-left:1.2em;font-size:15.5px}
+.task .opts{grid-template-columns:minmax(0,1fr)}
+.btn{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:500}
+.lab .btn{background:#2a3036;border-color:#3d454c;color:#e7ebee}
+
+/* quiz */
+.qhead{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-bottom:18px}
+#qscore{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:17px}#qscore b{font-size:26px;font-family:'Barlow Semi Condensed',sans-serif}
+#qscore .bar{width:160px;height:8px;background:var(--line);border-radius:4px;overflow:hidden;display:inline-block}#qscore .bar i{display:block;height:100%;background:var(--ok)}
+#quizlist{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr))}
+.q{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--bg)}
+.qmeta{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--mut);margin-bottom:6px}.qt{font-weight:600}.qt.gauge{color:var(--sta)}.qt.diag{color:var(--red)}
+.q h3{font-size:19px;font-family:Barlow,sans-serif;font-weight:600;line-height:1.35}
+.qg{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,170px));gap:10px;margin:6px 0 12px;justify-content:start}.qg figure{margin:0;text-align:center}.qg figcaption{font-size:13.5px;color:var(--mut)}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;min-height:44px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--soft);cursor:pointer;line-height:1.35}
+.opt:hover:not(:disabled){border-color:var(--ink)}.opt:disabled{cursor:default}
+.opt.right{background:color-mix(in srgb,var(--ok) 16%,transparent);border-color:var(--ok);font-weight:600}
+.opt.wrong{background:color-mix(in srgb,var(--red) 14%,transparent);border-color:var(--red)}
+.fb p{margin:12px 0 8px;font-size:16px}.fb .ok{color:var(--ok)}.fb .no{color:var(--red)}
+.again,.reset{background:none;border:0;color:var(--sta);cursor:pointer;text-decoration:underline;padding:8px 0;min-height:44px}
+.reset.armed{color:var(--red);font-weight:600}
+.lab .again{color:#8fbaff}
+
+/* flashcards */
+#cards{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 12px;scrollbar-width:thin}#cards>.card{flex:0 0 min(290px,80%);scroll-snap-align:start}
+.cardnav{display:flex;gap:8px;justify-content:flex-end;margin-bottom:10px}
+.card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
+.card.known{border-color:var(--ok)}
+.flip{all:unset;cursor:pointer;display:grid;min-height:150px;padding:16px;flex:1}
+.flip>span{grid-area:1/1;display:flex;flex-direction:column;gap:6px;justify-content:center;transition:opacity .25s}
+.flip .front b{font-size:21px;font-family:'Barlow Semi Condensed',sans-serif;font-weight:600}.flip small{color:var(--mut);font-size:13px}
+.flip .back{opacity:0;font-size:15px}.flip .back b{font-size:20px;color:var(--sta)}
+.card.on .front{opacity:0}.card.on .back{opacity:1}
+.kn{border:0;border-top:1px solid var(--line);background:var(--soft);min-height:44px;cursor:pointer;font-size:14.5px}
+.card.known .kn{color:var(--ok);font-weight:600}
+
+/* teacher notes, sources, footer */
+details.tn{border:1px solid var(--line);border-radius:14px;padding:0 16px;background:var(--bg)}
+details.tn summary{cursor:pointer;padding:16px 0;font-weight:600;font-size:19px;min-height:44px}
+.flow{display:grid;gap:6px;margin:0 0 16px}.flow .r{display:grid;grid-template-columns:64px minmax(0,1fr) minmax(0,auto);gap:12px;padding:8px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.flow .m{font-weight:600;font-variant-numeric:tabular-nums}.flow .s{color:var(--mut);font-size:14px;text-align:right}
+@media(max-width:560px){.flow .r{grid-template-columns:52px minmax(0,1fr)}.flow .s{grid-column:2;text-align:left}}
+.src{padding-left:1.2em}.src li{margin-bottom:.5em;overflow-wrap:anywhere}
+footer{background:#14171a;color:#c9d0d6;font-size:15px}footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px}footer b{color:#fff}
+
+/* term pop-up */
+#termpop{position:absolute;z-index:50;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:14px 16px 10px;box-shadow:0 12px 32px #0004;font-size:15.5px}
+#termpop .tt{margin-bottom:6px;padding-right:28px}#termpop .tt span{color:var(--sta);font-style:italic}#termpop .en{color:var(--mut);font-style:italic}
+#termpop .x{position:absolute;right:6px;top:4px;width:40px;height:40px;border:0;background:none;font-size:24px;cursor:pointer;color:var(--mut)}
+
+/* shared drawing classes */
+:root{--dyn:light-dark(#c15a00,#ffa64d)}
+.f-ink{fill:var(--ink)}.f-mut{fill:var(--mut)}.f-pit{fill:var(--pit)}.f-sta{fill:var(--sta)}.f-red{fill:var(--red)}.f-dyn{fill:var(--dyn)}.f-bg{fill:var(--bg)}.f-soft{fill:var(--soft)}.f-line{fill:var(--line)}
+.s-ink{stroke:var(--ink)}.s-mut{stroke:var(--mut)}.s-pit{stroke:var(--pit)}.s-sta{stroke:var(--sta)}.s-red{stroke:var(--red)}.s-dyn{stroke:var(--dyn)}.s-line{stroke:var(--line)}.s-bg{stroke:var(--bg)}
+.f-pit-t{color:var(--pit)}.f-sta-t{color:var(--sta)}.f-dyn-t{color:var(--dyn)}
+.fig svg text{font-family:'Barlow Semi Condensed',Barlow,Arial,sans-serif}
+.fig svg text:not([class]):not([fill]){fill:var(--ink)}
+.ac{fill:var(--mut);color:var(--mut);--win:var(--bg)}
+.minw{min-width:520px}
+.netcap{font-size:15.5px;margin:10px 0 0;min-height:2.6em}
+.pill+svg,.pill+.six,.pill+.scroll,.seg+svg,.seg+.ctl{margin-top:12px}
+.bars{display:grid;gap:8px;margin:6px 0 4px}.bar{display:grid;grid-template-columns:56px minmax(0,1fr) 80px;gap:10px;align-items:center;font-variant-numeric:tabular-nums}.bar i{height:18px;background:var(--dyn);border-radius:4px}.bar b{text-align:right}
+.readout span{display:flex;flex-direction:column;font-size:14px;color:var(--mut)}.readout span b{color:var(--ink)}.f-sta-t,.f-dyn-t,.f-pit-t{font-weight:600}
+@keyframes aoablink{0%,49%{opacity:1}50%,100%{opacity:.25}}
+.lab .opt{background:#262b30;border-color:#3d454c;color:#e7ebee}.lab .opt:hover:not(:disabled){border-color:#c9d1d8}.lab .opt.right{background:color-mix(in srgb,#1f9d63 28%,#1e2226);border-color:#1f9d63}.lab .opt.wrong{background:color-mix(in srgb,#d1222a 24%,#1e2226);border-color:#d1222a}
+
+/* sunum modu */
+.pres-open{min-height:34px;padding:5px 14px;border-radius:999px;border:1px solid #3d454c;background:#262b30;color:#fff;cursor:pointer;font-size:14px;font-weight:600}
+.pres-open:hover{background:#323940}
+@media(max-width:760px){.pres-open{display:none}}
+html.pres{scroll-behavior:auto}
+html.pres body{overflow:hidden}
+html.pres header.top,html.pres nav.toc,html.pres footer,html.pres body>section.band:not(.pres-cur){display:none}
+html.pres body>section.band.pres-cur{position:fixed;inset:0 0 52px 0;z-index:30;display:flex;flex-direction:column;overflow:hidden;padding:clamp(12px,3vh,36px) clamp(16px,3.5vw,56px)}
+html.pres body>section.band.pres-cur:not(.hero):not(.lab):not(.alt){background:var(--bg)}
+html.pres .pres-cur>.wrap{margin-block:auto;width:100%}
+html.pres .pres-cur.pres-scroll{overflow-y:auto}
+html.pres .pres-cur.pres-scroll>.wrap{margin-block:0}
+html.pres #termpop{position:fixed;z-index:60}
+.pres-bar{position:fixed;left:0;right:0;bottom:0;height:52px;z-index:40;display:flex;align-items:center;gap:8px;padding:0 12px;background:#14171a;color:#d7dce1;font-size:15px;border-top:1px solid #2b3137}
+.pres-bar button{min-width:44px;height:40px;padding:0 12px;border-radius:8px;border:1px solid #3d454c;background:#22272c;color:#e7ebee;cursor:pointer;font-size:15px}
+.pres-bar .pb-prev,.pres-bar .pb-next{font-size:22px;line-height:1}
+.pres-bar button:disabled{opacity:.35;cursor:default}
+.pres-bar .pb-info{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:55vw}
+.pres-bar .pb-sp{flex:1}
+.pres-bar .pb-keys{color:#8a96a1;font-size:13px;white-space:nowrap}
+@media(max-width:900px){.pres-bar .pb-keys{display:none}}
+.pres-bar .pb-prog{position:absolute;left:0;top:-1px;height:3px;width:0;background:#62a0ff;transition:width .2s}
+html.pres #lab.pres-cur .labintro{display:none}
+html.pres #lab.pres-cur>.wrap{height:100%;display:flex;flex-direction:column;margin-block:0}
+html.pres #lab.pres-cur .labgrid,html.pres #lab.pres-cur .cp{flex:1 1 auto;min-height:0;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-areas:"p x" "w x";grid-template-rows:auto 1fr;align-items:start}
+html.pres #lab.pres-cur .cp{grid-template-areas:"p x";grid-template-rows:1fr}
+html.pres #lab.pres-cur .lp{position:static}
+html.pres .pres-side{grid-area:x;align-self:stretch;contain:size;overflow-y:auto;display:grid;gap:12px;align-content:start;padding-right:6px;scrollbar-width:thin}
+html.pres .pres-side .th{margin-top:8px}
+html.pres #lab.pres-cur .cp{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
+html.pres #lab.pres-cur .cp-gauges{grid-template-columns:repeat(4,minmax(0,1fr))}
+html.pres .pres-side>*{grid-area:auto;margin-top:0}
+
+/* ---------- kaza incelemesi sayfaları ---------- */
+.facts{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 14px}
+.facts li{border-left:3px solid var(--line);padding:2px 0 2px 10px;font-size:15px;line-height:1.3}
+.facts span{display:block;color:var(--mut);font-size:13px}.facts b{font-weight:600}
+.cp{display:grid;gap:16px 22px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-areas:"p t" "c c" "d d" "s s";align-items:start}
+.cp-p{grid-area:p}.cp-tr{grid-area:t}.cp-ctl{grid-area:c}.cp-dec{grid-area:d}.cp-sum{grid-area:s}
+@media(max-width:980px){.cp{grid-template-columns:minmax(0,1fr);grid-template-areas:"p" "c" "d" "t" "s"}}
+.cp-gauges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,1.4vw,12px)}
+@media(max-width:520px){.cp-gauges{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cp-gauges figure{margin:0;text-align:center;min-width:0}.cp-gauges figure>div,.cp-gauges figure>svg{display:block;width:100%;max-width:220px;margin:0 auto}
+.cp-gauges figcaption{font-size:13.5px;color:#b9c3cc;margin-top:3px;line-height:1.3}.cp-gauges figcaption b{color:#fff;font-variant-numeric:tabular-nums;display:block;font-size:15px}
+.sb{font-style:normal;font-size:11px;font-weight:600;padding:1px 7px;border-radius:999px;margin-left:4px;vertical-align:1px;color:#fff;white-space:nowrap}
+.sb.rapor{background:#1d7f52}.sb.hesap{background:#2c64a8}.sb.tahmini{background:#7a6326}.sb.faa{background:#5b4a99}
+.cp-ann{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.an{font:600 12.5px/1 'Barlow Semi Condensed',Arial,sans-serif;letter-spacing:.03em;padding:7px 9px;border-radius:6px;background:#22272c;color:#5f6a74;border:1px solid #353c43}
+.an.on{background:#3d1316;color:#ff6166;border-color:#ff6166;box-shadow:0 0 12px #ff616655}
+.an.amber.on{background:#3a2a0e;color:#ffb21f;border-color:#ffb21f;box-shadow:0 0 10px #ffb21f44}
+.playing .an.on:not(.amber){animation:anb 1s steps(2) infinite}@keyframes anb{50%{opacity:.45}}
+@media(prefers-reduced-motion:reduce){.playing .an.on{animation:none}}
+.cp-mode{margin-top:10px;font:600 14px/1.3 'Barlow Semi Condensed',Arial,sans-serif;color:#57d98f;min-height:1.3em;letter-spacing:.02em}
+.cp-tr{display:grid;gap:12px}
+.cp-list{max-height:330px;overflow-y:auto;border:1px solid #2d3a47;border-radius:12px;background:#0f1215;padding:6px 8px;scroll-behavior:smooth}
+.cp-tr h3,.cp-sum h3{color:#fff;font-size:17px;margin:0 0 6px}
+.cp-tr ol{list-style:none;margin:0;padding:0}
+.cp-tr li{display:grid;grid-template-columns:66px 96px minmax(0,1fr);gap:2px 8px;padding:6px 4px;border-bottom:1px solid #20262c;font-size:15px;line-height:1.35}
+.cp-tr li.now{background:#1b2633;border-radius:6px}
+.cp-tr .ct{color:#7f8b96;font-variant-numeric:tabular-nums;font-size:13px;padding-top:1px}.cp-tr .cw{font-weight:600;color:#9cc8ff;font-size:13.5px}
+.cp-tr .w-fo .cw{color:#8fe3b5}.cp-tr .w-p3 .cw,.cp-tr .w-fe .cw{color:#f1c27d}.cp-tr .w-sys .cw{color:#b0b8c0}.cp-tr .w-sys .cx{color:#c7ced5;font-style:italic}
+.cp-tr .w-gpws .cw,.cp-tr .w-gpws .cx{color:#ff7b7f;font-weight:600}.cp-tr .w-atc .cw{color:#c9a6ff}
+@media(max-width:520px){.cp-tr li{grid-template-columns:62px minmax(0,1fr)}.cp-tr .cx{grid-column:1/-1}}
+.cp-now p{margin:0 0 .5em;font-size:16px}.cp-end{color:#fff;font-weight:600}
+.cp-ctl{background:#1e2226;border:1px solid #30363c;border-radius:14px;padding:12px 14px;display:grid;gap:10px}
+.cp-row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.cp-clock{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;font-variant-numeric:tabular-nums}.cp-clock b{font-size:20px;color:#fff;font-family:'Barlow Semi Condensed',Arial,sans-serif}.cp-clock span{color:#9aa6b1;font-size:14px}
+.cp-track{position:relative;padding-bottom:12px}.cp-track input{width:100%;margin:0;accent-color:#6fb0ff}
+.cp-marks{position:absolute;left:8px;right:8px;bottom:0;height:10px;pointer-events:none}
+.mk{position:absolute;top:0;width:3px;height:10px;transform:translateX(-50%);border-radius:2px}.mk.w{background:#ff6166}.mk.w.a{background:#ffb21f}
+.mk.d{width:10px;height:10px;background:#6fb0ff;transform:translateX(-50%) rotate(45deg);border-radius:2px}
+.cp-ch{display:flex;flex-wrap:wrap;gap:6px}.cp-ch .btn{min-height:38px;padding:6px 12px;font-size:14.5px}
+.cp-dec{background:#13202c;border:2px solid #6fb0ff;border-radius:14px;padding:14px 16px}
+.cp-dq{font-size:17px;color:#fff;margin:0 0 10px}.cp-dq span{display:block;color:#8fc0ff;font-size:13.5px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;margin-bottom:4px}
+.cp-dfb{margin-top:10px}.cp-dfb p{margin:0 0 .6em}.cp-real{color:#f1c27d}
+.cp.ended .cp-p .cp-gauges{filter:grayscale(.7) brightness(.55);transition:filter .6s}
+.deciding .cp-p .cp-gauges{filter:brightness(.8)}
+.cp-sum ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.cp-sum li{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between;background:#1e2226;border:1px solid #30363c;border-radius:10px;padding:8px 12px}
+.cp-sum li>span{flex:1 1 260px}.cp-sum .st{font-style:normal;font-size:13px;font-weight:600;padding:2px 8px;border-radius:999px;background:#2a3036;color:#aab4bd}
+.cp-sum .st.ok{background:#1d5f42;color:#bff3d6}.cp-sum .st.no{background:#5a1f22;color:#ffc9cb}.cp-sum .btn{min-height:36px;padding:4px 12px;font-size:14px}
+.cp-legend{font-size:13.5px;color:#9aa6b1;margin:8px 0 0}
+.eprw svg text{font-family:'Barlow Semi Condensed',Arial,sans-serif}
+/* kaza zinciri */
+ol.chain{list-style:none;padding:0;margin:0;position:relative}
+ol.chain::before{content:"";position:absolute;left:15px;top:14px;bottom:14px;width:2px;background:var(--line)}
+ol.chain li{position:relative;padding-left:40px;margin:0 0 10px}
+.chain details{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:10px 14px}
+.chain summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;list-style:none}.chain summary::-webkit-details-marker{display:none}
+.chain summary b{font-weight:600;flex:1 1 220px}
+.chain .cn{position:absolute;left:3px;top:10px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:var(--ink);color:var(--bg)}
+.chain .cc{font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--soft);color:var(--mut)}
+.chain [data-cat=bakim] .cc{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.chain [data-cat=ekip] .cc{background:color-mix(in srgb,var(--sta) 16%,transparent);color:var(--sta)}
+.chain [data-cat=sistem] .cc{background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red)}
+.chain [data-cat=org] .cc{background:color-mix(in srgb,#8b5cf6 16%,transparent);color:light-dark(#6d28d9,#c4b5fd)}
+.chain [data-cat=atc] .cc,.chain [data-cat=cevre] .cc{background:color-mix(in srgb,var(--pit) 16%,transparent);color:var(--pit)}
+.chain details p{margin:.6em 0 0}.chain .fix{border-left:3px solid var(--ok);padding-left:10px;color:var(--ink)}
+.chain details[open]{box-shadow:0 4px 18px #0001}
+.kv{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:4px 14px;font-size:15.5px;margin:0}.kv dt{color:var(--mut)}.kv dd{margin:0;font-weight:500}
+.tagl{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0;padding:0;list-style:none}.tagl li{font-size:13.5px;padding:3px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line)}
+
+.cp-gauges figure.nd>div,.cp-gauges figure.nd>svg{opacity:.32;filter:grayscale(1)}
+.cp-gauges figure.w2{grid-column:span 2}.cp-gauges{grid-auto-flow:row dense}
+.sb.dokum{background:#2f5d8a;color:#fff}.sb.atc{background:#6b4fa0;color:#fff}.sb.fdr{background:#1f7a4d;color:#fff}.sb.cikarim{background:#8a5a1f;color:#fff}
+.chips{display:none}
+@media(max-width:640px){.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}.chips .chip{font:inherit;font-size:13.5px;padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:36px}.chips .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}}
+
+.s3g{display:grid;grid-template-columns:minmax(120px,170px) minmax(0,1fr);gap:12px;align-items:center;margin-top:8px}
+.s3g p{margin:0;font-size:15.5px}
+#arch [data-k].on rect{stroke-width:3.5}
+#arch [data-k]:focus-visible{outline:none}#arch [data-k]:focus-visible rect{stroke:var(--sta);stroke-width:3.5}
+@media(max-width:520px){.s3g{grid-template-columns:minmax(0,1fr)}.s3g>div{max-width:180px;margin:0 auto}}
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <symbol id="ac-side" viewBox="0 0 320 120">
+    <path d="M8 64h58v4H8z"/>
+    <path d="M14 70 20 18h22l20 39z"/>
+    <path d="M18 70 22 56 160 44 175 32 232 30 258 48 300 52Q314 60 300 70L296 76 250 84 170 86Z"/>
+    <path d="M158 30Q175 21 205 23L250 27Q212 34 158 33Z"/>
+    <path d="M210 33 196 82" stroke="currentColor" stroke-width="2.4" fill="none"/>
+    <path d="M180 37 229 36 247 48 182 50Z" fill="var(--win,#2b3640)"/>
+    <path d="M200 86 196 100M284 78l1 19" stroke="currentColor" stroke-width="3" fill="none"/>
+    <circle cx="196" cy="104" r="7"/><circle cx="285" cy="102" r="6"/>
+    <ellipse cx="313" cy="61" rx="2.5" ry="32" opacity=".35"/>
+  </symbol>
+  <symbol id="ac-top" viewBox="0 0 200 200">
+    <path d="M100 14Q108 16 109 40L108 120 104 178H96L92 120 91 40Q92 16 100 14Z"/>
+    <rect x="10" y="58" width="180" height="22" rx="6"/>
+    <rect x="64" y="160" width="72" height="13" rx="4"/>
+    <rect x="82" y="9" width="36" height="3.5" rx="1.5"/>
+  </symbol>
+</defs></svg>
+
+<header class="top"><span><b>Uçuş Gösterge Sistemleri</b> · Kaza incelemesi</span><span>Hazırlayan: <b>Doç. Dr. Kadir Dönmez</b></span></header>
+
+<section class="hero band" id="giris">
+<div class="wrap">
+<div>
+<p class="wk">Kaza incelemesi</p>
+<h1>Birgenair 301: tıkalı pitot ve çelişen uyarılar</h1>
+<p class="en">Birgenair Flight 301 · Boeing 757-200 · 6 February 1996</p>
+<p class="lead">Puerto Plata&#x27;dan gece kalkan Boeing 757&#x27;nin kaptan tarafındaki pitot tüpü tıkalıydı. Kaptanın hava hızı göstergesi uçak yükseldikçe sahte bir hız artışı gösterdi; bu veriyi kullanan otopilot burnu kaldırdı. Aşırı hız ve tutunma kaybı uyarıları aynı anda çaldı ve uçak beş dakika içinde Atlantik&#x27;e düştü. Bu incelemede göstergelerin neden yanıldığını hesaplıyor, uçuşu kokpit dökümüyle yeniden izliyor ve her karar noktasında ne yapılması gerektiğini tartışıyoruz.</p>
+<ul class="facts"><li><span>Tarih</span><b>6 Şubat 1996, gece (yerel 23:42)</b></li><li><span>Uçak</span><b>Boeing 757-200, TC-GEN</b></li><li><span>Sefer</span><b>Puerto Plata → Gander → Berlin → Frankfurt (charter)</b></li><li><span>Kalkış</span><b>Puerto Plata, pist 08</b></li><li><span>Uçaktakiler</span><b>176 yolcu, 13 mürettebat</b></li><li><span>Süre</span><b>Kalkıştan çarpmaya yaklaşık 5 dakika</b></li></ul>
+</div>
+<figure><svg viewBox="0 0 640 340" role="img" aria-label="Gece tırmanan Boeing 757 ve kaptan tarafındaki tıkalı pitot tüpünün büyütülmüş çizimi; iki hava hızı göstergesi farklı değer gösteriyor">
+<defs>
+<linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07111f"/><stop offset="1" stop-color="#1a2b44"/></linearGradient>
+<linearGradient id="hsea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d2236"/><stop offset="1" stop-color="#061220"/></linearGradient>
+<clipPath id="hcl"><circle cx="500" cy="112" r="82"/></clipPath>
+</defs>
+<rect width="640" height="340" rx="16" fill="url(#hsky)"/>
+<g fill="#cfd9e6" opacity=".7"><circle cx="40" cy="30" r="1.2"/><circle cx="120" cy="60" r="1"/><circle cx="210" cy="24" r="1.3"/><circle cx="300" cy="50" r="1"/><circle cx="380" cy="18" r="1.1"/><circle cx="610" cy="250" r="1"/><circle cx="170" cy="120" r=".9"/><circle cx="330" cy="110" r="1"/></g>
+<path d="M0 270 H640 V340 H0Z" fill="url(#hsea)"/>
+<path d="M0 274 C40 270 80 279 120 275 S200 270 240 276" stroke="#1d3a57" stroke-width="2" fill="none"/>
+<path d="M300 292 C340 288 380 296 420 292 S500 288 560 294" stroke="#1d3a57" stroke-width="2" fill="none"/>
+<path d="M0 262 C30 258 60 266 90 262 C120 258 150 266 170 270 L0 270Z" fill="#132235"/>
+<g fill="#ffd27a"><circle cx="22" cy="263" r="1.6"/><circle cx="44" cy="261" r="1.4"/><circle cx="66" cy="264" r="1.6"/><circle cx="96" cy="262" r="1.3"/><circle cx="128" cy="265" r="1.5"/></g>
+<text x="20" y="252" font-size="13" fill="#8fa6bf">Puerto Plata</text>
+<g transform="translate(110 215) rotate(-15)">
+<path d="M14 -40 L40 -40 L74 8 L30 8Z" fill="#c9d3dd"/>
+<path d="M10 14 C4 12 0 6 2 2 L30 8Z" fill="#b9c4cf"/>
+<path d="M2 8 C14 6 30 4 70 4 L236 4 C252 4 266 12 272 19 C266 27 252 30 236 30 L64 30 C34 30 14 22 2 8Z" fill="#e7ebee"/>
+<path d="M238 9 L256 11 L262 17 L240 15Z" fill="#26313c"/>
+<path d="M118 27 L180 27 L120 50 L98 50Z" fill="#c2ccd6"/>
+<rect x="110" y="33" width="46" height="15" rx="7" fill="#aeb9c4"/>
+<g fill="#ffe08a" opacity=".85"><rect x="90" y="13" width="4" height="4" rx="1"/><rect x="110" y="13" width="4" height="4" rx="1"/><rect x="130" y="13" width="4" height="4" rx="1"/><rect x="150" y="13" width="4" height="4" rx="1"/><rect x="170" y="13" width="4" height="4" rx="1"/><rect x="190" y="13" width="4" height="4" rx="1"/><rect x="210" y="13" width="4" height="4" rx="1"/></g>
+<line x1="246" y1="27" x2="257" y2="30" stroke="#ff6b6b" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="18" cy="-38" r="2.4" fill="#ff4d4d"/>
+</g>
+<line x1="359" y1="177" x2="428" y2="144" stroke="#ff6b6b" stroke-width="1.6" stroke-dasharray="4 3"/>
+<circle cx="359" cy="177" r="5" fill="none" stroke="#ff6b6b" stroke-width="1.6"/>
+<circle cx="500" cy="112" r="84" fill="#0b1522" stroke="#ff6b6b" stroke-width="2"/>
+<g clip-path="url(#hcl)">
+<rect x="380" y="100" width="190" height="26" rx="6" fill="#c3ccd5"/>
+<rect x="380" y="105" width="186" height="16" fill="#7d8a96"/>
+<path d="M566 100 L586 106 L586 120 L566 126Z" fill="#c3ccd5"/>
+<path d="M528 105 C536 101 548 102 556 104 C562 106 566 109 566 113 C566 117 562 120 556 122 C548 124 536 125 528 121 C522 118 522 108 528 105Z" fill="#8a5a2b"/>
+<path d="M534 108 C540 107 546 108 552 110 M532 116 C540 117 548 117 556 115" stroke="#6b431e" stroke-width="1.5" fill="none"/>
+<circle cx="470" cy="126" r="2.3" fill="#2a3440"/><circle cx="430" cy="126" r="2.3" fill="#2a3440"/>
+<g transform="translate(560 78) rotate(-20)"><ellipse cx="0" cy="0" rx="6" ry="4.5" fill="#1a1a1a"/><ellipse cx="13" cy="0" rx="9" ry="4" fill="#f2c318"/><path d="M8 -4 V4 M13 -4 V4 M18 -3.6 V3.6" stroke="#1a1a1a" stroke-width="1.6"/><ellipse cx="2" cy="-7" rx="9" ry="3.2" fill="#dfe9f5" opacity=".75" transform="rotate(-25 2 -7)"/><path d="M-5 -2 L-11 -7 M-5 1 L-11 4" stroke="#1a1a1a" stroke-width="1.2"/></g>
+<path d="M566 113 H600" stroke="#62a0ff" stroke-width="2" stroke-dasharray="3 3"/>
+</g>
+<text x="500" y="164" font-size="13.5" fill="#ffb4b4" text-anchor="middle">tıkalı ağız</text>
+<text x="500" y="214" font-size="14.5" fill="#dfe7ef" text-anchor="middle" font-weight="600">Kaptan tarafındaki pitot tüpü</text>
+<text x="500" y="232" font-size="12.5" fill="#9fb3c8" text-anchor="middle">şüphe: çamur eşek arısı yuvası</text>
+<g font-family="'Barlow Semi Condensed',Arial,sans-serif">
+<rect x="372" y="248" width="124" height="48" rx="9" fill="#2a1416" stroke="#ff6b6b"/>
+<text x="434" y="267" font-size="12.5" fill="#ffb4b4" text-anchor="middle">KAPTAN ASI</text>
+<text x="434" y="288" font-size="20" fill="#fff" text-anchor="middle" font-weight="700">327 kt ↑</text>
+<rect x="504" y="248" width="124" height="48" rx="9" fill="#10261c" stroke="#3ccf94"/>
+<text x="566" y="267" font-size="12.5" fill="#9de6c3" text-anchor="middle">YARDIMCI PİLOT ASI</text>
+<text x="566" y="288" font-size="20" fill="#fff" text-anchor="middle" font-weight="700">200 kt ↓</text>
+<text x="500" y="318" font-size="12.5" fill="#9fb3c8" text-anchor="middle">aynı anda, 5.344 ft'ta</text>
+</g>
+</svg>
+</figure>
+</div>
+</section>
+
+<nav class="toc" aria-label="Sayfa içi"><div class="scroll"><a href="#bu-hafta">Bu incelemede</a><a href="#s1">Uçuş, uçak ve mürettebat</a><a href="#s2">757&#x27;de hava hızı nereden gelir?</a><a href="#s3">Tıkalı pitot neden altimetre gibi davrandı?</a><a href="#lab">Uçuşu yeniden izle</a><a href="#s4">Kaza zinciri</a><a href="#s5">Rapor ne dedi, sonra ne değişti?</a><a href="#sina">Kendini sına</a><a href="#sozluk">Sözlük</a><a href="#kaynaklar">Kaynaklar</a></div></nav>
+
+<section class="band" id="bu-hafta">
+<div class="wrap week">
+<div><h2>Bu incelemede neler kazanacaksınız</h2><ol class="outc"><li>Tıkalı bir pitot tüpünün hava hızı göstergesini neden bir altimetre gibi çalıştırdığını rapordaki değerlerle hesaplayarak gösterir.</li><li>Boeing 757&#x27;de kaptan, yardımcı pilot ve yedek göstergeleri besleyen bağımsız hava verisi kaynaklarını ve kaynak seçimini açıklar.</li><li>Çelişen uyarılar (aşırı hız ve stick shaker) karşısında hangi bilginin güvenilir olduğunu gerekçesiyle söyler.</li><li>Kazayı bakım, organizasyon, mürettebat ve sistem halkalarından oluşan bir zincir olarak çözümler ve her halkanın nasıl kırılabileceğini önerir.</li><li>Kazadan sonra uçakta, prosedürlerde ve eğitimde yapılan değişiklikleri sayar.</li></ol></div>
+<div><h2>İncelemenin akışı</h2><p class="muted small">İlgili konular: pitot tüpü ve statik port, hava hızı göstergesi, hava verisi bilgisayarı, hücum açısı ve tutunma kaybı uyarısı. Altı noktalı çizgiyle işaretli terimlere dokunarak Türkçe ve İngilizce açıklamalarını görebilirsiniz.</p><ol class="order"><li><a href="#s1">Uçuş, uçak ve mürettebat</a></li><li><a href="#s2">757&#x27;de hava hızı nereden gelir?</a></li><li><a href="#s3">Tıkalı pitot neden altimetre gibi davrandı?</a></li><li><a href="#lab">Uçuşu yeniden izle</a><span>Oynatıcı ve karar noktaları</span></li><li><a href="#s4">Kaza zinciri</a></li><li><a href="#s5">Rapor ne dedi, sonra ne değişti?</a></li></ol></div>
+</div>
+</section>
+
+<section class="band topic" id="s1" data-title="Uçuş, uçak ve mürettebat">
+<div class="wrap">
+<div class="head"><h2>Uçuş, uçak ve mürettebat</h2></div>
+<div class="cols">
+<div class="txt">
+<p>6 Şubat 1996 gecesi Birgenair'in Boeing 757-200 uçağı, Dominik Cumhuriyeti'nin Puerto Plata kentinden Almanya'ya gidecek tatilcileri taşıyan bir charter seferine hazırlanıyordu. Rota Gander (Kanada) ve Berlin üzerinden Frankfurt'a uzanıyordu.</p>
+<p>Seferi aslında bir Boeing 767 yapacaktı. 767 arızalanınca, kalkıştan yaklaşık 2,5 saat önce yerine bu 757 verildi ve yeni bir mürettebat çağrıldı. Kokpitte kaptan, yardımcı pilot ve üçüncü bir pilot vardı.</p>
+<p>757, kazadan önce bakım için <b>20 günden uzun süre yerde</b> beklemişti. Araştırmacılara göre bu sürede <button type="button" class="term" data-k="pitot" aria-haspopup="dialog">pitot tüplerinin</button> ağzına <button type="button" class="term" data-k="cover" aria-haspopup="dialog">pitot kılıfları</button> takılmamıştı. Üretici, uzun beklemeden sonra hizmete dönerken pitot-statik sistemin işlevsel kontrolünü ister; bu kontrol yapılmadı.</p>
+<p>Uçak yerel saatle 23:42'de (03:42 UTC) 08 numaralı pistten kalktı. Kalkıştan yaklaşık 5 dakika sonra Puerto Plata'nın 14 NM kuzeydoğusunda denize düştü. Uçaktaki 176 yolcu ve 13 mürettebatın tamamı hayatını kaybetti.</p>
+<p class="note">Bu inceleme, olayı suçlu aramak için değil, göstergelerin nasıl yanılabileceğini ve bunun nasıl fark edileceğini anlamak için ele alır. Mürettebatın adları kullanılmamıştır.</p>
+</div>
+<figure class="fig">
+<svg viewBox="0 0 560 300" role="img" aria-label="Puerto Plata kıyısı, havalimanı, pist 08 ve kaza yerine giden yaklaşık iz; şematik">
+<rect width="560" height="300" rx="10" fill="light-dark(#e8f1f8,#0f1d2b)"/>
+<path d="M0 214 C40 208 70 216 110 210 C150 204 175 214 210 208 C250 202 290 212 330 206 C370 200 410 210 450 204 C490 198 520 206 560 200 L560 300 L0 300Z" fill="light-dark(#d9d4c3,#22291f)" stroke="light-dark(#a89f84,#4a5440)" stroke-width="1.5"/>
+<text x="30" y="40" font-size="15" class="f-mut" fill="currentColor">Atlantik Okyanusu</text>
+<text x="380" y="262" font-size="14" class="f-mut" fill="currentColor">Dominik Cumhuriyeti</text>
+<circle cx="150" cy="214" r="5" fill="light-dark(#59626b,#9ca6af)"/><text x="138" y="238" font-size="13.5" class="f-ink" fill="currentColor" text-anchor="middle">Puerto Plata</text>
+<line x1="276" y1="205" x2="306" y2="200" stroke="light-dark(#15191d,#e6e9ec)" stroke-width="5" stroke-linecap="round"/>
+<text x="291" y="228" font-size="13" class="f-ink" fill="currentColor" text-anchor="middle">havalimanı (POP)</text>
+<text x="291" y="244" font-size="12" class="f-mut" fill="currentColor" text-anchor="middle">pist 08 →</text>
+<path d="M306 200 C330 196 352 190 364 178 C376 164 372 140 360 124 C348 108 328 98 314 92 C300 86 290 82 292 74 C296 66 304 70 298 76 C292 82 286 76 289 67" fill="none" stroke="#d1222a" stroke-width="2.6" stroke-dasharray="7 4"/>
+<g transform="translate(289 64)"><path d="M-7 -7 L7 7 M7 -7 L-7 7" stroke="#d1222a" stroke-width="3"/></g>
+<text x="300" y="56" font-size="13.5" fill="#d1222a">kaza yeri (yaklaşık)</text>
+<path d="M150 214 L289 64" stroke="light-dark(#59626b,#9ca6af)" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="196" y="132" font-size="12.5" class="f-mut" fill="currentColor" transform="rotate(-47 196 132)">≈ 14 NM</text>
+<g transform="translate(510 50)"><path d="M0 -22 L7 0 L0 -5 L-7 0Z" fill="light-dark(#15191d,#e6e9ec)"/><text y="16" font-size="13" text-anchor="middle" class="f-ink" fill="currentColor">K</text></g>
+<g transform="translate(420 140)"><line x1="0" y1="0" x2="70" y2="0" stroke="light-dark(#15191d,#e6e9ec)" stroke-width="2"/><line x1="0" y1="-5" x2="0" y2="5" stroke="light-dark(#15191d,#e6e9ec)" stroke-width="2"/><line x1="70" y1="-5" x2="70" y2="5" stroke="light-dark(#15191d,#e6e9ec)" stroke-width="2"/><text x="35" y="-8" font-size="12.5" text-anchor="middle" class="f-mut" fill="currentColor">5 NM</text></g>
+</svg>
+<figcaption>Şematik harita. Rapora göre uçak Puerto Plata'nın yaklaşık 14 NM kuzeydoğusunda denize düştü; çizilen iz yaklaşıktır.</figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+<section class="band topic alt" id="s2" data-title="757'de hava hızı nereden gelir?">
+<div class="wrap">
+<div class="head"><h2>757'de hava hızı nereden gelir?</h2></div>
+<div class="cols">
+<div class="txt">
+<p>Boeing 757'de kaptanın, yardımcı pilotun ve <button type="button" class="term" data-k="stby" aria-haspopup="dialog">yedek göstergelerin</button> her birinin kendi <button type="button" class="term" data-k="pitot" aria-haspopup="dialog">pitot tüpü</button> ve <button type="button" class="term" data-k="static" aria-haspopup="dialog">statik portları</button> vardır. Yani üç bağımsız pitot-statik kaynak bulunur.</p>
+<p>Kaptan ve yardımcı pilot kaynakları iki ayrı <button type="button" class="term" data-k="adc" aria-haspopup="dialog">hava verisi bilgisayarına</button> (ADC) gider. ADC basınçlardan hava hızını, irtifayı ve dikey hızı hesaplar, sıcaklık ve hücum açısı için düzeltir ve sonuçları göstergelere ve otomatik uçuş sistemine gönderir. Yedek göstergeler ise ham pitot ve statik basıncı doğrudan kullanır.</p>
+<p>Pilotlardan biri kendi göstergelerini, <button type="button" class="term" data-k="srcsel" aria-haspopup="dialog">kaynak seçici</button> anahtarla diğer pilotun kaynağına bağlayabilir. İki pilot da ortadaki yedek göstergeye bakabilir.</p>
+<p>Kazanın kilit noktası şudur: <button type="button" class="term" data-k="vnav" aria-haspopup="dialog">VNAV</button> ve <button type="button" class="term" data-k="at" aria-haspopup="dialog">otomatik gaz</button>, <b>kaptan tarafının hava hızı kaynağını</b> kullanıyordu. Kaptanın pitot tüpü tıkanınca yanlış hız bilgisi yalnızca kaptanın göstergesine değil, uçağı uçuran otomatik sisteme de gitti.</p>
+<p class="muted small">Çizimdeki parçalara dokunun.</p>
+</div>
+<figure class="fig">
+<svg viewBox="0 0 640 330" id="arch" role="img" aria-label="757 hava verisi düzeni: üç pitot-statik kaynak, iki hava verisi bilgisayarı, göstergeler ve otomatik uçuş sistemi">
+<g font-size="13.5">
+<text x="20" y="22" font-size="13" class="f-mut" fill="currentColor">Algılayıcılar</text><text x="236" y="22" font-size="13" class="f-mut" fill="currentColor">Hesaplama</text><text x="452" y="22" font-size="13" class="f-mut" fill="currentColor">Kullanıcılar</text>
+<path d="M170 60 H236" stroke="var(--pit)" stroke-width="3"/><path d="M170 74 H236" stroke="var(--sta)" stroke-width="3"/>
+<path d="M170 170 H236" stroke="var(--pit)" stroke-width="3"/><path d="M170 184 H236" stroke="var(--sta)" stroke-width="3"/>
+<path d="M170 270 H452" stroke="var(--pit)" stroke-width="3"/><path d="M170 284 H452" stroke="var(--sta)" stroke-width="3"/>
+<path d="M366 58 H452" stroke="light-dark(#15191d,#e6e9ec)" stroke-width="2.2"/><path d="M366 74 C410 74 410 118 452 118" stroke="light-dark(#15191d,#e6e9ec)" stroke-width="2.2" fill="none"/>
+<path d="M366 178 H452" stroke="light-dark(#15191d,#e6e9ec)" stroke-width="2.2"/>
+<path d="M366 166 C420 166 400 72 452 66" stroke="light-dark(#59626b,#9ca6af)" stroke-width="1.6" stroke-dasharray="5 4" fill="none"/>
+<g data-k="pitL"><rect x="20" y="40" width="150" height="48" rx="10" fill="light-dark(#fff,#1a1e22)" stroke="#d1222a" stroke-width="2"/><text x="32" y="60" class="f-ink" fill="currentColor" font-weight="600">Kaptan pitot + statik</text><text x="32" y="79" font-size="12.5" fill="#d1222a">pitot tıkalı</text></g>
+<g data-k="pitR"><rect x="20" y="150" width="150" height="48" rx="10" fill="light-dark(#fff,#1a1e22)" stroke="light-dark(#dde2e7,#2b3137)" stroke-width="2"/><text x="32" y="170" class="f-ink" fill="currentColor" font-weight="600">Y. pilot pitot + statik</text><text x="32" y="189" font-size="12.5" class="f-mut" fill="currentColor">sağ taraf, açık</text></g>
+<g data-k="pitS"><rect x="20" y="252" width="150" height="48" rx="10" fill="light-dark(#fff,#1a1e22)" stroke="light-dark(#dde2e7,#2b3137)" stroke-width="2"/><text x="32" y="272" class="f-ink" fill="currentColor" font-weight="600">Yedek pitot + statik</text><text x="32" y="291" font-size="12.5" class="f-mut" fill="currentColor">bağımsız, açık</text></g>
+<g data-k="adcL"><rect x="236" y="40" width="130" height="48" rx="10" fill="light-dark(#eaf1fb,#16263a)" stroke="var(--sta)" stroke-width="2"/><text x="301" y="62" text-anchor="middle" class="f-ink" fill="currentColor" font-weight="600">ADC (sol)</text><text x="301" y="80" text-anchor="middle" font-size="12.5" class="f-mut" fill="currentColor">kaptan kaynağı</text></g>
+<g data-k="adcR"><rect x="236" y="150" width="130" height="48" rx="10" fill="light-dark(#eaf1fb,#16263a)" stroke="var(--sta)" stroke-width="2"/><text x="301" y="172" text-anchor="middle" class="f-ink" fill="currentColor" font-weight="600">ADC (sağ)</text><text x="301" y="190" text-anchor="middle" font-size="12.5" class="f-mut" fill="currentColor">y. pilot kaynağı</text></g>
+<g data-k="cpt"><rect x="452" y="40" width="170" height="40" rx="10" fill="light-dark(#fff,#1a1e22)" stroke="#d1222a" stroke-width="2"/><text x="537" y="65" text-anchor="middle" class="f-ink" fill="currentColor" font-weight="600">Kaptan göstergeleri</text></g>
+<g data-k="afds"><rect x="452" y="98" width="170" height="40" rx="10" fill="light-dark(#fff,#1a1e22)" stroke="#d1222a" stroke-width="2"/><text x="537" y="123" text-anchor="middle" class="f-ink" fill="currentColor" font-weight="600">VNAV · otomatik gaz</text></g>
+<g data-k="fo"><rect x="452" y="158" width="170" height="40" rx="10" fill="light-dark(#fff,#1a1e22)" stroke="light-dark(#dde2e7,#2b3137)" stroke-width="2"/><text x="537" y="183" text-anchor="middle" class="f-ink" fill="currentColor" font-weight="600">Y. pilot göstergeleri</text></g>
+<g data-k="stby"><rect x="452" y="256" width="170" height="40" rx="10" fill="light-dark(#fff,#1a1e22)" stroke="light-dark(#dde2e7,#2b3137)" stroke-width="2"/><text x="537" y="281" text-anchor="middle" class="f-ink" fill="currentColor" font-weight="600">Yedek ASI ve altimetre</text></g>
+<g data-k="sel"><rect x="388" y="98" width="46" height="26" rx="6" fill="light-dark(#fff3e0,#3a2a10)" stroke="var(--warn)" stroke-width="1.6"/><text x="411" y="116" text-anchor="middle" font-size="11.5" fill="var(--warn)" font-weight="600">SEL</text></g>
+<text x="20" y="322" font-size="12.5" class="f-mut" fill="currentColor"><tspan fill="var(--pit)">━</tspan> toplam basınç   <tspan fill="var(--sta)">━</tspan> statik basınç   ━ elektrik verisi   ┅ kaynak seçiciyle diğer taraf</text>
+</g>
+</svg>
+<div class="note" id="archinfo" aria-live="polite">Bir parçaya dokunun.</div>
+<figcaption>Şematik düzen (FAA özetine göre). Kırmızı çerçeveli parçalar, tıkalı kaptan pitotunun yanlış veri gönderdiği yerleri gösterir.</figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+<section class="band topic" id="s3" data-title="Tıkalı pitot neden altimetre gibi davrandı?">
+<div class="wrap">
+<div class="head"><h2>Tıkalı pitot neden altimetre gibi davrandı?</h2></div>
+<div class="cols">
+<div class="txt">
+<p>Hava hızı göstergesi toplam basınç ile statik basıncın farkını (Pt − Ps) ölçer. Kaptanın pitot tüpünün ağzı yerdeyken tıkanmıştı. Bu yüzden tüpün içinde <b>yerdeki hava basıncı</b>, yaklaşık 1.013 hPa, hapsolmuştu.</p>
+<p>Kalkış koşusunda hapsolan basınç ile statik basınç eşitti; fark sıfır olduğu için gösterge hiç hareket etmedi. Kaptan bunu "göstergem çalışmıyor" diye bildirdi.</p>
+<p>Uçak yükseldikçe statik basınç azaldı ama pitottaki basınç değişmedi. Aradaki fark büyüdükçe gösterge sanki uçak hızlanıyormuş gibi yükseldi. 5.344 ft'ta statik basınç yaklaşık 832 hPa'dır; fark 181 hPa eder ve bu fark <b>yaklaşık 324 kt</b> olarak okunur. Rapordaki kayıt bu noktada 327 kt'tır. Aynı sahte hız, 6.688 ft'ta <button type="button" class="term" data-k="clacker" aria-haspopup="dialog">aşırı hız uyarısını</button> da tetikledi.</p>
+<p>Model, 6.700 ft'a kadar kayıtla birkaç knot içinde örtüşür. Tutunma kaybına yaklaşırken ve sonrasında örtüşme bozulur: yüksek <button type="button" class="term" data-k="aoa" aria-haspopup="dialog">hücum açısında</button> pitot ve statik port çevresindeki akış değişir; tıkanmanın tam mı kısmi mi olduğu da bilinmiyor.</p>
+<p class="muted small">İrtifayı değiştirin: hapsolan basıncın gösterdiği "hız" hesaplanır.</p>
+</div>
+<figure class="fig">
+<svg viewBox="0 0 560 300" id="model" role="img" aria-label="İrtifaya göre tıkalı pitotun gösterdiği hava hızı (model eğrisi) ve rapordaki kayıt noktaları"></svg>
+<div class="ctl"><label for="m-h">İrtifa <output id="o-mh">5.344 ft</output></label><input type="range" id="m-h" min="0" max="8000" step="50" value="5344"></div>
+<div class="s3g"><div id="g-m"></div><p id="m-txt" aria-live="polite"></p></div>
+<figcaption>Mavi eğri: pitotta deniz seviyesi standart basıncı (1.013,25 hPa) hapsolduğu varsayımıyla hesaplanan gösterge değeri. Turuncu noktalar: rapordaki kaptan göstergesi değerleri.</figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+
+<section class="band lab" id="lab">
+<div class="wrap">
+<div class="head"><h2>Uçuşu yeniden izle</h2></div>
+<p class="muted labintro">Uçuşun 5 dakikası, uçuş veri kaydından (<button type="button" class="term" data-k="fdr" aria-haspopup="dialog">FDR</button>) alınan değerler ve kokpit ses kaydının (<button type="button" class="term" data-k="cvr" aria-haspopup="dialog">CVR</button>) dökümüyle yeniden canlandırılıyor. Oynatın, durdurun ya da kaydırıcıyla istediğiniz ana gidin. Oynatıcı üç karar noktasında durur: önce siz karar verin, sonra gerçekte ne olduğunu görün. Uyarı sesleri tarayıcıda üretilir, gerçek kayıt değildir.</p>
+<div class="cp" id="cp">
+<div class="cp-p panel" aria-label="Gösterge paneli">
+<div class="cp-gauges">
+<figure><div id="g-c1"></div><figcaption>Kaptan ASI<b id="c-c1">—</b></figcaption></figure>
+<figure><div id="g-c2"></div><figcaption>Yardımcı pilot ASI<b id="c-c2">—</b></figcaption></figure>
+<figure><div id="g-ai"></div><figcaption>Yapay ufuk<b id="c-ai">—</b></figcaption></figure>
+<figure><div id="g-alt"></div><figcaption>Altimetre<b id="c-alt">—</b></figcaption></figure>
+<figure><div id="g-vsi"></div><figcaption>Dikey hız<b id="c-vsi">—</b></figcaption></figure>
+<figure class="eprw"><svg id="g-epr" viewBox="0 0 200 200" role="img" aria-label="Sol ve sağ motor basınç oranı (EPR)"></svg><figcaption>Motor gücü (EPR)<b id="c-epr">—</b></figcaption></figure>
+</div>
+<div class="cp-ann" aria-label="Uyarı ışıkları"></div>
+<p class="cp-mode" aria-live="polite"></p>
+<p class="cp-legend">Rozetler hava hızı değerinin kaynağını gösterir: <i class="sb rapor">rapor</i> kayıttan, <i class="sb hesap">hesap</i> tıkalı pitot modelinden, <i class="sb faa">FAA özeti</i> FAA'nın özetinden, <i class="sb tahmini">tahmini</i> canlandırma. PULL UP ışığı <button type="button" class="term" data-k="gpws" aria-haspopup="dialog">GPWS</button> uyarısıdır. Raporda değer verilmeyen anlarda ibre bayrakla gösterilir. Altimetre, yapay ufuk ve <button type="button" class="term" data-k="epr" aria-haspopup="dialog">EPR</button> rapordaki noktalar arasında doğrusal ara değerdir; yunuslamadaki 21°–5° salınım temsilidir. Dikey hız göstergesinin ölçeği ±2.000 ft/dk'dır.</p>
+</div>
+<div class="cp-tr">
+<div><h3>Kokpit ses kaydı (döküm)</h3><div class="cp-list"><ol aria-live="polite"></ol></div></div>
+<div class="why"><h3>Şu anda ne oluyor?</h3><div class="cp-now"></div></div>
+</div>
+<div class="cp-ctl" aria-label="Oynatıcı denetimleri"></div>
+<div class="cp-dec" hidden aria-live="polite"></div>
+<div class="cp-sum"></div>
+</div>
+</div>
+
+</section>
+
+<section class="band topic" id="s4" data-title="Kaza zinciri">
+<div class="wrap">
+<div class="head"><h2>Kaza zinciri: sekiz halka</h2></div>
+<div class="cols">
+<div class="txt">
+<p>Büyük kazalar nadiren tek bir hatadan doğar. Birgenair 301'de bakımda başlayan bir zincir, sistem tasarımı ve kokpitteki kararlarla birleşti. Halkalardan herhangi biri kırılsaydı uçak büyük olasılıkla güvenle inerdi. Örneğin kalkış koşusunda <button type="button" class="term" data-k="rto" aria-haspopup="dialog">kalkışı durdurmak</button>, zinciri daha uçak havalanmadan kırabilirdi.</p>
+<p>Her halkaya dokunun: ne olduğunu ve <b>o halkanın nasıl kırılabileceğini</b> görün. Renkler halkanın türünü gösterir: bakım, organizasyon, mürettebat, sistem ve tasarım.</p>
+<p class="note">Rapor, olası nedeni mürettebatın stick shaker'ı tanımamasına bağlar; ama bakım, eğitim, CRM ve uyarı sistemi tasarımını da katkıda bulunan etkenler olarak sayar. Zincir bu yüzden kokpitten çok önce başlar.</p>
+</div>
+<div id="chain"></div>
+</div>
+</div>
+</section>
+
+<section class="band topic alt" id="s5" data-title="Rapor ne dedi, sonra ne değişti?">
+<div class="wrap">
+<div class="head"><h2>Rapor ne dedi, sonra ne değişti?</h2></div>
+<div class="cols">
+<div class="txt">
+<h3>Olası neden</h3>
+<p>Dominik Cumhuriyeti kaza kuruluna göre olası neden, mürettebatın <button type="button" class="term" data-k="shaker" aria-haspopup="dialog">stick shaker</button>'ın çalışmasını yaklaşan <button type="button" class="term" data-k="stall" aria-haspopup="dialog">tutunma kaybının</button> uyarısı olarak tanımaması ve kontrol kaybından kurtarma işlemlerini uygulamamasıdır.</p>
+<h3>Katkıda bulunan etkenler</h3>
+<ul>
+<li>Eğitim ve prosedürler: alternatif hava hızı kaynakları ve güvenilmez hava hızıyla uçuş konusunda bilgi eksikliği.</li>
+<li>Bakım: pitot kılıflarının takılmaması ve hizmete dönüşte pitot-statik kontrolünün yapılmaması.</li>
+<li>Beklenmedik görev çağrısına bağlı olası yorgunluk.</li>
+<li>Şirket eğitiminde <button type="button" class="term" data-k="crm" aria-haspopup="dialog">CRM</button> eksikliği; işletme el kitabında hava hızı uyuşmazlığına dair yetersiz bilgi.</li>
+<li><button type="button" class="term" data-k="eicas" aria-haspopup="dialog">EICAS</button>'ın hatalı hava hızı algılandığında uyarı vermemesi.</li>
+</ul>
+</div>
+<div>
+<h3>Kazadan sonra</h3>
+<ul>
+<li>Boeing, şüpheli hava hızı için uçuş el kitabına rehberlik ve hızlı başvuru el kitabına <b>Airspeed Unreliable</b> kontrol listesi ekledi; benzer liste sonra diğer Boeing tiplerine de yayıldı.</li>
+<li>757'ye <b>IAS DISAGREE</b> ve <b>ALT DISAGREE</b> EICAS uyarı mesajları eklendi.</li>
+<li>Rapor, RUDDER RATIO ile MACH/SPD TRIM mesajlarının birlikte çıkmasının hava hızı uyuşmazlığına işaret edebileceğinin el kitabına yazılmasını ve simülatör eğitimine tıkalı pitot senaryolarının eklenmesini önerdi.</li>
+<li>Birgenair kontrol listesine Airspeed Unreliable prosedürünü ekledi. CRM eğitimi tüm ticari işletmeciler için önerildi.</li>
+<li>Avrupa'da kaza, yabancı uçakların apron denetimlerine (SAFA) ve uçuşu yasaklanan işletmeciler listesine giden süreçle ilişkilendirildi.</li>
+</ul>
+<figure class="fig">
+<svg viewBox="0 0 320 120" role="img" aria-label="Bugünkü EICAS ekranında IAS DISAGREE ve ALT DISAGREE uyarı mesajları">
+<rect width="320" height="120" rx="10" fill="#0b0d10"/>
+<rect x="10" y="10" width="300" height="100" rx="6" fill="none" stroke="#2b3137"/>
+<text x="24" y="44" font-size="20" fill="#ffb21f" font-family="'Barlow Semi Condensed',Arial,sans-serif" font-weight="600">IAS DISAGREE</text>
+<text x="24" y="74" font-size="20" fill="#ffb21f" font-family="'Barlow Semi Condensed',Arial,sans-serif" font-weight="600">ALT DISAGREE</text>
+<text x="24" y="98" font-size="13" fill="#7f8b96" font-family="'Barlow Semi Condensed',Arial,sans-serif">uyarı mesajı (temsilî)</text>
+</svg>
+<figcaption>Bugün iki hava verisi kaynağı uyuşmadığında ekranda ayrı bir uyarı çıkar. 1996'da böyle bir mesaj yoktu.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+
+
+<section class="band" id="sina">
+<div class="wrap">
+<div class="qhead"><div><h2>Kendini sına</h2><p class="muted">Bir seçeneğe dokunduğunuzda cevabınız hemen değerlendirilir. Cevaplarınız yalnızca bu tarayıcıda saklanır.</p></div><div><div id="qscore"></div><button class="reset" type="button">Cevaplarımı sıfırla</button></div></div>
+<div id="quizlist"></div>
+</div>
+</section>
+
+<section class="band alt" id="sozluk">
+<div class="wrap">
+<div class="qhead"><div><h2>Terimler sözlüğü</h2><p class="muted">Kartın üstüne dokunun: Türkçe terim İngilizce karşılığına ve tanımına döner.</p></div>
+<div><p id="cardcount" class="muted"></p><label class="sw" style="color:inherit"><input type="checkbox" id="onlynew" class="g"> Yalnızca öğrenmediklerimi göster</label></div></div>
+<div class="cardnav"><button type="button" class="btn" id="cprev">‹ Önceki</button><button type="button" class="btn" id="cnext">Sonraki ›</button></div>
+<div id="cards" tabindex="0" aria-label="Terim kartları; sağa kaydırın"></div>
+</div>
+</section>
+
+<section class="band alt" id="kaynaklar">
+<div class="wrap"><h2>Kaynaklar</h2><ol class="src"><li>Junta Investigadora de Accidentes Aéreos (JIAA), Dominik Cumhuriyeti. Final Aviation Accident Report, Birgenair Flight ALW-301, Puerto Plata, 6 Şubat 1996. Ana metin ve CVR dökümü; FAA&#x27;nın yayımladığı İngilizce metin. <a href="https://www.faa.gov/sites/faa.gov/files/Birgenair301_Accident_Report.pdf">https://www.faa.gov/sites/faa.gov/files/Birgenair301_Accident_Report.pdf</a></li><li>FAA Lessons Learned: Boeing 757-200, TC-GEN (Birgenair 301). <a href="https://www.faa.gov/lessons_learned/transport_airplane/accidents/TC-GEN">https://www.faa.gov/lessons_learned/transport_airplane/accidents/TC-GEN</a></li><li>NTSB. Birgenair 301 sonrası emniyet tavsiyeleri (hatalı hava hızı göstergesi ve eğitim). <a href="https://www.faa.gov/sites/faa.gov/files/Birgenair301_NTSB_Recommendations.pdf">https://www.faa.gov/sites/faa.gov/files/Birgenair301_NTSB_Recommendations.pdf</a></li><li>FAA. Pilot&#x27;s Handbook of Aeronautical Knowledge (FAA-H-8083-25C), Bölüm 8: Flight Instruments (tıkalı pitot ve statik sistem).</li><li>FAA. Advisory Circular 120-51E: Crew Resource Management Training.</li></ol>
+<p class="muted small">Harita ve çizimler bu sayfa için şematik olarak çizilmiştir. Uyarı sesleri tarayıcıda sentezlenir; gerçek kayıt değildir.</p></div>
+</section>
+
+<footer class="band">
+<div class="wrap"><span><b>Uçuş Gösterge Sistemleri</b> · Kaza incelemesi: Birgenair 301: tıkalı pitot ve çelişen uyarılar</span><span>Hazırlayan: <b>Doç. Dr. Kadir Dönmez</b></span></div>
+</footer>
+
+<script type="application/json" id="ugs-data">{"week": "k-birgenair", "terms": {"pitot": {"tr": "Pitot tüpü", "en": "Pitot tube", "dtr": "Akıma bakan ağzıyla toplam basıncı (statik + dinamik) toplayan tüp. Ağzı tıkanırsa içindeki basınç hapsolur.", "den": "A forward-facing tube that senses total (static plus dynamic) pressure. If its inlet is blocked, the pressure inside is trapped."}, "static": {"tr": "Statik port", "en": "Static port", "dtr": "Gövde yüzeyinde, akışa dik açılan ve yalnızca statik basıncı alan delik.", "den": "A flush opening on the fuselage that senses only static pressure."}, "adc": {"tr": "Hava verisi bilgisayarı", "en": "Air data computer (ADC)", "dtr": "Pitot ve statik basınçtan hava hızı, irtifa, dikey hız ve Mach hesaplayıp göstergelere ve otomatik uçuş sistemine gönderen bilgisayar.", "den": "A computer that derives airspeed, altitude, vertical speed and Mach from pitot and static pressures and sends them to displays and the autoflight system."}, "stby": {"tr": "Yedek gösterge", "en": "Standby instrument", "dtr": "Ana sistemlerden bağımsız pitot-statik kaynağı olan yedek hava hızı göstergesi ve altimetre.", "den": "Backup airspeed indicator and altimeter fed by their own pitot-static source, independent of the main systems."}, "srcsel": {"tr": "Kaynak seçici", "en": "Instrument source select", "dtr": "Pilotun kendi göstergelerini diğer pilotun hava verisi kaynağına bağlamasını sağlayan anahtar.", "den": "A switch that lets a pilot feed his own displays from the other pilot's air data source."}, "vnav": {"tr": "Dikey seyrüsefer", "en": "Vertical navigation (VNAV)", "dtr": "Uçuş yönetim sisteminin hız ve irtifa profilini otopilot ve otomatik gazla izlediği mod.", "den": "An autoflight mode in which the flight management system follows a speed and altitude profile through the autopilot and autothrottle."}, "at": {"tr": "Otomatik gaz", "en": "Autothrottle", "dtr": "Motor gücünü seçilen hıza ya da moda göre otomatik ayarlayan sistem.", "den": "A system that adjusts engine thrust automatically to hold a selected speed or mode."}, "eicas": {"tr": "EICAS", "en": "Engine indicating and crew alerting system", "dtr": "Motor göstergelerini ve mürettebata yönelik uyarı, ikaz ve bilgi mesajlarını gösteren ekran sistemi.", "den": "A display system for engine indications and crew warning, caution and advisory messages."}, "clacker": {"tr": "Aşırı hız uyarısı", "en": "Overspeed warning (clacker)", "dtr": "Gösterilen hız azami işletme hızını aştığında çalan tıkırtılı sesli uyarı. Hava verisine dayanır.", "den": "A clacking aural warning that sounds when indicated speed exceeds the maximum operating speed. It relies on air data."}, "shaker": {"tr": "Stick shaker", "en": "Stick shaker", "dtr": "Hücum açısı kritik değere yaklaşınca lövyeyi titreterek tutunma kaybı yaklaştığını bildiren uyarı.", "den": "A stall warning that shakes the control column as the angle of attack approaches the critical value."}, "stall": {"tr": "Tutunma kaybı", "en": "Stall", "dtr": "Hücum açısı kritik açıyı geçince kanadın kaldırmayı büyük ölçüde kaybetmesi.", "den": "Loss of most of the wing's lift when the angle of attack exceeds the critical angle."}, "aoa": {"tr": "Hücum açısı", "en": "Angle of attack", "dtr": "Kanat veteri ile karşılaşılan hava akımı arasındaki açı. Stick shaker bu açıya göre çalışır.", "den": "The angle between the wing chord and the relative airflow. The stick shaker works from this angle."}, "epr": {"tr": "Motor basınç oranı", "en": "Engine pressure ratio (EPR)", "dtr": "Jet motorunun çıkış ve giriş basınçlarının oranı; motor gücünün göstergesi olarak kullanılır.", "den": "The ratio of turbine exhaust to compressor inlet pressure, used as an indication of engine thrust."}, "crm": {"tr": "Ekip kaynak yönetimi", "en": "Crew resource management (CRM)", "dtr": "Kokpitte bilgiyi paylaşma, sorgulama ve birlikte karar vermeyi öğreten eğitim ve uygulamalar.", "den": "Training and practices for sharing information, questioning and making decisions together on the flight deck."}, "cover": {"tr": "Pitot kılıfı", "en": "Pitot cover", "dtr": "Uçak yerdeyken pitot tüpünü böcek, toz ve sudan koruyan, genellikle kırmızı flamalı kılıf.", "den": "A cover, usually with a red streamer, that protects the pitot tube from insects, dust and water while on the ground."}, "gpws": {"tr": "Yere yaklaşma uyarı sistemi", "en": "Ground proximity warning system (GPWS)", "dtr": "Uçak araziye tehlikeli biçimde yaklaşınca sesli uyarı veren sistem.", "den": "A system that gives aural warnings when the aircraft gets dangerously close to terrain."}, "cvr": {"tr": "Kokpit ses kaydedici", "en": "Cockpit voice recorder (CVR)", "dtr": "Kokpitteki konuşmaları ve sesleri kaydeden kara kutu. Kaza raporlarında dökümü yayımlanır.", "den": "The flight recorder that captures flight deck voices and sounds. Accident reports publish its transcript."}, "fdr": {"tr": "Uçuş veri kaydedici", "en": "Flight data recorder (FDR)", "dtr": "İrtifa, hız, yunuslama, motor gücü gibi parametreleri kaydeden kara kutu.", "den": "The flight recorder that stores parameters such as altitude, speed, pitch and engine thrust."}, "rto": {"tr": "Kalkışı durdurma", "en": "Rejected takeoff", "dtr": "Kalkış koşusunda bir sorun görülünce gücü kesip uçağı pistte durdurma.", "den": "Stopping the aircraft on the runway after a problem appears during the takeoff roll."}}, "glossary": ["pitot", "static", "adc", "stby", "srcsel", "vnav", "at", "eicas", "clacker", "shaker", "stall", "aoa", "epr", "crm", "cover", "gpws", "cvr", "fdr", "rto"], "quiz": [{"id": "q1", "type": "mc", "q": "Kaptanın hava hızı göstergesi, uçak yükseldikçe neden daha yüksek hız gösterdi?", "opts": ["Pitottaki yer basıncı sabit kaldı, statik basınç azaldı; fark büyüdü.", "Uçak gerçekten hızlanıyordu; yardımcı pilotun göstergesi yanlış okuyordu.", "Statik port tıkandığı için gösterge son değerinde donup kalmıştı.", "Hava verisi bilgisayarı sıcaklık düzeltmesini ters yönde uyguladı."], "a": 0, "ex": "Tıkalı pitotta toplam basınç sabit kalır. Tırmanışta statik basınç azalınca Pt − Ps farkı büyür ve gösterge hız artışı gibi okur: gösterge altimetre gibi davranır."}, {"id": "q2", "type": "diag", "g": [{"k": "asim", "v": 327, "v2": {"vmo": 350}, "cap": "Kaptan"}, {"k": "asim", "v": 200, "v2": {"vmo": 350}, "cap": "Yardımcı pilot"}], "q": "Tırmanışta iki gösterge aşağıdaki gibi; kaptanınki uçak yükseldikçe artıyor. Hangisi doğrudur?", "opts": ["Yardımcı pilot tarafında statik port tıkalıdır; kaptanın göstergesi tam doğrudur.", "İki gösterge de doğrudur; fark rüzgârdan kaynaklanır.", "Kaptan tarafında pitot tıkalı olabilir; yedek göstergeyle karşılaştırılmalıdır.", "Fark normaldir; iki gösterge farklı birim kullanır."], "a": 2, "ex": "İrtifayla birlikte artan gösterge tıkalı pitotun tipik işaretidir. Hangisinin doğru olduğunu bağımsız kaynaklı yedek gösterge söyler."}, {"id": "q3", "type": "mc", "q": "Stick shaker hangi bilgiye dayanarak çalışır?", "opts": ["Pitot-statik sistemden gelen hava hızına", "Hücum açısı algılayıcılarına", "Radyo altimetrenin ölçtüğü yüksekliğe", "Motorların EPR değerine"], "a": 1, "ex": "Stick shaker hücum açısı kritik değere yaklaşınca çalışır; pitot tıkansa da doğru uyarır. Bu yüzden aşırı hız uyarısıyla çeliştiğinde güvenilecek olan odur."}, {"id": "q4", "type": "mc", "q": "Uçak 20 günden uzun yerde kaldı. Hangi önlem bu kazayı büyük olasılıkla önlerdi?", "opts": ["Motorları her gün kısa süre çalıştırıp kapatmak", "Uçağı uçuştan önce yıkayıp dış yüzeyini temizlemek", "Yalnızca kokpit göstergelerinin ışık testini yapmak", "Pitot kılıfları ve hizmete dönüşte pitot-statik kontrolü"], "a": 3, "ex": "Üreticinin el kitabı uzun bekleme süresinde pitot kılıfı ve hizmete dönüşte pitot-statik fonksiyon kontrolü ister. Kontrol yapılsaydı tıkanma büyük olasılıkla bulunurdu."}, {"id": "q5", "type": "mc", "q": "RUDDER RATIO ve MACH/SPD TRIM mesajlarının birlikte çıkmasıyla ilgili rapor ne önerdi?", "opts": ["El kitabına ikisinin birlikte hava hızı uyuşmazlığı anlamına gelebileceğinin yazılmasını", "Bu iki mesajın yanıltıcı olduğu için EICAS ekranından tamamen kaldırılmasını", "Mesajlar çıktığında otopilotun hemen bağlanıp uçuşun ona bırakılmasını", "Mesajların pilotlara değil, yalnızca bakım ekranında gösterilmesini"], "a": 0, "ex": "İki sistem de hava hızı kullanır; aynı anda çıkmaları hava verisi kaynaklarının uyuşmadığını düşündürmelidir. Rapor bu bağlantının el kitabına eklenmesini ve ayrı bir hava hızı uyarısı konmasını önerdi."}, {"id": "q6", "type": "mc", "q": "Kazadan sonra Boeing 757'ye hangi EICAS uyarıları eklendi?", "opts": ["STALL WARNING ve OVERSPEED", "PITOT HEAT ve STATIC DRAIN", "IAS DISAGREE ve ALT DISAGREE", "GPWS CAUTION ve TCAS ALERT"], "a": 2, "ex": "Boeing, şüpheli hava hızı için el kitabı rehberliği, Airspeed Unreliable kontrol listesi ve IAS DISAGREE ile ALT DISAGREE uyarı mesajlarını ekledi."}], "tl": {"clock0": "03:42:11", "utcOffset": -4, "dur": 305, "intro": "Oynat düğmesine basın ya da bir bölüm seçin. Oynatıcı üç karar noktasında durur ve sizin kararınızı sorar.", "vars": {"alt": [[0, 0], [54, 0], [65, 500], [116, 3500], [144, 4300], [164, 5344], [197, 6688], [209, 7040], [221, 7132], [260, 5984], [292, 3520], [298, 2368], [305, 0]], "ias1": [[0, 0], [54, 0], [58, 67], [65, 106], [116, 269], [144, 300], [164, 327], [197, 352], [209, 349], [221, 323], [260, 194], [305, 194]], "ias2": [[0, 0], [19, 80], [52, 150], [65, 165], [116, 250], [155, 200], [197, 172], [221, 158], [229, 150], [305, 150]], "pitch": [[0, 0], [52, 0], [57, 12], [65, 15], [116, 13], [164, 15.1], [197, 15.1], [209, 14.8], [221, 18.3], [226, 21], [233, 5], [240, 20], [247, 6], [254, 19], [260, 14.4], [272, 8], [281, 2], [287, -20], [290, -53.3], [292, -80], [295, -45], [298, -17.6], [305, -34.3]], "bank": [[0, 0], [270, 0], [281, -5], [286, -25], [290, -70], [292, -99.8], [295, -45], [298, -9], [305, -34.6]], "eprL": [[0, 1.05], [8, 1.6], [116, 1.55], [197, 1.5], [221, 1.144], [226, 1.62], [258, 1.6], [260, 1.162], [280, 1.16], [281, 1.523], [288, 1.251], [292, 1.089], [305, 1.089]], "eprR": [[0, 1.05], [8, 1.6], [116, 1.55], [197, 1.5], [221, 1.152], [226, 1.585], [258, 1.58], [260, 1.146], [280, 1.15], [281, 1.646], [288, 1.622], [292, 1.626], [305, 1.626]]}, "src": {"ias1": [[0, 54, "rapor"], [54.5, 143.5, "hesap"], [144, 222, "rapor"], [222.5, 257, "tahmini"], [257, 263, "faa"], [263, 999, "yok"]], "ias2": [[0, 17.5, "tahmini"], [17.5, 21, "rapor"], [21, 150, "tahmini"], [150, 160, "rapor"], [160, 229, "tahmini"], [229.5, 999, "yok"]]}, "warns": [{"id": "rr", "label": "RUDDER RATIO", "amber": true, "from": 144, "to": 306}, {"id": "mst", "label": "MACH/SPD TRIM", "amber": true, "from": 144, "to": 306, "mark": false}, {"id": "os", "label": "OVERSPEED", "from": 197, "to": 202, "snd": "clacker"}, {"id": "ss", "label": "STICK SHAKER", "from": 221, "to": 306, "snd": "shaker"}, {"id": "apd", "label": "A/P DISC", "from": 226, "to": 306, "snd": "wailer"}, {"id": "gpws", "label": "PULL UP", "from": 298, "to": 306, "snd": "whoop", "say": "Pull up"}], "modes": [{"t": 0, "tx": "Elle uçuş · otomatik gaz: kalkış gücü"}, {"t": 116, "tx": "Merkez otopilot (C) CMD · VNAV · LNAV · otomatik gaz devrede"}, {"t": 215, "tx": "Otopilot CMD · V/S (VNAV ayrıldı)"}, {"t": 221, "tx": "Otopilot CMD · otomatik gaz ayrıldı"}, {"t": 226, "tx": "Otopilot ayrıldı · elle uçuş"}], "chapters": [{"t": 0, "label": "Kalkış koşusu"}, {"t": 50, "label": "Kalkış ve tırmanış"}, {"t": 134, "label": "Göstergeler ayrışıyor"}, {"t": 194, "label": "Aşırı hız uyarısı"}, {"t": 218, "label": "Stick shaker"}, {"t": 278, "label": "Son 25 saniye"}], "events": [{"t": 0, "who": "sys", "tx": "Kalkış koşusu başlıyor, pist 08."}, {"t": 19, "who": "fo", "tx": "Seksen knot."}, {"t": 21, "who": "kpt", "tx": "Benim hız göstergem çalışmıyor."}, {"t": 28, "who": "kpt", "tx": "Sen söyle. (Kalan hızları yardımcı pilot okuyacak.)"}, {"t": 52, "who": "fo", "tx": "V1… Rotate."}, {"t": 57, "who": "fo", "tx": "Pozitif tırmanış. (Kaptan: teker yukarı.)"}, {"t": 65, "who": "kpt", "tx": "Çalışmaya başladı."}, {"t": 116, "who": "sys", "tx": "Merkez otopilot devreye alındı (VNAV, LNAV, otomatik gaz)."}, {"t": 137, "who": "kpt", "tx": "Bir terslik var, bazı sorunlar var."}, {"t": 144, "who": "sys", "tx": "EICAS: RUDDER RATIO ve MACH/SPD TRIM mesajları."}, {"t": 155, "who": "fo", "tx": "Benimki şu anda yalnızca iki yüz ve düşüyor, efendim."}, {"t": 161, "who": "kpt", "tx": "İkisi de yanlış. Ne yapabiliriz?"}, {"t": 173, "who": "kpt", "tx": "Uçak uzun süre uçmadığı için böyle bir şeyin olması normal."}, {"t": 180, "who": "kpt", "tx": "Onlara inanmıyoruz."}, {"t": 197, "who": "sys", "tx": "Aşırı hız uyarısı (clacker) çalıyor."}, {"t": 199, "who": "kpt", "tx": "Tamam, önemli değil. (Uyarının sigortası çekilir, ses susar.)"}, {"t": 215, "who": "sys", "tx": "VNAV ayrıldı; otopilot dikey hız modunda, burun yukarı."}, {"t": 221, "who": "sys", "tx": "Stick shaker (tutunma kaybı uyarısı) başlıyor. Otomatik gaz ayrılıyor."}, {"t": 226, "who": "sys", "tx": "Otopilot ayrıldı."}, {"t": 229, "who": "p3", "tx": "ADI. (Yapay ufka bakın.)"}, {"t": 236, "who": "fo", "tx": "Burun aşağı."}, {"t": 268, "who": "kpt", "tx": "Tırmanmıyor mu? Ne yapayım?"}, {"t": 272, "who": "fo", "tx": "Seviye almalısınız… İrtifa tutmayı seçiyorum, efendim."}, {"t": 281, "who": "kpt", "tx": "Gaz kolları! Güç, güç, güç!"}, {"t": 283, "who": "kpt", "tx": "Güç… Geri çekme."}, {"t": 291, "who": "p3", "tx": "Efendim, çekin! (Burnu kaldırın.)"}, {"t": 292, "who": "kpt", "tx": "Ne oluyor?"}, {"t": 298, "who": "gpws", "tx": "WHOOP WHOOP, PULL UP"}, {"t": 305, "who": "sys", "tx": "Kayıt sonu."}], "notes": [{"t": 0, "tx": "Kalkış koşusu. Kaptanın hava hızı göstergesi yerinden kıpırdamıyor; yardımcı pilotunki hızlanmayı gösteriyor. Kaptan tarafındaki pitot tüpü tıkalı ve tüpün içinde yerdeki hava basıncı hapsolmuş durumda."}, {"t": 21, "tx": "80 knotta göstergelerden biri çalışmıyor. Bu, kalkışı durdurmak için açık bir işarettir; düşük hızda durdurmak güvenlidir."}, {"t": 28, "tx": "Mürettebat kalkışa devam etti; kalan hızları yardımcı pilot okudu."}, {"t": 65, "tx": "Uçak yükseldikçe kaptanın göstergesi “çalışmaya başladı”. Aslında hız ölçmüyor: pitotta hapsolan yer basıncı ile azalan statik basınç arasındaki farkı gösteriyor. Uçak tırmandıkça gösterge de artar, yani bir altimetre gibi davranır."}, {"t": 116, "tx": "Merkez otopilot devrede. VNAV, kaptan tarafının hava hızı kaynağını kullanıyor. Gösterilen hız arttıkça sistem hızı düşürmek için burnu kaldırıyor; gerçek hız ise azalıyor."}, {"t": 144, "tx": "EICAS'ta RUDDER RATIO ve MACH/SPD TRIM aynı anda çıktı. İki sistem de hava hızı bilgisi kullanır; hava verisi kaynakları uyuşmadığında bu mesajlar birlikte görülebilir. O dönemde el kitabında bu bağlantı yazılı değildi."}, {"t": 155, "tx": "İki gösterge arasında 120 kt'tan fazla fark var. Bağımsız bir üçüncü kaynak, yedek hava hızı göstergesi, hangisinin doğru olduğunu gösterebilirdi."}, {"t": 197, "tx": "Aşırı hız uyarısı çalıyor, ama uyarı sahte: kaptanın tıkalı pitotuna bağlı hava verisinden geliyor. Otomatik gaz da aynı sahte hızı düşürmek için gücü azaltıyor."}, {"t": 221, "tx": "Stick shaker: uçak tutunma kaybının eşiğinde. Bu uyarı hücum açısı algılayıcılarından gelir, pitottan bağımsızdır. Az önce aşırı hız, şimdi tutunma kaybı uyarısı: güvenilecek olan hücum açısı uyarısıdır. Gereken: burun aşağı, tam güç."}, {"t": 226, "tx": "Otopilot ayrıldı. Uçak tutunma kaybında; yunuslama 21° ile 5° arasında salınıyor, irtifa kaybediliyor."}, {"t": 260, "tx": "Güç rölantiye yakın; uçak hızla irtifa kaybediyor."}, {"t": 281, "tx": "Gaz kolları ileri itildi, ama sol motor düşük, sağ motor yüksek güçte kaldı. Asimetrik itki uçağı yatırıp döndürüyor."}, {"t": 292, "tx": "Burun −80°'ye, yatış −100°'ye ulaştı: uçak kontrol dışı, burgu benzeri bir hareket içinde."}, {"t": 298, "tx": "Yere yaklaşma uyarı sistemi: PULL UP."}], "end": "Kayıt sonu. Uçak, Puerto Plata'nın yaklaşık 14 NM kuzeydoğusunda Atlantik Okyanusu'na düştü. Uçaktaki 189 kişinin tamamı hayatını kaybetti. Kalkıştan çarpmaya kadar yaklaşık 5 dakika geçti.", "decisions": [{"t": 22, "id": "d1", "short": "Kalkış koşusunda kaptanın göstergesi çalışmıyor", "q": "Kalkış koşusunda, 80 knot civarında kaptanın hava hızı göstergesi çalışmıyor; yardımcı pilotunki normal. En güvenli karar hangisi?", "opts": ["Kalkışa devam edip havada otopilotu açmak; sorunu otopilot çözer.", "Kalkışa devam edip yalnızca kaptanın göstergesine güvenmek.", "Hızlanmayı sürdürüp kaptanın göstergesinin çalışmaya başlamasını beklemek.", "Kalkışı durdurmak: düşük hızda gösterge arızası durdurma nedenidir."], "a": 3, "ex": "FAA'nın bu kazadan çıkardığı ilk ders: birincil uçuş ve motor göstergelerini 80 knottan önce kontrol etmek, bir gösterge alışılmadık görünüyor ya da çalışmıyorsa kalkışı durdurmak. Düşük hızda durdurmak güvenlidir; havada çözülmemiş bir hava verisi arızası ise iş yükünü katlar.", "real": "Kalkış durdurulmadı. Kaptan hızları yardımcı pilotun okumasını istedi ve uçak kalktı."}, {"t": 162, "id": "d2", "short": "İki hava hızı göstergesi uyuşmuyor", "q": "Kaptan 327 kt, yardımcı pilot 200 kt ve düşüyor görüyor. EICAS'ta RUDDER RATIO ve MACH/SPD TRIM var; otopilot kaptan tarafının hava verisini kullanıyor. Ne yapılmalı?", "opts": ["Kaptanın göstergesine güvenip aşırı hızı önlemek için gücü azaltmak.", "Yedek göstergeyle karşılaştırıp hatalı tarafı bulmak; bilinen yunuslama ve güçle uçmak.", "İki gösterge de yanlış olduğundan otopilota bırakıp uyarıların geçmesini beklemek.", "Hızı düşürmek için burnu biraz daha kaldırıp otomatik gazı kendi hâline bırakmak."], "a": 1, "ex": "Şüpheli bir hava hızı göstergesi, diğerleriyle, özellikle bağımsız pitot-statik kaynağı olan yedek göstergeyle karşılaştırılır. Tırmanışta kaptanın göstergesinin irtifayla birlikte artması tıkalı pitotun tipik işaretidir. Otopilot hatalı kaynağı kullanıyorsa uçağı yanlış yöne götürür; tanıdık bir yunuslama açısı ve güç ayarıyla uçmak uçağı güvenli hız aralığında tutar.", "real": "Kaptan iki göstergenin de yanlış olduğunu düşündü ve otopilotu kaptan tarafının verisiyle çalışır bıraktı. Yedek göstergeyle karşılaştırma yapılmadı."}, {"t": 222, "id": "d3", "short": "Aynı anda aşırı hız ve tutunma kaybı uyarısı", "q": "Az önce aşırı hız uyarısı çaldı; şimdi stick shaker titriyor. İkisi aynı anda doğru olamaz. Hangisine güvenilir ve ne yapılır?", "opts": ["Aşırı hız uyarısına: gücü azaltıp burnu biraz daha kaldırmak.", "İkisine de güvenmeyip otopilotu yeniden bağlayıp beklemek.", "Stick shaker'a: pitottan bağımsızdır. Burun aşağı, tam güç.", "İkisini de susturup göstergelerin kendiliğinden düzelmesini beklemek."], "a": 2, "ex": "Aşırı hız uyarısı pitot-statik sisteme dayanır; tıkalı pitot onu da yanıltır. Stick shaker ise hücum açısı algılayıcılarından gelir. Raporun olası neden bölümü, mürettebatın stick shaker'ı yaklaşan tutunma kaybının uyarısı olarak tanımamasını ve kurtarma işlemlerini uygulamamasını öne çıkarır.", "real": "Güç kısa süre artırıldı, sonra yeniden rölantiye yakın getirildi; burun yukarıda salındı ve uçak tutunma kaybından kurtarılamadı."}]}}</script>
+<script>
+/* UGS instruments: realistic analogue flight instruments drawn as SVG.
+   Shared by every week. UGS.mount(el, kind, opts) -> {set(value), el}
+   kinds: asi, alt, altdrum, vsi, ai (set(pitch, bank, {adj, flag})), hi (set(hdg, {bug})), hsi (set(hdg, {bug, crs, dev, flag})), tc (set(rate, ball, {flag})), ts (set(rate, ball, {flag})), vmo, oat, mc, suc, aoa (set(f, {off}); f = kritik açıya oran), ra (set(h, {dh, lamp, flag})), mach (set(M, {mmo})), asim (set(ias, {mach, vmo, bug, flag})) */
+window.UGS = window.UGS || {};
+(function (U) {
+  let uid = 0;
+  const rad = d => d * Math.PI / 180;
+  const P = (r, a) => [100 + r * Math.sin(rad(a)), 100 - r * Math.cos(rad(a))];
+  const f = n => Math.round(n * 100) / 100;
+  const arc = (r, a0, a1) => {
+    const [x0, y0] = P(r, a0), [x1, y1] = P(r, a1);
+    return `M${f(x0)} ${f(y0)}A${r} ${r} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${f(x1)} ${f(y1)}`;
+  };
+  const tick = (a, r0, r1, w, c = '#f2f2ee') => {
+    const [x0, y0] = P(r0, a), [x1, y1] = P(r1, a);
+    return `<line x1="${f(x0)}" y1="${f(y0)}" x2="${f(x1)}" y2="${f(y1)}" stroke="${c}" stroke-width="${w}"/>`;
+  };
+  const txt = (a, r, s, size = 15, extra = '') => {
+    const [x, y] = P(r, a);
+    return `<text fill="#f2f2ee" x="${f(x)}" y="${f(y)}" font-size="${size}" text-anchor="middle" dominant-baseline="central" ${extra}>${s}</text>`;
+  };
+  // case, bezel, face; returns [defs+background, glass overlay]
+  function shell(id) {
+    const screws = [[16, 16], [184, 16], [16, 184], [184, 184]].map(([x, y]) =>
+      `<circle cx="${x}" cy="${y}" r="6.5" fill="url(#sc${id})" stroke="#0a0b0c" stroke-width="1"/><line x1="${x - 4}" y1="${y + 2}" x2="${x + 4}" y2="${y - 2}" stroke="#111" stroke-width="1.6"/>`).join('');
+    const bg = `<defs>
+<linearGradient id="cs${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3f45"/><stop offset="1" stop-color="#17191c"/></linearGradient>
+<linearGradient id="bz${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5d636a"/><stop offset=".5" stop-color="#22262a"/><stop offset="1" stop-color="#0c0d0f"/></linearGradient>
+<radialGradient id="fc${id}" cx=".5" cy=".42" r=".62"><stop offset="0" stop-color="#1d2024"/><stop offset="1" stop-color="#08090a"/></radialGradient>
+<radialGradient id="sc${id}" cx=".35" cy=".3"><stop offset="0" stop-color="#9aa0a6"/><stop offset="1" stop-color="#2c3034"/></radialGradient>
+<linearGradient id="gl${id}" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs>
+<rect x="2" y="2" width="196" height="196" rx="22" fill="url(#cs${id})" stroke="#08090a" stroke-width="2"/>${screws}
+<circle cx="100" cy="100" r="93" fill="url(#bz${id})"/><circle cx="100" cy="100" r="86" fill="url(#fc${id})" stroke="#000" stroke-width="1.5"/>`;
+    const glass = `<path d="M30 70 A75 75 0 0 1 150 34 L 120 60 A50 50 0 0 0 52 84 Z" fill="url(#gl${id})" pointer-events="none"/>`;
+    return [bg, glass];
+  }
+  const hub = '<circle cx="100" cy="100" r="7.5" fill="#1a1c1f" stroke="#55595e" stroke-width="1.2"/><circle cx="100" cy="100" r="2.2" fill="#8c9196"/>';
+  const svgOpen = lbl => `<svg viewBox="0 0 200 200" role="img" aria-label="${lbl}" class="inst" font-family="'Barlow Semi Condensed',Barlow,Arial,sans-serif" fill="#f2f2ee">`;
+
+  /* ---------- Airspeed indicator ----------
+     opts: max (dial top, default 200), unit ('KNOTS' | 'MPH'), marks {w:[lo,hi], g:[lo,hi], y:[lo,hi], r: Vne, radials:[{v,c}]},
+           tasRing (inner TAS scale; set(v, f) where f = TAS/IAS), inner (second inner scale in knots for an MPH dial) */
+  const asiA = (v, max = 200) => { v = Math.max(0, v); return v <= 40 ? v / 40 * 30 : Math.min(30 + (v - 40) / (max - 40) * 310, 344); };
+  U.asiAngle = asiA;
+  function asi(id, o) {
+    const max = o.max || 200, A = v => asiA(v, max), unit = o.unit || 'KNOTS';
+    const m = o.marks === undefined ? { w: [40, 85], g: [48, 129], y: [129, 163], r: 163 } : o.marks;
+    const [bg, glass] = shell(id);
+    let s = bg;
+    if (m) {
+      if (m.w) s += `<path class="arc-w" d="${arc(77, A(m.w[0]), A(m.w[1]))}" stroke="#f4f4f0" stroke-width="5" fill="none"/>`;
+      if (m.g) s += `<path class="arc-g" d="${arc(83, A(m.g[0]), A(m.g[1]))}" stroke="#20b24a" stroke-width="7" fill="none"/>`;
+      if (m.y) s += `<path class="arc-y" d="${arc(83, A(m.y[0]), A(m.y[1]))}" stroke="#f2c318" stroke-width="7" fill="none"/>`;
+      if (m.r) s += `<g class="arc-r">${tick(A(m.r), 74, 86.5, 4, '#e0262b')}</g>`;
+      (m.radials || []).forEach(r => s += `<g class="arc-${r.k || 'x'}">${tick(A(r.v), 72, 86.5, 4, r.c)}</g>`);
+    }
+    const step = max > 220 ? 20 : 20, minor = max > 220 ? 10 : 5;
+    for (let v = 40; v <= max; v += minor) {
+      const maj = v % step === 0, med = v % 10 === 0;
+      s += tick(A(v), maj ? 68 : med ? 72 : 75, 86, maj ? 2.6 : med ? 1.8 : 1.1);
+      if (maj) s += txt(A(v), 55, v, max > 220 ? 13.5 : 15, 'font-weight="600"');
+    }
+    s += tick(0, 78, 86, 2);
+    if (o.inner) {   // inner knots scale on an MPH dial
+      s += '<circle cx="100" cy="100" r="46" fill="#1b1e22" stroke="#3a3f45"/>';
+      for (let k = 40; k <= max / 1.15078; k += 10) s += tick(A(k * 1.15078), 41, 46, k % 20 ? 1 : 1.8, '#9fd0ff');
+      for (let k = 40; k <= max / 1.15078; k += 40) s += `<text fill="#9fd0ff" x="${f(P(34, A(k * 1.15078))[0])}" y="${f(P(34, A(k * 1.15078))[1])}" font-size="8.5" text-anchor="middle" dominant-baseline="central">${k}</text>`;
+      s += '<text fill="#f2f2ee" x="100" y="80" font-size="8" text-anchor="middle" font-weight="600">MPH</text><text fill="#9fd0ff" x="100" y="125" font-size="7.5" text-anchor="middle" font-weight="600">KNOTS</text>';
+    } else if (o.tasRing) {
+      s += '<circle cx="100" cy="100" r="46" fill="#1b1e22" stroke="#3a3f45"/><g class="tr"></g>';
+      s += `<text fill="#f2f2ee" x="100" y="80" font-size="7.5" text-anchor="middle" font-weight="600">${unit}</text><text fill="#f2c318" x="100" y="125" font-size="7.5" text-anchor="middle" font-weight="600">TAS</text>`;
+    } else {
+      s += `<text fill="#f2f2ee" x="100" y="74" font-size="9" text-anchor="middle" letter-spacing=".5">AIRSPEED</text><text fill="#f2f2ee" x="100" y="134" font-size="10" text-anchor="middle" font-weight="600">${unit}</text>`;
+    }
+    s += `<g class="n"><path d="M100 22 L104.2 96 L100 112 L95.8 96 Z" fill="#f4f4f0"/><rect x="97.6" y="100" width="4.8" height="24" rx="2" fill="#f4f4f0"/></g>` + hub + glass;
+    return {
+      svg: s, set(el, v, f) {
+        el.querySelector('.n').setAttribute('transform', `rotate(${f2(A(v))} 100 100)`);
+        const tr = el.querySelector('.tr');
+        if (tr && f) {
+          let h = '';
+          for (let t = 40; t <= max * f; t += 10) {
+            const a = A(t / f); if (a < 32 || a > 338) continue;
+            h += t % 20 ? tick(a, 42, 46, 1, '#f2c318') : tick(a, 40, 46, 1.6, '#f2c318') + (t % 40 ? '' : `<text fill="#f2c318" x="${f2(P(34, a)[0])}" y="${f2(P(34, a)[1])}" font-size="8.5" text-anchor="middle" dominant-baseline="central">${t}</text>`);
+          }
+          tr.innerHTML = h;
+        }
+      }
+    };
+  }
+  const f2 = n => Math.round(n * 100) / 100;
+
+  /* ---------- Maximum allowable airspeed indicator (barber pole) ---------- */
+  function vmo(id) {
+    const [bg, glass] = shell(id), A = v => 20 + v / 600 * 320;
+    let s = bg;
+    for (let v = 0; v <= 600; v += 10) s += tick(A(v), v % 100 ? (v % 50 ? 78 : 74) : 70, 86, v % 100 ? 1.1 : 2.6);
+    for (let v = 100; v <= 600; v += 100) s += txt(A(v), 56, v / 100, 17, 'font-weight="600"');
+    s += '<text fill="#f2f2ee" x="100" y="132" font-size="8.5" text-anchor="middle" font-weight="600">KNOTS ×100</text>';
+    s += `<defs><pattern id="bp${id}" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#fff"/><rect width="4" height="8" fill="#d1222a"/></pattern></defs>`;
+    s += `<g class="m"><path d="M100 26 L103.5 98 L96.5 98 Z" fill="url(#bp${id})" stroke="#000" stroke-width=".6"/></g>`;
+    s += `<g class="n"><path d="M100 22 L104 96 L100 112 L96 96 Z" fill="#f4f4f0"/></g>` + hub + glass;
+    return { svg: s, set(el, v, mx) { el.querySelector('.n').setAttribute('transform', `rotate(${f2(A(v))} 100 100)`); if (mx != null) el.querySelector('.m').setAttribute('transform', `rotate(${f2(A(mx))} 100 100)`); } };
+  }
+
+  /* ---------- Altimeter (three-pointer, Kollsman window in hPa) ---------- */
+  function alt(id, o) {
+    const [bg, glass] = shell(id);
+    let s = bg;
+    for (let i = 0; i < 50; i++) s += tick(i * 7.2, i % 5 ? 79 : 70, 86, i % 5 ? 1.2 : 2.6);
+    for (let i = 0; i < 10; i++) s += txt(i * 36, 58, i, 19, 'font-weight="600"');
+    // crosshatch (low altitude) flag window
+    s += `<defs><pattern id="hx${id}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#111"/><rect width="3" height="6" fill="#eee"/></pattern></defs>`;
+    s += `<rect x="83" y="118" width="34" height="13" rx="2" fill="#000" stroke="#555" stroke-width=".8"/><rect class="hx" x="85" y="120" width="30" height="9" fill="url(#hx${id})"/>`;
+    // Kollsman window
+s += `<rect x="112" y="92" width="31" height="16" rx="2" fill="#050505" stroke="#666" stroke-width="1"/><text fill="#f2f2ee" class="kw" x="127.5" y="100.5" font-size="11.5" text-anchor="middle" dominant-baseline="central" font-weight="600">1013</text><text fill="#f2f2ee" class="ku" x="127.5" y="116" font-size="6.5" text-anchor="middle">hPa</text>`;
+    s += '<text fill="#f2f2ee" x="100" y="72" font-size="12" text-anchor="middle" font-weight="600">ALT</text><text fill="#f2f2ee" x="76" y="96" font-size="6.2" text-anchor="middle">100</text><text fill="#f2f2ee" x="76" y="104" font-size="6.2" text-anchor="middle">FEET</text><text fill="#f2f2ee" x="100" y="144" font-size="5.6" text-anchor="middle">CALIBRATED TO</text><text fill="#f2f2ee" x="100" y="151" font-size="5.6" text-anchor="middle">' + (o.cal || '20,000') + ' FEET</text>';
+    // 10 000 ft pointer: thin with triangle at the rim
+    s += `<g class="h3"><path d="M99.3 100 L99.3 24 L100.7 24 L100.7 100 Z" fill="#f4f4f0"/><path d="M100 14 L106 26 L94 26 Z" fill="#f4f4f0"/></g>`;
+    // 1 000 ft pointer: short and wide
+    s += `<g class="h2"><path d="M100 46 L107 60 L105 104 L95 104 L93 60 Z" fill="#f4f4f0" stroke="#000" stroke-width=".6"/></g>`;
+    // 100 ft pointer: long
+    s += `<g class="h1"><path d="M100 18 L103.4 30 L103 104 L97 104 L96.6 30 Z" fill="#f4f4f0" stroke="#000" stroke-width=".6"/><rect x="97.5" y="104" width="5" height="16" rx="2" fill="#f4f4f0"/></g>`;
+    s += hub + glass;
+    return {
+      svg: s, set(el, h, kol) {
+        h = Math.max(-1000, h);
+        el.querySelector('.h1').setAttribute('transform', `rotate(${f((h % 1000 + 1000) % 1000 * .36)} 100 100)`);
+        el.querySelector('.h2').setAttribute('transform', `rotate(${f(h / 10000 * 360)} 100 100)`);
+        el.querySelector('.h3').setAttribute('transform', `rotate(${f(h / 100000 * 360)} 100 100)`);
+        el.querySelector('.hx').style.opacity = h < 10000 ? 1 : 0;
+        if (kol != null) kolSet(el, kol);
+      }
+    };
+  }
+  // Kollsman penceresi: 50'den küçük değer inHg, büyük değer hPa kabul edilir
+  function kolSet(el, kol) {
+    const inhg = kol < 50, w = el.querySelector('.kw');
+    w.textContent = inhg ? kol.toFixed(2) : Math.round(kol);
+    w.setAttribute('font-size', inhg ? 10.5 : 11.5);
+    el.querySelector('.ku').textContent = inhg ? 'in Hg' : 'hPa';
+  }
+
+  /* ---------- Counter-pointer (drum) altimeter ---------- */
+  function altdrum(id, o) {
+    const [bg, glass] = shell(id);
+    let s = bg;
+    for (let i = 0; i < 50; i++) s += tick(i * 7.2, i % 5 ? 79 : 70, 86, i % 5 ? 1.2 : 2.6);
+    for (let i = 0; i < 10; i++) s += txt(i * 36, 58, i, 19, 'font-weight="600"');
+    s += `<defs><pattern id="dx${id}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#111"/><rect width="3" height="6" fill="#eee"/></pattern></defs>`;
+    // sayaç penceresi
+    s += '<rect x="58" y="63" width="84" height="27" rx="3" fill="#030303" stroke="#777" stroke-width="1.2"/>';
+    s += `<rect class="dx" x="61" y="66" width="17" height="21" fill="url(#dx${id})"/><text fill="#f2f2ee" class="d4" x="69.5" y="77" font-size="19" text-anchor="middle" dominant-baseline="central" font-weight="600"></text>`;
+    s += '<text fill="#f2f2ee" class="d3" x="89" y="77" font-size="21" text-anchor="middle" dominant-baseline="central" font-weight="700">0</text><text fill="#f2f2ee" class="d2" x="107.5" y="77" font-size="17" text-anchor="middle" dominant-baseline="central" font-weight="600">0</text><text fill="#f2f2ee" x="129.5" y="77" font-size="13" text-anchor="middle" dominant-baseline="central">00</text>';
+    s += '<path d="M80 64V89M98 64V89M117 64V89" stroke="#555" stroke-width="1"/>';
+    // Kollsman penceresi
+    s += '<rect x="82" y="120" width="36" height="16" rx="2" fill="#050505" stroke="#666" stroke-width="1"/><text fill="#f2f2ee" class="kw" x="100" y="128.5" font-size="11.5" text-anchor="middle" dominant-baseline="central" font-weight="600">1013</text><text fill="#f2f2ee" class="ku" x="100" y="144" font-size="6.5" text-anchor="middle">hPa</text>';
+    s += '<g class="h1"><path d="M100 17 L103.4 29 L103 106 L97 106 L96.6 29 Z" fill="#f4f4f0" stroke="#000" stroke-width=".6"/><rect x="97.5" y="106" width="5" height="14" rx="2" fill="#f4f4f0"/></g>';
+    s += hub + glass;
+    return {
+      svg: s, set(el, h, kol) {
+        const a = Math.abs(h), neg = h < 0;
+        el.querySelector('.h1').setAttribute('transform', `rotate(${f((h % 1000 + 1000) % 1000 * .36)} 100 100)`);
+        const t = Math.floor(a / 10000), th = Math.floor(a / 1000) % 10, hu = Math.floor(a / 100) % 10;
+        el.querySelector('.dx').style.opacity = !neg && a < 10000 ? 1 : 0;
+        el.querySelector('.d4').textContent = neg ? '\u2212' : a >= 10000 ? t : '';
+        el.querySelector('.d3').textContent = th; el.querySelector('.d2').textContent = hu;
+        if (kol != null) kolSet(el, kol);
+      }
+    };
+  }
+
+  /* ---------- Vertical speed indicator (±2000 ft/min) ---------- */
+  const vsiA = v => { const a = Math.abs(v), d = a <= 1000 ? a * .09 : Math.min(90 + (a - 1000) * .08, 172); return 270 + Math.sign(v) * d; };
+  U.vsiAngle = vsiA;
+  function vsi(id) {
+    const [bg, glass] = shell(id);
+    let s = bg;
+    for (let v = -2000; v <= 2000; v += 100) {
+      const maj = v % 500 === 0;
+      if (Math.abs(v) > 1000 && v % 500 && v % 100 === 0 && Math.abs(v) % 200) continue;
+      s += tick(vsiA(v), maj ? 70 : 77, 86, maj ? 2.6 : 1.2);
+      if (maj && v && Math.abs(v) < 2000) s += txt(vsiA(v), 57, Math.abs(v) / 100, 16, 'font-weight="600"');
+    }
+    s += txt(270, 57, 0, 18, 'font-weight="600"') + txt(90, 57, 20, 16, 'font-weight="600"');
+    s += '<text fill="#f2f2ee" x="52" y="82" font-size="8" text-anchor="middle" font-weight="600">UP</text><text fill="#f2f2ee" x="52" y="122" font-size="8" text-anchor="middle" font-weight="600">DN</text>';
+    s += '<text fill="#f2f2ee" x="112" y="76" font-size="7.2" text-anchor="middle">VERTICAL SPEED</text><text fill="#f2f2ee" x="112" y="126" font-size="6.4" text-anchor="middle">100 FEET</text><text fill="#f2f2ee" x="112" y="134" font-size="6.4" text-anchor="middle">PER MINUTE</text>';
+    s += `<g class="n"><path d="M100 20 L104 96 L100 110 L96 96 Z" fill="#f4f4f0"/><rect x="97.6" y="100" width="4.8" height="20" rx="2" fill="#f4f4f0"/></g>` + hub + glass;
+    return { svg: s, set(el, v) { el.querySelector('.n').setAttribute('transform', `rotate(${f(vsiA(v))} 100 100)`); } };
+  }
+
+  /* ---------- Static gyro instruments (for overview pictures) ---------- */
+  // Yapay ufuk. opts.bank: 'sky' (gökyüzü işaretçisi: ölçek gövdede, işaretçi ufuk kartında) | 'fixed' (ölçek kartta, işaret gövdede)
+  // opts.cage: kafesleme düğmesi çizilir. set(pitch°, bank°, {adj°, flag})
+  function ai(id, o = {}) {
+    const [bg, glass] = shell(id), K = 2.1, sky = o.bank !== 'fixed';
+    const scale = (r0) => {
+      let t = '';
+      [10, 20, -10, -20].forEach(a => t += tick(a, r0 + 4, r0 + 13, 2.2));
+      [30, -30, 60, -60].forEach(a => t += tick(a, r0, r0 + 13, 3));
+      [90, -90].forEach(a => t += tick(a, r0 + 2, r0 + 13, 3));
+      [45, -45].forEach(a => { const [x, y] = P(r0 + 9, a); t += `<path d="M0 -4.5 L3.6 3 L-3.6 3 Z" transform="translate(${f(x)} ${f(y)}) rotate(${a + 180})" fill="#f2f2ee"/>`; });
+      return t;
+    };
+    let s = bg + `<defs><clipPath id="cp${id}"><circle cx="100" cy="100" r="85"/></clipPath>
+<linearGradient id="ks${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f5fa8"/><stop offset=".8" stop-color="#3f93dc"/><stop offset="1" stop-color="#5aa6e6"/></linearGradient>
+<linearGradient id="kg${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4b22"/><stop offset=".25" stop-color="#6a3f1b"/><stop offset="1" stop-color="#3e2410"/></linearGradient></defs>
+<g clip-path="url(#cp${id})"><g class="air"><g class="aip">
+<rect x="-200" y="-560" width="600" height="660" fill="url(#ks${id})"/><rect x="-200" y="100" width="600" height="660" fill="url(#kg${id})"/>`;
+    [[-62, 60], [-28, 70], [28, 70], [62, 60]].forEach(([dx, dy]) => s += `<line x1="100" y1="100" x2="${100 + dx * 2.4}" y2="${100 + dy * 2.4}" stroke="#f2f2ee" stroke-opacity=".55" stroke-width="1.3"/>`);
+    s += `<line x1="-200" y1="100" x2="400" y2="100" stroke="#fff" stroke-width="2.4"/>`;
+    for (let p = -80; p <= 80; p += 5) {
+      if (!p || (Math.abs(p) > 30 && p % 10)) continue;
+      const y = f(100 - p * K), w = p % 10 ? 8 : 20;
+      s += `<line x1="${100 - w}" y1="${y}" x2="${100 + w}" y2="${y}" stroke="#fff" stroke-width="${p % 10 ? 1.4 : 1.8}"/>`;
+      if (!(p % 10)) { const l = Math.abs(p); s += `<text x="${100 - w - 8}" y="${y}" font-size="10.5" text-anchor="middle" dominant-baseline="central" fill="#fff">${l}</text><text x="${100 + w + 8}" y="${y}" font-size="10.5" text-anchor="middle" dominant-baseline="central" fill="#fff">${l}</text>`; }
+    }
+    s += '</g>';
+    s += `<path d="M14 100 A86 86 0 0 1 186 100 H162 A62 62 0 0 0 38 100 Z" fill="#2c78c6"/><path d="M14 100 A86 86 0 0 0 186 100 H162 A62 62 0 0 1 38 100 Z" fill="#6a4019"/><circle cx="100" cy="100" r="62" fill="none" stroke="#14171a" stroke-width="1.6"/><line x1="14" y1="100" x2="38" y2="100" stroke="#fff" stroke-width="2.4"/><line x1="162" y1="100" x2="186" y2="100" stroke="#fff" stroke-width="2.4"/>`;
+    s += sky ? `<path d="M100 29 L94.5 39.5 H105.5 Z" fill="#ffb21a" stroke="#4a2c00" stroke-width=".8"/>` : scale(71);
+    s += '</g></g>';
+    s += sky ? scale(72) + `<path d="M100 26 L95 16.5 H105 Z" fill="#f2f2ee"/>` : `<path d="M100 29 L94.5 17.5 H105.5 Z" fill="#ffb21a" stroke="#4a2c00" stroke-width=".8"/>`;
+    s += `<g class="aim"><line x1="100" y1="103" x2="100" y2="160" stroke="#4a2c00" stroke-width="5.5"/><line x1="100" y1="103" x2="100" y2="160" stroke="#f28c00" stroke-width="3"/>
+<path d="M50 100 H82 L91 108 M150 100 H118 L109 108" fill="none" stroke="#4a2c00" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M50 100 H82 L91 108 M150 100 H118 L109 108" fill="none" stroke="#f28c00" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="100" cy="100" r="4" fill="#f28c00" stroke="#4a2c00" stroke-width="1.2"/></g>
+<path d="M66 190 L80 156 Q100 146 120 156 L134 190 Z" fill="#1c1f22" stroke="#000" stroke-width="1.2"/>
+<g class="aif" style="display:none"><rect x="124" y="44" width="34" height="14" rx="2" fill="#d62828" stroke="#fff" stroke-width=".9" transform="rotate(28 141 51)"/><text x="141" y="51.5" font-size="10" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="#fff" transform="rotate(28 141 51)">OFF</text></g>
+<circle cx="100" cy="181" r="9" fill="url(#sc${id})" stroke="#0a0b0c" stroke-width="1.2"/><circle cx="100" cy="181" r="5" fill="none" stroke="#1a1c1f" stroke-width="1" stroke-dasharray="1.6 1.4"/>`;
+    if (o.cage) s += `<circle cx="168" cy="168" r="11" fill="url(#sc${id})" stroke="#0a0b0c" stroke-width="1.2"/><text x="168" y="166" font-size="5.6" font-weight="700" text-anchor="middle" fill="#111">PULL</text><text x="168" y="172.5" font-size="5.6" font-weight="700" text-anchor="middle" fill="#111">CAGE</text>`;
+    s += glass;
+    return {
+      svg: s, set(el, pitch = 0, bank = 0, x) {
+        x = x || {};
+        const p = Math.max(-90, Math.min(90, pitch || 0));
+        el.querySelector('.air').setAttribute('transform', `rotate(${f(-(bank || 0))} 100 100)`);
+        el.querySelector('.aip').setAttribute('transform', `translate(0 ${f(p * K)})`);
+        el.querySelector('.aim').setAttribute('transform', `translate(0 ${f(-(x.adj || 0) * K)})`);
+        el.querySelector('.aif').style.display = x.flag ? '' : 'none';
+      }
+    };
+  }
+  // Vakum (emme) göstergesi, 0–10 inHg, yeşil yay 4,5–5,5
+  function suc(id) {
+    const [bg, glass] = shell(id), A = v => -120 + v * 24;
+    let s = bg + `<path d="${arc(76, A(4.5), A(5.5))}" stroke="#2fae4e" stroke-width="10" fill="none"/>`;
+    for (let v = 0; v <= 10; v += .5) s += tick(A(v), v % 1 ? 75 : 70, 82, v % 1 ? 1.4 : 2.4);
+    for (let v = 0; v <= 10; v += 2) s += txt(A(v), 56, v, 15);
+    s += `<text x="100" y="142" font-size="11" text-anchor="middle" letter-spacing="1" fill="#f2f2ee">SUCTION</text><text x="100" y="155" font-size="7.5" text-anchor="middle" fill="#c8ccd0">INCHES OF MERCURY</text>`;
+    s += `<g class="sun"><path d="M98 108 L99 30 L101 30 L102 108 Z" fill="#f2f2ee"/></g>` + hub + glass;
+    return { svg: s, set(el, v) { const c = Math.max(-.3, Math.min(10.3, v)); el.querySelector('.sun').setAttribute('transform', `rotate(${f(A(c))} 100 100)`); } };
+  }
+  // döner pusula kartı (yön göstergesi ve HSI için)
+  const card = (r0, fs) => {
+    let c = `<circle cx="100" cy="100" r="${r0 + 2}" fill="#15171a"/>`;
+    for (let a = 0; a < 360; a += 5) c += tick(a, a % 10 ? r0 - 6 : r0 - 11, r0, a % 10 ? 1.2 : 2);
+    const lab = { 0: 'N', 90: 'E', 180: 'S', 270: 'W' };
+    for (let a = 0; a < 360; a += 30) { const [x, y] = P(r0 - 22, a); c += `<text x="${f(x)}" y="${f(y)}" font-size="${lab[a] ? fs + 3 : fs}" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="${lab[a] ? '#f2f2ee' : '#f2f2ee'}" transform="rotate(${a} ${f(x)} ${f(y)})">${lab[a] || a / 10}</text>`; }
+    return c;
+  };
+  const relMarks = () => { let m = ''; for (let a = 0; a < 360; a += 45) { if (!a) continue; const [x, y] = P(86, a); m += `<path d="M0 -4 L3.4 3 L-3.4 3 Z" transform="translate(${f(x)} ${f(y)}) rotate(${a + 180})" fill="${a % 90 ? '#f2f2ee' : '#ff8a3d'}"/>`; } return m; };
+  const bugPath = '<path d="M93 15 h14 v7 l-3 0 l-4 5 l-4 -5 l-3 0 z" fill="#ff8a3d" stroke="#5a2a00" stroke-width=".8"/>';
+  // Yön göstergesi (directional gyro). opts.bug: yön imleci. set(baş°, {bug})
+  function hi(id, o = {}) {
+    const [bg, glass] = shell(id);
+    let s = bg + `<g class="hic">${card(80, 15)}</g>`;
+    if (o.bug) s += `<g class="hib">${bugPath}</g>`;
+    s += relMarks() + `<path d="M100 13 L95 3.5 H105 Z" fill="#ff8a3d" transform="translate(0 4)"/>`;
+    s += `<path d="M100 62 C104 62 105 68 105 76 V90 L136 104 V112 L105 106 V126 L114 132 V138 L100 135 L86 138 V132 L95 126 V106 L64 112 V104 L95 90 V76 C95 68 96 62 100 62 Z" fill="none" stroke="#ff8a3d" stroke-width="2.6" stroke-linejoin="round"/>`;
+    s += `<circle cx="28" cy="172" r="12" fill="url(#sc${id})" stroke="#0a0b0c" stroke-width="1.2"/><text x="28" y="174" font-size="6.5" font-weight="700" text-anchor="middle" fill="#111">PUSH</text>`;
+    if (o.bug) s += `<circle cx="172" cy="172" r="12" fill="url(#sc${id})" stroke="#0a0b0c" stroke-width="1.2"/><text x="172" y="174" font-size="6.5" font-weight="700" text-anchor="middle" fill="#111">HDG</text>`;
+    s += glass;
+    return { svg: s, set(el, h, x) { x = x || {}; el.querySelector('.hic').setAttribute('transform', `rotate(${f(-h)} 100 100)`); const b = el.querySelector('.hib'); if (b) b.setAttribute('transform', `rotate(${f((x.bug != null ? x.bug : h) - h)} 100 100)`); } };
+  }
+  // Yatay durum göstergesi (HSI). set(baş°, {bug, crs, dev (−2,5..2,5 nokta), flag})
+  function hsi(id, o = {}) {
+    const [bg, glass] = shell(id);
+    let s = bg + `<g class="hsc">${card(82, 14)}</g>`;
+    s += `<g class="hsr"><path d="M100 30 L95 40 H98.5 V64 H101.5 V40 H105 Z" fill="#ffd24d"/><path d="M98.5 136 V170 H101.5 V136 Z" fill="#ffd24d"/>`;
+    for (const d of [-2, -1, 1, 2]) s += `<circle cx="${100 + d * 15}" cy="100" r="2.6" fill="none" stroke="#f2f2ee" stroke-width="1.4"/>`;
+    s += `<rect class="hsd" x="98.5" y="68" width="3" height="64" fill="#ffd24d"/><path class="hst" d="M100 76 L94 86 H106 Z" fill="#f2f2ee"/></g>`;
+    s += `<g class="hsb">${bugPath}</g>`;
+    s += relMarks() + `<path d="M100 13 L95 3.5 H105 Z" fill="#ff8a3d" transform="translate(0 4)"/>`;
+    s += `<path d="M100 88 V114 M88 98 H112 M94 112 H106" stroke="#f2f2ee" stroke-width="2.6" stroke-linecap="round"/>`;
+    s += `<g class="hsf" style="display:none"><rect x="30" y="40" width="34" height="14" rx="2" fill="#d62828" stroke="#fff" stroke-width=".9" transform="rotate(-30 47 47)"/><text x="47" y="47.5" font-size="9.5" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="#fff" transform="rotate(-30 47 47)">HDG</text></g>`;
+    s += `<circle cx="26" cy="174" r="12" fill="url(#sc${id})" stroke="#0a0b0c" stroke-width="1.2"/><text x="26" y="176" font-size="6.5" font-weight="700" text-anchor="middle" fill="#111">CRS</text><circle cx="174" cy="174" r="12" fill="url(#sc${id})" stroke="#0a0b0c" stroke-width="1.2"/><text x="174" y="176" font-size="6.5" font-weight="700" text-anchor="middle" fill="#111">HDG</text>`;
+    s += glass;
+    return {
+      svg: s, set(el, h, x) {
+        x = x || {};
+        el.querySelector('.hsc').setAttribute('transform', `rotate(${f(-h)} 100 100)`);
+        el.querySelector('.hsb').setAttribute('transform', `rotate(${f((x.bug != null ? x.bug : h) - h)} 100 100)`);
+        el.querySelector('.hsr').setAttribute('transform', `rotate(${f((x.crs != null ? x.crs : h) - h)} 100 100)`);
+        el.querySelector('.hsd').setAttribute('transform', `translate(${f(Math.max(-2.5, Math.min(2.5, x.dev || 0)) * 15)} 0)`);
+        el.querySelector('.hsf').style.display = x.flag ? '' : 'none';
+      }
+    };
+  }
+  // inklinometre: sıvı dolu eğri tüp ve top (b: −1..1, sağ +)
+  const tube = (cy, half) => {
+    const pts = []; for (let k = -10; k <= 10; k++) { const x = k / 10; pts.push([100 + x * half, cy - x * x * 7]); }
+    const up = pts.map(([x, y]) => `${f(x)} ${f(y - 9)}`), dn = pts.slice().reverse().map(([x, y]) => `${f(x)} ${f(y + 9)}`);
+    return `<path d="M${up.join(' L')} L${dn.join(' L')} Z" fill="#e9e5d3" stroke="#111" stroke-width="1.2"/><line x1="91" y1="${cy - 10}" x2="91" y2="${cy + 10}" stroke="#222" stroke-width="1.6"/><line x1="109" y1="${cy - 10}" x2="109" y2="${cy + 10}" stroke="#222" stroke-width="1.6"/><circle class="tcb" cx="100" cy="${cy}" r="7.6" fill="#111"/>`;
+  };
+  const ballSet = (el, b, cy, half) => { const x = Math.max(-1, Math.min(1, b || 0)) * (half - 9) / half; const c = el.querySelector('.tcb'); c.setAttribute('cx', f(100 + x * half)); c.setAttribute('cy', f(cy - x * x * 7)); };
+  const pflag = '<g class="pwf" style="display:none"><rect x="132" y="66" width="20" height="14" rx="2" fill="#d62828" stroke="#fff" stroke-width=".8"/></g><rect x="130" y="64" width="24" height="18" rx="3" fill="none" stroke="#3a3f45" stroke-width="2"/>';
+  // Dönüş koordinatörü. set(göst. dönüş hızı °/s (yatış hızı etkisi dahil), top −1..1, {flag})
+  function tc(id) {
+    const [bg, glass] = shell(id), K = 20 / 3;   // 3°/s = 20° kanat eğimi
+    let s = bg + `<text x="100" y="40" font-size="7.5" text-anchor="middle" fill="#c8ccd0">D.C.</text><text x="100" y="49" font-size="7.5" text-anchor="middle" fill="#c8ccd0">ELEC.</text>`;
+    s += tick(270, 64, 84, 4) + tick(90, 64, 84, 4) + tick(250, 64, 84, 4) + tick(110, 64, 84, 4);
+    s += `<text x="38" y="138" font-size="13" font-weight="700" fill="#f2f2ee">L</text><text x="153" y="138" font-size="13" font-weight="700" fill="#f2f2ee">R</text>`;
+    s += `<text x="100" y="118" font-size="7.5" text-anchor="middle" fill="#f2f2ee" letter-spacing=".5">TURN COORDINATOR</text>`;
+    s += tube(140, 40);
+    s += `<text x="100" y="166" font-size="10" font-weight="700" text-anchor="middle" fill="#f2f2ee">2 MIN.</text><text x="100" y="176" font-size="6.5" text-anchor="middle" fill="#c8ccd0">NO PITCH</text><text x="100" y="184" font-size="6.5" text-anchor="middle" fill="#c8ccd0">INFORMATION</text>`;
+    s += pflag;
+    s += `<g class="tca"><path d="M38 100 H88 M112 100 H162" stroke="#f4f4f0" stroke-width="5" stroke-linecap="round"/><path d="M100 100 V86" stroke="#f4f4f0" stroke-width="4" stroke-linecap="round"/><path d="M90 108 H110" stroke="#f4f4f0" stroke-width="3.5" stroke-linecap="round"/><circle cx="100" cy="100" r="9" fill="#f4f4f0"/></g>` + glass;
+    return { svg: s, set(el, r = 0, b = 0, x) { x = x || {}; el.querySelector('.tca').setAttribute('transform', `rotate(${f(Math.max(-40, Math.min(40, (r || 0) * K)))} 100 100)`); ballSet(el, b, 140, 40); el.querySelector('.pwf').style.display = x.flag ? '' : 'none'; } };
+  }
+  // Dönüş ve yatış göstergesi (turn-and-slip). set(dönüş hızı °/s, top −1..1, {flag})
+  function ts(id) {
+    const [bg, glass] = shell(id), K = 22 / 3;
+    let s = bg;
+    s += `<path d="M93 26 H107 V38 L100 44 L93 38 Z" fill="#f2f2ee"/>`;
+    [-22, 22].forEach(a => { s += `<g transform="rotate(${a} 100 112)"><path d="M93 30 H107 L104 42 H96 Z" fill="#f2f2ee"/></g>`; });
+    s += `<text x="44" y="58" font-size="16" font-weight="700" fill="#f2f2ee">L</text><text x="145" y="58" font-size="16" font-weight="700" fill="#f2f2ee">R</text>`;
+    s += tube(148, 40);
+    s += `<text x="100" y="174" font-size="10" font-weight="700" text-anchor="middle" fill="#f2f2ee">2 MIN TURN</text><text x="100" y="184" font-size="6.5" text-anchor="middle" fill="#c8ccd0">DC  ELEC</text>`;
+    s += pflag;
+    s += `<g class="tsn"><path d="M97 112 L98.5 46 L100 40 L101.5 46 L103 112 Z" fill="#f4f4f0"/><circle cx="100" cy="112" r="8" fill="#2b3036" stroke="#9aa0a6" stroke-width="1.5"/><circle cx="100" cy="112" r="2.5" fill="#9aa0a6"/></g>` + glass;
+    return { svg: s, set(el, r = 0, b = 0, x) { x = x || {}; el.querySelector('.tsn').setAttribute('transform', `rotate(${f(Math.max(-45, Math.min(45, (r || 0) * K)))} 100 112)`); ballSet(el, b, 148, 40); el.querySelector('.pwf').style.display = x.flag ? '' : 'none'; } };
+  }
+
+
+
+  /* ---------- Outside air temperature gauge (°C outer, °F inner) ---------- */
+  const oatA = c => -150 + (Math.max(-60, Math.min(50, c)) + 60) / 110 * 300;
+  U.oatAngle = oatA;
+  function oat(id) {
+    const [bg, glass] = shell(id);
+    let s = bg;
+    for (let c = -60; c <= 50; c += 2) s += tick(oatA(c), c % 10 ? 79 : 70, 86, c % 10 ? 1.1 : 2.6, c < 0 ? '#9fd0ff' : '#f2f2ee');
+    for (let c = -60; c <= 50; c += 20) s += txt(oatA(c), 58, c > 0 ? '+' + c : c < 0 ? '\u2212' + (-c) : c, 15, `font-weight="600" fill="${c < 0 ? '#9fd0ff' : '#f2f2ee'}"`);
+    s += '<circle cx="100" cy="100" r="44" fill="#1b1e22" stroke="#3a3f45"/>';
+    for (let fv = -70; fv <= 120; fv += 10) { const a = oatA((fv - 32) * 5 / 9); s += tick(a, 39, 44, fv % 50 ? 1 : 1.8, '#f2c318'); }
+    for (let fv = -50; fv <= 100; fv += 50) { const a = oatA((fv - 32) * 5 / 9); s += `<text fill="#f2c318" x="${f(P(32, a)[0])}" y="${f(P(32, a)[1])}" font-size="8.5" text-anchor="middle" dominant-baseline="central">${fv < 0 ? '\u2212' + (-fv) : fv}</text>`; }
+    s += '<text fill="#f2f2ee" x="100" y="128" font-size="9" text-anchor="middle" font-weight="600">°C</text><text fill="#f2c318" x="100" y="80" font-size="7.5" text-anchor="middle" font-weight="600">°F</text><text fill="#f2f2ee" x="100" y="165" font-size="7" text-anchor="middle">AIR TEMP</text>';
+    s += `<g class="n"><path d="M100 20 L103.8 96 L100 112 L96.2 96 Z" fill="#f4f4f0"/><rect x="97.6" y="100" width="4.8" height="22" rx="2" fill="#f4f4f0"/></g>` + hub + glass;
+    return { svg: s, set(el, c) { el.querySelector('.n').setAttribute('transform', `rotate(${f(oatA(c))} 100 100)`); } };
+  }
+
+
+  /* ---------- Magnetic (whiskey) compass: card window seen from behind; set(compass heading) ---------- */
+  function mc(id, o) {
+    const k = 2.2, cx = 100, lab = d => { const m = ((d % 360) + 360) % 360; return m === 0 ? 'N' : m === 90 ? 'E' : m === 180 ? 'S' : m === 270 ? 'W' : m % 30 === 0 ? String(m / 10) : ''; };
+    let strip = '';
+    for (let d = -180; d <= 540; d += 5) {
+      const x = f(-d * k), big = d % 10 === 0, l = lab(d);
+      strip += `<line x1="${x}" y1="${big ? 118 : 123}" x2="${x}" y2="132" stroke="#f2f2ee" stroke-width="${big ? 1.6 : 1}"/>`;
+      if (l) strip += `<text x="${x}" y="108" font-size="${l.length === 1 && isNaN(+l) ? 21 : 17}" font-weight="700" text-anchor="middle" fill="${l === 'N' ? '#ff6b6b' : '#f2f2ee'}">${l}</text>`;
+    }
+    const screws = [[18, 18], [182, 18], [18, 182], [182, 182]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="6" fill="url(#mcs${id})" stroke="#0a0b0c"/><line x1="${x - 3.5}" y1="${y + 2}" x2="${x + 3.5}" y2="${y - 2}" stroke="#111" stroke-width="1.5"/>`).join('');
+    const svg = `<defs><linearGradient id="mcc${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3f45"/><stop offset="1" stop-color="#15171a"/></linearGradient>
+<radialGradient id="mcs${id}" cx=".35" cy=".3"><stop offset="0" stop-color="#9aa0a6"/><stop offset="1" stop-color="#2c3034"/></radialGradient>
+<linearGradient id="mcw${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".75"/><stop offset=".28" stop-color="#000" stop-opacity="0"/><stop offset=".72" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".75"/></linearGradient>
+<linearGradient id="mch${id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".85"/><stop offset=".2" stop-color="#000" stop-opacity="0"/><stop offset=".8" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".85"/></linearGradient>
+<clipPath id="mck${id}"><rect x="24" y="66" width="152" height="80" rx="14"/></clipPath></defs>
+<rect x="2" y="2" width="196" height="196" rx="24" fill="url(#mcc${id})" stroke="#08090a" stroke-width="2"/>${screws}
+<rect x="18" y="58" width="164" height="96" rx="20" fill="#0b0c0e" stroke="#4a5057" stroke-width="3"/>
+<g clip-path="url(#mck${id})"><rect x="24" y="66" width="152" height="80" fill="#121417"/><g class="mcs">${strip}</g>
+<rect x="24" y="66" width="152" height="80" fill="url(#mcw${id})"/><rect x="24" y="66" width="152" height="80" fill="url(#mch${id})"/></g>
+<line x1="${cx}" y1="62" x2="${cx}" y2="150" stroke="#ffd24d" stroke-width="2.4"/>
+<text x="100" y="40" font-size="13" font-weight="700" text-anchor="middle" fill="#c9ced3">MAGNETIC</text>
+<rect x="56" y="162" width="88" height="24" rx="3" fill="#e8e6dc"/><text x="100" y="172" font-size="7" text-anchor="middle" fill="#333">FOR N  30  60  E  120  150</text><text x="100" y="182" font-size="7" text-anchor="middle" fill="#333">STEER</text>
+<path d="M28 74 Q100 60 172 74 L172 84 Q100 72 28 84 Z" fill="#fff" opacity=".07" pointer-events="none"/>`;
+    return { svg, set(el, h) { const m = ((h % 360) + 360) % 360; el.querySelector('.mcs').setAttribute('transform', `translate(${f(cx + m * k)} 0)`); } };
+  }
+
+
+  /* ---------- Hücum açısı göstergesi (LED'li, genel tasarım). set(f, {off})
+     f: kritik hücum açısına göre oran (0 = sıfır kaldırma açısı, 1 = kritik açı). ---------- */
+  const aoaLeds = (fv, off) => {
+    const L = (r, b, y, g, w = 0) => ({ r, b, y, g, w });
+    if (off || fv == null || fv < .12) return L(0, 0, 0, 0);
+    if (fv < .36) return L(0, 0, 0, 1);
+    if (fv < .44) return L(0, 0, 1, 1);
+    if (fv < .49) return L(0, 0, 1, 0);
+    if (fv < .51) return L(0, 1, 1, 0);
+    if (fv < .6) return L(0, 1, 0, 0);
+    if (fv < .64) return L(1, 1, 0, 0);
+    if (fv < .78) return L(1, 0, 0, 0);
+    return L(1, 0, 0, 0, 1);
+  };
+  U.aoaBands = [[0, .12, 'none'], [.12, .36, 'g'], [.36, .44, 'gy'], [.44, .49, 'y'], [.49, .51, 'yb'], [.51, .6, 'b'], [.6, .64, 'br'], [.64, .78, 'r'], [.78, 1.01, 'w']];
+  U.aoaLeds = aoaLeds;
+  U.aoaText = fv => { const l = aoaLeds(fv); return l.w ? 'kırmızı ok yanıp sönüyor, sesli uyarı: kritik açıya çok yakın' : l.r && l.b ? 'mavi halka ve kırmızı ok: en uygun açının biraz üstü' : l.r ? 'kırmızı ok: kritik açıya yaklaşılıyor' : l.b && l.y ? 'sarı ok ve mavi halka: en uygun açıya yaklaşılıyor' : l.b ? 'mavi halka: yaklaşma için en uygun hücum açısı' : l.y && l.g ? 'yeşil çizgi ve sarı ok' : l.y ? 'sarı ok: en uygun açının altında' : l.g ? 'yeşil çizgi: seyir hücum açısı' : 'ışık yok: gösterilecek hücum açısı bilgisi yok'; };
+  function aoa(id) {
+    const dim = '#2a2e33';
+    let s = `<defs><linearGradient id="ah${id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2b2f34"/><stop offset=".5" stop-color="#3b4047"/><stop offset="1" stop-color="#1c1f23"/></linearGradient>
+<filter id="ag${id}" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+    s += `<rect x="58" y="4" width="84" height="192" rx="14" fill="url(#ah${id})" stroke="#0a0b0c" stroke-width="2"/><rect x="66" y="12" width="68" height="160" rx="8" fill="#08090a"/>`;
+    s += `<path class="lr" d="M72 22 L128 22 L100 64 Z M86 30 L114 30 L100 51 Z" fill-rule="evenodd" fill="${dim}"/>`;
+    s += `<circle class="lb" cx="100" cy="92" r="15" fill="none" stroke="${dim}" stroke-width="9"/>`;
+    s += `<path class="ly" d="M100 116 L128 156 L72 156 Z M100 129 L114 149 L86 149 Z" fill-rule="evenodd" fill="${dim}"/>`;
+    s += `<rect class="lg" x="78" y="161" width="44" height="7" rx="2" fill="${dim}"/>`;
+    s += `<circle cx="84" cy="184" r="4" fill="#0d0e10" stroke="#55595e"/><circle cx="116" cy="184" r="4" fill="#3a3f45" stroke="#55595e"/><text x="100" y="187" font-size="6" text-anchor="middle" fill="#8c9196">AOA</text>`;
+    return { svg: s, set(el, fv, x) {
+      x = x || {}; const l = aoaLeds(fv, x.off);
+      const on = (c, k, col, attr) => { const e = el.querySelector(c); e.setAttribute(attr, l[k] ? col : dim); e.setAttribute('filter', l[k] ? `url(#ag${id})` : ''); };
+      on('.lr', 'r', '#ff2a2a', 'fill'); on('.lb', 'b', '#2f7bff', 'stroke'); on('.ly', 'y', '#ffd400', 'fill'); on('.lg', 'g', '#22d14b', 'fill');
+      el.querySelector('.lr').style.animation = l.w ? 'aoablink .5s steps(2) infinite' : '';
+    } };
+  }
+
+
+  /* ---------- Radyo altimetre (analog). set(h ft, {dh, lamp, flag}); 2500 ft üstünde ibre maskenin arkasına girer ---------- */
+  const raA = h => { if (h == null || isNaN(h)) return 145; if (h > 2500) return 145; if (h < 0) return 185 + Math.max(-20, h) * .35; if (h <= 500) return (185 + h * .35) % 360; if (h <= 1000) return (h - 500) / 500 * 55; if (h <= 2000) return 55 + (h - 1000) / 1000 * 40; return 95 + (h - 2000) / 500 * 13; };
+  U.raAngle = raA;
+  function ra(id, o = {}) {
+    const [bg, glass] = shell(id);
+    let s = bg;
+    for (let h = 0; h <= 500; h += 50) s += tick(raA(h), h % 100 ? 78 : 70, 86, h % 100 ? 1.4 : 2.8);
+    for (let h = 600; h <= 900; h += 100) s += tick(raA(h), 78, 86, 1.4);
+    [1000, 2000, 2500].forEach(h => s += tick(raA(h), 70, 86, 2.8)); s += tick(raA(1500), 78, 86, 1.4);
+    [0, 100, 200, 300, 400, 500].forEach(h => s += txt(raA(h), 58, h / 100, 18, 'font-weight="700"'));
+    s += txt(raA(1000), 57, '10', 16, 'font-weight="700"') + txt(raA(2000), 57, '20', 16, 'font-weight="700"');
+    s += `<g class="rdh"><path d="M100 13 L94 4 H106Z" fill="#ffc400" stroke="#6b5200" stroke-width=".8"/></g>`;
+    s += `<g class="pwf" style="display:none"><rect x="122" y="40" width="30" height="16" rx="2" fill="#d62828" stroke="#fff" stroke-width=".8" transform="rotate(28 137 48)"/><text x="137" y="51.5" font-size="8" font-weight="700" fill="#fff" text-anchor="middle" transform="rotate(28 137 48)">OFF</text></g>`;
+    s += `<g class="n"><path d="M100 20 L103.6 98 L100 108 L96.4 98 Z" fill="#f4f4f0"/></g>`;
+    const P2 = (r, a) => [100 + r * Math.sin(rad(a)), 100 - r * Math.cos(rad(a))];
+    const [m0x, m0y] = P2(88, 112), [m1x, m1y] = P2(88, 177);
+    s += `<path d="M100 100 L${f(m0x)} ${f(m0y)} A88 88 0 0 1 ${f(m1x)} ${f(m1y)} Z" fill="#2a2e33" stroke="#0a0b0c" stroke-width="1"/>`;
+    s += `<text x="138" y="128" font-size="9.5" font-weight="700" text-anchor="middle" fill="#f2f2ee">RAD ALT</text><text x="138" y="140" font-size="7.5" text-anchor="middle" fill="#c8ccd0">FT × 100</text>`;
+    s += `<circle class="rlamp" cx="36" cy="36" r="8" fill="#4a3d12" stroke="#111" stroke-width="1.2"/><text x="36" y="56" font-size="8.5" font-weight="700" text-anchor="middle" fill="#f2f2ee">DH</text>`;
+    s += `<circle cx="166" cy="166" r="11" fill="#1b1e22" stroke="#55595e" stroke-width="1.5"/><path d="M166 159 L172 170 H160Z" fill="none" stroke="#ffc400" stroke-width="1.6"/>`;
+    s += hub + glass;
+    return { svg: s, set(el, h, x) {
+      x = x || {}; const a = x.flag ? 145 : raA(h);
+      el.querySelector('.n').setAttribute('transform', `rotate(${f(a)} 100 100)`);
+      const dh = x.dh == null ? (o.dh == null ? 200 : o.dh) : x.dh; el.querySelector('.rdh').setAttribute('transform', `rotate(${f(raA(Math.min(2500, dh)))} 100 100)`);
+      const l = el.querySelector('.rlamp'); l.setAttribute('fill', x.lamp ? '#ffc400' : '#4a3d12'); l.setAttribute('filter', x.lamp ? 'drop-shadow(0 0 4px #ffc400)' : '');
+      el.querySelector('.pwf').style.display = x.flag ? '' : 'none';
+    } };
+  }
+
+  /* ---------- Machmetre (pnömatik). set(M, {mmo}); ölçek 0,3–1,0; 0,3 altında ibre durdurucuda ---------- */
+  const machA = M => { if (M == null || isNaN(M) || M < .3) return 212; return 220 + (Math.min(M, 1.02) - .3) / .7 * 280; };
+  U.machAngle = machA;
+  function mach(id, o = {}) {
+    const [bg, glass] = shell(id);
+    let s = bg;
+    for (let k = 30; k <= 100; k++) { const M = k / 100; s += tick(machA(M), k % 10 === 0 ? 69 : k % 5 === 0 ? 74 : 79, 86, k % 10 === 0 ? 2.6 : k % 5 === 0 ? 1.8 : 1); }
+    for (let k = 3; k <= 10; k++) s += txt(machA(k / 10), 57, k === 10 ? '1.0' : '.' + k, k === 10 ? 15 : 17, 'font-weight="700"');
+    s += '<path d="M' + P(88, 212)[0].toFixed(1) + ' ' + P(88, 212)[1].toFixed(1) + 'L' + P(80, 212)[0].toFixed(1) + ' ' + P(80, 212)[1].toFixed(1) + '" stroke="#8c9196" stroke-width="3" stroke-linecap="round"/>';
+    s += '<text fill="#f2f2ee" x="100" y="72" font-size="13" text-anchor="middle" font-weight="700" letter-spacing="1">MACH</text><text fill="#c8ccd0" x="100" y="136" font-size="7.5" text-anchor="middle" letter-spacing=".6">MACH NUMBER</text>';
+    s += `<defs><pattern id="mb${id}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fff"/><rect width="3" height="6" fill="#d1222a"/></pattern></defs>`;
+    s += `<g class="m"><path d="M100 18 L103 92 L97 92 Z" fill="url(#mb${id})" stroke="#000" stroke-width=".6"/></g>`;
+    s += `<g class="n"><path d="M100 22 L104 96 L100 112 L96 96 Z" fill="#f4f4f0"/><rect x="97.8" y="100" width="4.4" height="20" rx="2" fill="#f4f4f0"/></g>` + hub + glass;
+    return { svg: s, set(el, M, x) {
+      x = x || {}; el.querySelector('.n').setAttribute('transform', `rotate(${f(machA(M))} 100 100)`);
+      const mm = x.mmo != null ? x.mmo : o.mmo; const g = el.querySelector('.m');
+      g.style.display = mm ? '' : 'none'; if (mm) g.setAttribute('transform', `rotate(${f(machA(mm))} 100 100)`);
+    } };
+  }
+
+  /* ---------- IAS/Mach göstergesi (ADC'den beslenir). set(ias kt, {mach, vmo, bug, flag}); ölçek 60–420 kt ---------- */
+  const asimA = v => { v = Math.max(55, Math.min(425, v)); return v <= 200 ? (v - 60) / 140 * 170 : 170 + (v - 200) / 220 * 160; };
+  U.asimAngle = asimA;
+  function asim(id, o = {}) {
+    const [bg, glass] = shell(id);
+    let s = bg;
+    for (let v = 60; v <= 420; v += 10) { const lab = v <= 200 ? v % 20 === 0 : v % 40 === 0; const med = v <= 200 ? false : v % 20 === 0; s += tick(asimA(v), lab ? 70 : med ? 75 : 79, 86, lab ? 2.6 : med ? 1.7 : 1.1); }
+    [60, 80, 100, 120, 140, 160, 180, 200, 240, 280, 320, 360, 400].forEach(v => s += txt(asimA(v), 58.5, v, v >= 100 ? 12.5 : 13.5, 'font-weight="700"'));
+    s += '<rect x="72" y="62" width="56" height="20" rx="3" fill="#050607" stroke="#4a4f55"/><text class="mw" x="100" y="77" font-size="15" font-weight="700" text-anchor="middle" fill="#f2f2ee" font-family="\'DejaVu Sans Mono\',monospace">.000</text>';
+    s += '<text x="100" y="58" font-size="7" text-anchor="middle" fill="#c8ccd0" letter-spacing=".6">MACH</text>';
+    s += '<rect x="78" y="120" width="44" height="20" rx="3" fill="#050607" stroke="#4a4f55"/><text class="iw" x="100" y="135" font-size="15" font-weight="700" text-anchor="middle" fill="#f2f2ee" font-family="\'DejaVu Sans Mono\',monospace">000</text>';
+    s += '<text x="100" y="151" font-size="7" text-anchor="middle" fill="#c8ccd0" letter-spacing=".6">KNOTS</text>';
+    s += `<defs><pattern id="ab${id}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fff"/><rect width="3" height="6" fill="#d1222a"/></pattern></defs>`;
+    s += `<g class="bug"><path d="M100 13.5 L95 5 H105 Z" fill="#f2f2ee" stroke="#111" stroke-width=".7"/><rect x="97.5" y="5" width="5" height="3" fill="#ff8a1c"/></g>`;
+    s += `<g class="m"><path d="M100 18 L103 92 L97 92 Z" fill="url(#ab${id})" stroke="#000" stroke-width=".6"/></g>`;
+    s += `<g class="fl" style="display:none"><rect x="116" y="92" width="30" height="15" rx="2" fill="#d62828" stroke="#fff" stroke-width=".8"/><text x="131" y="103" font-size="8.5" font-weight="700" fill="#fff" text-anchor="middle">OFF</text></g>`;
+    s += `<g class="n"><path d="M100 22 L104 96 L100 112 L96 96 Z" fill="#f4f4f0"/><rect x="97.8" y="100" width="4.4" height="20" rx="2" fill="#f4f4f0"/></g>` + hub + glass;
+    return { svg: s, set(el, v, x) {
+      x = x || {}; const fl = !!x.flag;
+      el.querySelector('.n').setAttribute('transform', `rotate(${f(fl ? asimA(55) : asimA(v))} 100 100)`);
+      const vm = x.vmo != null ? x.vmo : o.vmo; const m = el.querySelector('.m'); m.style.display = vm ? '' : 'none'; if (vm) m.setAttribute('transform', `rotate(${f(asimA(vm))} 100 100)`);
+      const bg = x.bug != null ? x.bug : o.bug; const b = el.querySelector('.bug'); b.style.display = bg ? '' : 'none'; if (bg) b.setAttribute('transform', `rotate(${f(asimA(bg))} 100 100)`);
+      const M = x.mach != null ? x.mach : o.mach; el.querySelector('.mw').textContent = fl || M == null ? '\u2013\u2013\u2013' : (M >= 1 ? M.toFixed(2) : '.' + String(Math.round(Math.max(0, M) * 1000)).padStart(3, '0').slice(-3));
+      el.querySelector('.iw').textContent = fl ? '\u2013\u2013\u2013' : String(Math.round(Math.max(0, v))).padStart(3, '0');
+      el.querySelector('.fl').style.display = fl ? '' : 'none';
+    } };
+  }
+
+  const kinds = { asi, alt, altdrum, vsi, ai, hi, hsi, tc, ts, vmo, oat, mc, suc, aoa, ra, mach, asim };
+  const labels = { mach: 'Machmetre', asim: 'IAS/Mach göstergesi', ra: 'Radyo altimetre', aoa: 'Hücum açısı göstergesi', ts: 'Dönüş ve yatış göstergesi', hsi: 'Yatay durum göstergesi (HSI)', suc: 'Vakum göstergesi', mc: 'Manyetik pusula', oat: 'Dış hava sıcaklığı göstergesi', vmo: 'Azami izin verilen hız göstergesi', asi: 'Hava hızı göstergesi', alt: 'Altimetre', altdrum: 'Sayaçlı altimetre', vsi: 'Dikey hız göstergesi', ai: 'Yapay ufuk', hi: 'Yön göstergesi', tc: 'Dönüş koordinatörü' };
+  U.mount = function (el, kind, opts = {}) {
+    const id = 'i' + (++uid), g = kinds[kind](id, opts);
+    el.innerHTML = svgOpen(opts.label || labels[kind]) + g.svg + '</svg>';
+    const svg = el.firstChild;
+    const api = { el: svg, set: (...a) => g.set(svg, ...a) };
+    if (opts.value != null) api.set(opts.value, opts.kol != null ? opts.kol : opts.v2);
+    return api;
+  };
+})(window.UGS);
+
+/* UGS air: ISA troposphere and air-data relations shared by all weeks (hPa, ft, kt, °C) */
+window.UGS = window.UGS || {};
+{
+  const P0 = 1013.25, K = 6.8755856e-6, N = 5.2558797, A0 = 661.4786;
+  const HT = 36089.24, PT = P0 * Math.pow(1 - K * HT, N), SH = 20805.8;  // tropopause (11 km), its pressure, isothermal scale height (ft)
+  const pAt = h => h <= HT ? P0 * Math.pow(1 - K * h, N) : PT * Math.exp(-(h - HT) / SH);   // ISA static pressure at pressure altitude h (to 65,617 ft)
+  const hAt = p => p >= PT ? (1 - Math.pow(p / P0, 1 / N)) / K : HT - SH * Math.log(p / PT);  // pressure altitude from static pressure
+  const isaT = h => h <= HT ? 15 - 0.0019812 * h : -56.5;        // ISA temperature, °C
+  const qcOf = v => P0 * (Math.pow(1 + 0.2 * (v / A0) ** 2, 3.5) - 1);   // impact pressure for a CAS
+  const casOf = q => q <= 0 ? 0 : A0 * Math.sqrt(5 * (Math.pow(q / P0 + 1, 2 / 7) - 1));
+  const machOf = (cas, p) => Math.sqrt(5 * (Math.pow(qcOf(cas) / p + 1, 2 / 7) - 1));
+  const machQ = (q, p) => q <= 0 ? 0 : Math.sqrt(5 * (Math.pow(q / p + 1, 2 / 7) - 1));   // Mach from impact/static pressure ratio
+  const qcM = (M, p) => p * (Math.pow(1 + 0.2 * M * M, 3.5) - 1);                     // impact pressure for a Mach number
+  const sos = tc => A0 * Math.sqrt((tc + 273.15) / 288.15);     // speed of sound, kt
+  const easOf = (cas, h) => { const p = pAt(h); return A0 * machOf(cas, p) * Math.sqrt(p / P0); };
+  const tasOf = (cas, h, tc) => machOf(cas, pAt(h)) * sos(tc);
+  const sigma = (h, tc) => (pAt(h) / P0) * (288.15 / (tc + 273.15)); // density ratio
+  const rhoOf = (h, tc) => pAt(h) * 100 / (287.053 * (tc + 273.15));  // density, kg/m3
+  window.UGS.air = Object.assign(window.UGS.air || {}, { P0, K, N, A0, HT, pAt, hAt, isaT, qcOf, casOf, machOf, machQ, qcM, sos, easOf, tasOf, sigma, rhoOf });
+}
+
+/* UGS core: storage, term pop-ups, instruments in text, quiz, flashcards, reset.
+   Shared by every week; week-specific code lives in weeks/wNN/page.js */
+window.UGS = window.UGS || {};
+{
+  const U = window.UGS;
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  U.$ = $; U.$$ = $$;
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  U.esc = esc;
+  const D = U.data = JSON.parse($('#ugs-data').textContent);
+
+  /* ---------- storage (this browser only) ---------- */
+  const KEY = 'ugs:w' + String(D.week).padStart(2, '0');
+  const blank = () => ({ quiz: {}, cards: {}, tasks: {} });
+  let st = blank();
+  try { st = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { }
+  U.state = st;
+  U.save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { } };
+  const resetFns = [];
+  U.onReset = fn => resetFns.push(fn);
+
+  /* ---------- instruments placed in the text ---------- */
+  $$('[data-inst]').forEach(el => { let o = {}; try { o = JSON.parse(el.dataset.opts || '{}'); } catch (e) { } U.mount(el, el.dataset.inst, Object.assign({ value: el.dataset.v != null ? +el.dataset.v : null, kol: el.dataset.kol ? +el.dataset.kol : null, v2: el.dataset.v2 != null ? +el.dataset.v2 : null }, o)); });
+
+  /* ---------- term pop-ups (Turkish / English) ---------- */
+  const pop = document.createElement('div');
+  pop.id = 'termpop'; pop.setAttribute('role', 'dialog'); pop.hidden = true;
+  document.body.appendChild(pop);
+  let openFor = null;
+  function showTerm(btn) {
+    const t = D.terms[btn.dataset.k];
+    if (!t) return;
+    pop.innerHTML = `<button class="x" aria-label="Kapat">×</button><p class="tt"><b>${esc(t.tr)}</b> <span lang="en">${esc(t.en)}</span></p><p>${esc(t.dtr)}</p><p lang="en" class="en">${esc(t.den)}</p>`;
+    pop.hidden = false; openFor = btn;
+    const r = btn.getBoundingClientRect(), w = Math.min(340, innerWidth - 24);
+    pop.style.width = w + 'px';
+    let x = r.left + scrollX + r.width / 2 - w / 2;
+    x = Math.max(scrollX + 12, Math.min(x, scrollX + innerWidth - w - 12));
+    pop.style.left = x + 'px';
+    const h = pop.offsetHeight;
+    const below = r.bottom + 8 + h < innerHeight;
+    pop.style.top = (below ? r.bottom + scrollY + 8 : r.top + scrollY - h - 8) + 'px';
+    $('.x', pop).focus({ preventScroll: true });
+  }
+  function hideTerm() { if (!pop.hidden) { pop.hidden = true; if (openFor) openFor.focus({ preventScroll: true }); openFor = null; } }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.term');
+    if (b) { e.preventDefault(); openFor === b && !pop.hidden ? hideTerm() : showTerm(b); return; }
+    if (e.target.closest('#termpop .x') || !e.target.closest('#termpop')) hideTerm();
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') hideTerm(); });
+  addEventListener('resize', hideTerm);
+
+  /* ---------- quiz ---------- */
+  const qBox = $('#quizlist');
+  const typeName = { mc: 'Çoktan seçmeli', gauge: 'Gösterge okuma', diag: 'Arıza teşhisi' };
+  function renderQuiz() {
+    if (!qBox) return;
+    qBox.innerHTML = D.quiz.map((q, i) => `<article class="q" id="q-${q.id}" data-i="${i}">
+      <p class="qmeta"><span>Soru ${i + 1} / ${D.quiz.length}</span><span class="qt ${q.type}">${typeName[q.type]}</span></p>
+      <h3>${q.q}</h3>
+      ${q.g ? `<div class="qg">${q.g.map((g, j) => `<figure><div class="gi" data-q="${i}" data-j="${j}"></div>${g.cap ? `<figcaption>${g.cap}</figcaption>` : ''}</figure>`).join('')}</div>` : ''}
+      <div class="opts">${q.opts.map((o, j) => `<button class="opt" data-j="${j}">${o}</button>`).join('')}</div>
+      <div class="fb" aria-live="polite"></div></article>`).join('');
+    $$('.gi', qBox).forEach(el => { const g = D.quiz[+el.dataset.q].g[+el.dataset.j]; U.mount(el, g.k, Object.assign({ value: g.v, v2: g.v2, label: 'Soru göstergesi' }, g.o || {})); });
+    D.quiz.forEach(q => { if (st.quiz[q.id] != null) mark(q, st.quiz[q.id]); });
+    score();
+  }
+  function mark(q, j) {
+    const card = $('#q-' + q.id), ok = j === q.a;
+    $$('.opt', card).forEach((b, k) => { b.disabled = true; b.classList.toggle('right', k === q.a); b.classList.toggle('wrong', k === j && !ok); });
+    card.classList.add('done');
+    $('.fb', card).innerHTML = `<p><b class="${ok ? 'ok' : 'no'}">${ok ? (q.yes || 'Doğru.') : (q.no || 'Tam değil.')}</b> ${q.ex}</p><button class="again" data-id="${q.id}">Bu soruyu yeniden dene</button>`;
+  }
+  function score() {
+    const n = D.quiz.length, ans = D.quiz.filter(q => st.quiz[q.id] != null), ok = ans.filter(q => st.quiz[q.id] === q.a).length;
+    const el = $('#qscore');
+    if (el) el.innerHTML = `<b>${ok}</b> doğru · ${ans.length} / ${n} yanıtlandı<span class="bar"><i style="width:${ans.length / n * 100}%"></i></span>`;
+  }
+  qBox && qBox.addEventListener('click', e => {
+    const o = e.target.closest('.opt');
+    if (o) {
+      const q = D.quiz[+o.closest('.q').dataset.i], j = +o.dataset.j;
+      st.quiz[q.id] = j; U.save(); mark(q, j); score(); return;
+    }
+    const a = e.target.closest('.again');
+    if (a) {
+      delete st.quiz[a.dataset.id]; U.save();
+      const card = $('#q-' + a.dataset.id);
+      card.classList.remove('done');
+      $$('.opt', card).forEach(b => { b.disabled = false; b.classList.remove('right', 'wrong'); });
+      $('.fb', card).innerHTML = ''; score();
+    }
+  });
+
+  /* ---------- flashcards ---------- */
+  const fBox = $('#cards');
+  function renderCards() {
+    if (!fBox) return;
+    const only = $('#onlynew') && $('#onlynew').checked;
+    const keys = D.glossary.filter(k => !(only && st.cards[k]));
+    fBox.innerHTML = keys.map(k => {
+      const t = D.terms[k];
+      return `<div class="card${st.cards[k] ? ' known' : ''}" data-k="${k}">
+        <button class="flip" aria-label="Kartı çevir: ${esc(t.tr)}"><span class="front"><b>${esc(t.tr)}</b><small>Çevirmek için dokunun</small></span>
+        <span class="back"><b lang="en">${esc(t.en)}</b><span>${esc(t.dtr)}</span></span></button>
+        <button class="kn" aria-pressed="${!!st.cards[k]}">${st.cards[k] ? 'Öğrendim ✓' : 'Öğrendim olarak işaretle'}</button></div>`;
+    }).join('') || '<p class="muted">Tüm kartları öğrendiniz.</p>';
+    const n = D.glossary.filter(k => st.cards[k]).length;
+    $('#cardcount') && ($('#cardcount').textContent = `${n} / ${D.glossary.length} kart öğrenildi`);
+  }
+  fBox && fBox.addEventListener('click', e => {
+    const c = e.target.closest('.card'); if (!c) return;
+    if (e.target.closest('.flip')) c.classList.toggle('on');
+    if (e.target.closest('.kn')) { const k = c.dataset.k; st.cards[k] ? delete st.cards[k] : st.cards[k] = 1; U.save(); renderCards(); }
+  });
+  $('#onlynew') && $('#onlynew').addEventListener('change', renderCards);
+  const cstep = d => { const c = fBox && fBox.querySelector('.card'); if (c) fBox.scrollBy({ left: d * (c.offsetWidth + 12), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); };
+  $('#cprev') && $('#cprev').addEventListener('click', () => cstep(-1));
+  $('#cnext') && $('#cnext').addEventListener('click', () => cstep(1));
+  fBox && fBox.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { e.preventDefault(); cstep(-1); } if (e.key === 'ArrowRight') { e.preventDefault(); cstep(1); } });
+
+  /* ---------- reset (two-step, no confirm dialog) ---------- */
+  $$('.reset').forEach(b => {
+    let armed = 0, t;
+    const label = b.textContent;
+    b.addEventListener('click', () => {
+      if (!armed) { armed = 1; b.textContent = 'Emin misiniz? Silmek için tekrar tıklayın'; b.classList.add('armed'); t = setTimeout(() => { armed = 0; b.textContent = label; b.classList.remove('armed'); }, 4000); return; }
+      clearTimeout(t); armed = 0; b.textContent = 'Sıfırlandı'; b.classList.remove('armed');
+      setTimeout(() => b.textContent = label, 1800);
+      Object.assign(st, blank()); try { localStorage.removeItem(KEY); } catch (e) { }
+      renderQuiz(); renderCards(); resetFns.forEach(fn => fn());
+    });
+  });
+
+
+  /* ---------- helpers for week scripts ---------- */
+  U.nf = (v, d = 0) => Number(v).toLocaleString('tr-TR', { minimumFractionDigits: d, maximumFractionDigits: d });
+  U.seg = (id, cb) => {
+    const g = $('#' + id); if (!g) return;
+    g.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $$('button', g).forEach(x => x.setAttribute('aria-pressed', x === b)); cb(b.dataset, b); });
+  };
+  U.segSet = (id, key, val) => $$('#' + id + ' button').forEach(b => b.setAttribute('aria-pressed', b.dataset[key] === String(val)));
+  /* guided lab tasks: defs = [{id,title,steps[],cond(),q,opts[],a,ex}] rendered into #tasks */
+  U.tasks = defs => {
+    const box = $('#tasks');
+    const render = () => {
+      const S = st.tasks;
+      box.innerHTML = defs.map((t, i) => {
+        const s = S[t.id] || {}, met = !!s.met, ans = s.ans;
+        return `<article class="task${ans === t.a ? ' ok' : ''}" data-t="${t.id}">
+          <h3>Görev ${i + 1}: ${t.title} <span class="st">${ans === t.a ? 'Tamamlandı' : met ? 'Koşul sağlandı' : 'Bekliyor'}</span></h3>
+          <ol>${t.steps.map(x => `<li>${x}</li>`).join('')}</ol>
+          ${met ? `<p><b>${t.q}</b></p><div class="opts">${t.opts.map((o, j) => `<button class="opt${ans != null ? (j === t.a ? ' right' : j === ans ? ' wrong' : '') : ''}" data-j="${j}" ${ans != null ? 'disabled' : ''}>${o}</button>`).join('')}</div>
+            ${ans != null ? `<div class="fb"><p><b class="${ans === t.a ? 'ok' : 'no'}">${ans === t.a ? 'Doğru.' : 'Tam değil.'}</b> ${t.ex}</p><button class="again" data-t="${t.id}">Yeniden dene</button></div>` : ''}`
+          : '<p class="muted small">Koşul sağlandığında soru burada açılacak.</p>'}</article>`;
+      }).join('');
+    };
+    box.addEventListener('click', e => {
+      const o = e.target.closest('.opt'), a = e.target.closest('.again');
+      if (o) { st.tasks[o.closest('.task').dataset.t].ans = +o.dataset.j; U.save(); render(); }
+      if (a) { delete st.tasks[a.dataset.t].ans; U.save(); render(); }
+    });
+    const check = () => { let ch = false; defs.forEach(t => { if (!(st.tasks[t.id] && st.tasks[t.id].met) && t.cond()) { st.tasks[t.id] = { met: 1 }; ch = true; } }); if (ch) { U.save(); render(); } };
+    resetFns.push(render); render();
+    return { render, check };
+  };
+
+  renderQuiz(); renderCards();
+}
+
+/* UGS case: kaza incelemesi oynatıcısı (zaman çizelgesi, göstergeler, kokpit dökümü, sentez uyarı sesleri, karar noktaları),
+   kaza zinciri ve tıklanabilir SVG yardımcıları. Veriler: UGS.data.tl (timeline.json) */
+{
+  const U = window.UGS, $ = U.$, $$ = U.$$, esc = U.esc;
+  const TL = U.data.tl || {};
+  const pad = n => String(n).padStart(2, '0');
+  const clk = sec => { const s = ((Math.round(sec) % 86400) + 86400) % 86400; return pad(Math.floor(s / 3600)) + ':' + pad(Math.floor(s / 60) % 60) + ':' + pad(s % 60); };
+  const parseClk = s => { const [h, m, x] = String(s || '0:0:0').split(':').map(Number); return h * 3600 + m * 60 + (x || 0); };
+  const interp = (keys, t) => {
+    if (!keys || !keys.length) return null;
+    if (t <= keys[0][0]) return keys[0][1];
+    for (let i = 1; i < keys.length; i++) {
+      const [t1, v1] = keys[i];
+      if (t <= t1) { const [t0, v0] = keys[i - 1]; return t1 === t0 ? v1 : v0 + (v1 - v0) * (t - t0) / (t1 - t0); }
+    }
+    return keys[keys.length - 1][1];
+  };
+  U.caseState = t => {
+    const s = { t };
+    for (const k in (TL.vars || {})) s[k] = interp(TL.vars[k], t);
+    if (TL.vars && TL.vars.alt) s.vs = (interp(TL.vars.alt, t + 1) - interp(TL.vars.alt, t - 1)) / 2 * 60;
+    return s;
+  };
+  U.caseSrc = (k, t) => { for (const [a, b, l] of ((TL.src || {})[k] || [])) if (t >= a && t <= b) return l; return 'tahmini'; };
+  U.caseClock = t => clk(parseClk(TL.clock0) + t);
+  const SRCL = Object.assign({ rapor: 'rapor', hesap: 'hesap', tahmini: 'tahmini', faa: 'FAA özeti', dokum: 'döküm', atc: 'ATC', fdr: 'FDR', cikarim: 'çıkarım' }, TL.srcLabels || {});
+  U.srcBadge = l => `<i class="sb ${esc(l)}">${esc(SRCL[l] || l)}</i>`;
+
+  /* ---------- tıklanabilir SVG parçaları ---------- */
+  U.clickable = (root, fn) => {
+    // dar ekranda çizimdeki küçük kutular zor seçilir: aynı parçalar için dokunmatik düğme satırı
+    const chips = document.createElement('div'); chips.className = 'chips'; chips.setAttribute('role', 'group'); chips.setAttribute('aria-label', 'Çizimdeki parçalar');
+    const btns = [];
+    $$('[data-k]', root).forEach(g => {
+      g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button'); g.style.cursor = 'pointer';
+      const lbl = g.getAttribute('aria-label') || [...g.querySelectorAll('text')].map(x => x.textContent.trim()).join(' ').replace(/\s+/g, ' ');
+      if (lbl && !g.getAttribute('aria-label')) g.setAttribute('aria-label', lbl);
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; const t1 = g.querySelector('text'); b.textContent = g.dataset.chip || (t1 ? t1.textContent.trim().replace(/,$/, '') : lbl);
+      const go = () => { $$('[data-k]', root).forEach(x => x.classList.toggle('on', x === g)); btns.forEach(x => x.setAttribute('aria-pressed', x === b)); fn(g.dataset.k, g); };
+      g.addEventListener('click', go);
+      g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+      b.addEventListener('click', go); btns.push(b); chips.appendChild(b);
+    });
+    if (btns.length && root.parentNode) root.parentNode.insertBefore(chips, root.nextSibling);
+  };
+
+  /* ---------- kaza zinciri ---------- */
+  const CATS = { bakim: 'Bakım', org: 'Organizasyon', ekip: 'Mürettebat', sistem: 'Sistem ve tasarım', cevre: 'Çevre', atc: 'Hava trafik' };
+  U.caseChain = (el, items) => {
+    if (!el) return;
+    el.innerHTML = '<ol class="chain">' + items.map((it, i) => `<li data-cat="${esc(it.cat)}"><details${i === 0 ? ' open' : ''}><summary><span class="cn">${i + 1}</span><span class="cc">${esc(CATS[it.cat] || it.cat)}</span><b>${esc(it.title)}</b></summary><p>${esc(it.tx)}</p>${it.fix ? `<p class="fix"><b>Bu halka nasıl kırılırdı?</b> ${esc(it.fix)}</p>` : ''}</details></li>`).join('') + '</ol>';
+  };
+
+  /* ---------- sesler: tümü tarayıcıda sentezlenir (gerçek kayıt değildir) ---------- */
+  const AU = { ctx: null, on: true, voice: false, loops: {}, bufs: {} };
+  const ac = () => {
+    if (!AU.ctx) { try { AU.ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { AU.ctx = null; } }
+    if (AU.ctx && AU.ctx.state === 'suspended') AU.ctx.resume();
+    return AU.ctx;
+  };
+  const mkBuf = (dur, fn) => { const c = AU.ctx, n = Math.floor(c.sampleRate * dur), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = fn(i / c.sampleRate); return b; };
+  const getBuf = name => {
+    if (AU.bufs[name]) return AU.bufs[name];
+    const r = Math.random; let b;
+    if (name === 'clacker') b = mkBuf(1, t => { const ph = (t * 12) % 1 / 12; return ph < .006 ? (r() * 2 - 1) * Math.exp(-ph * 700) : 0; });
+    else if (name === 'shaker') { let lp = 0; b = mkBuf(1, t => { lp += ((r() * 2 - 1) - lp) * .06; const am = .5 + .5 * Math.sin(2 * Math.PI * 25 * t); return (lp * 2.4 + .3 * Math.sin(2 * Math.PI * 50 * t)) * am; }); }
+    else b = mkBuf(.1, () => 0);
+    AU.bufs[name] = b; return b;
+  };
+  const loopOn = name => { const c = ac(); if (!c || !AU.on || AU.loops[name]) return; const s = c.createBufferSource(); s.buffer = getBuf(name); s.loop = true; const g = c.createGain(); g.gain.value = name === 'shaker' ? .32 : .22; s.connect(g).connect(c.destination); s.start(); AU.loops[name] = s; };
+  const loopOff = name => { const s = AU.loops[name]; if (s) { try { s.stop(); } catch (e) { } delete AU.loops[name]; } };
+  const allOff = () => { Object.keys(AU.loops).forEach(loopOff); try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) { } };
+  const tone = (type, f0, f1, t0, dur, vol) => {
+    const c = AU.ctx, o = c.createOscillator(), g = c.createGain();
+    o.type = type; o.frequency.setValueAtTime(f0, t0); if (f1 !== f0) o.frequency.linearRampToValueAtTime(f1, t0 + dur);
+    g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + .02); g.gain.setValueAtTime(vol, Math.max(t0 + .03, t0 + dur - .05)); g.gain.exponentialRampToValueAtTime(.0001, t0 + dur);
+    o.connect(g).connect(c.destination); o.start(t0); o.stop(t0 + dur + .03);
+  };
+  const speak = (txt, delay = 0) => { try { if (!('speechSynthesis' in window)) return; setTimeout(() => { const u = new SpeechSynthesisUtterance(txt); u.lang = 'en-US'; u.rate = 1.05; speechSynthesis.speak(u); }, delay * 1000); } catch (e) { } };
+  const oneShot = (name, say) => {
+    const c = ac(); if (!c || !AU.on) return; const n = c.currentTime + .02;
+    if (name === 'chime') tone('sine', 1050, 1050, n, .5, .16);
+    else if (name === 'caution') { tone('sine', 820, 820, n, .22, .14); tone('sine', 820, 820, n + .32, .22, .14); }
+    else if (name === 'wailer') { for (let i = 0; i < 3; i++) { tone('sawtooth', 650, 1350, n + i * .6, .3, .05); tone('sawtooth', 1350, 650, n + i * .6 + .3, .3, .05); } }
+    else if (name === 'whoop') { for (let i = 0; i < 2; i++) tone('square', 330, 1050, n + i * .55, .45, .06); if (say && AU.voice) speak(say, 1.15); }
+    else if (name === 'voice') { if (say && AU.voice) speak(say); }
+  };
+  const LOOPS = new Set(['clacker', 'shaker']);
+
+  /* ---------- oynatıcı ---------- */
+  const WHO = Object.assign({ kpt: 'Kaptan', fo: 'Yardımcı pilot', p3: '3. pilot', fe: 'Uçuş mühendisi', sys: 'Sistem', gpws: 'GPWS', atc: 'Hava trafik', cam: 'Kokpit' }, TL.who || {});
+  U.casePlayer = cfg => {
+    const root = $(cfg.root); if (!root) return;
+    const dur = TL.dur, c0 = parseClk(TL.clock0), off = (TL.utcOffset || 0) * 3600;
+    const SPEEDS = TL.speeds || [1, 2, 4];
+    let t = 0, prevT = 0, playing = false, speed = TL.speed0 || SPEEDS[0], lastTs = 0, shownN = -1, raf = 0;
+    const done = {};                      // bu görüntülemede geçilen karar noktaları
+    const ctl = $('.cp-ctl', root), trOl = $('.cp-tr ol', root), trBox = $('.cp-tr .cp-list', root), now = $('.cp-now', root),
+      ann = $('.cp-ann', root), mode = $('.cp-mode', root), dec = $('.cp-dec', root), sum = $('.cp-sum', root);
+    const fmtRel = s => 'T+' + Math.floor(s / 60) + ':' + pad(Math.floor(s % 60));
+    ctl.innerHTML = `<div class="cp-row"><button type="button" class="btn cp-play">▶ Oynat</button><button type="button" class="btn cp-back" aria-label="10 saniye geri">↺ 10 s</button>
+<div class="cp-clock" aria-live="off"><b class="cp-utc"></b><span class="cp-loc"></span><span class="cp-rel"></span></div></div>
+<div class="cp-track"><input type="range" class="cp-t" min="0" max="${dur}" step="0.5" value="0" aria-label="Uçuş zamanı"><div class="cp-marks" aria-hidden="true">${
+      (TL.decisions || []).map(d => `<i class="mk d" style="left:${(d.t / dur * 100).toFixed(2)}%"></i>`).join('') +
+      (TL.warns || []).filter(w => w.mark !== false).map(w => `<i class="mk w${w.amber ? ' a' : ''}" style="left:${(w.from / dur * 100).toFixed(2)}%"></i>`).join('')}</div></div>
+<div class="cp-row"><div class="seg pill cp-speed" role="group" aria-label="Oynatma hızı">${SPEEDS.map(v => `<button type="button" data-v="${v}" aria-pressed="${v === speed}">×${v}</button>`).join('')}</div>
+<label class="sw"><input type="checkbox" class="g cp-snd" checked> Uyarı sesleri</label><label class="sw"><input type="checkbox" class="g cp-voice"> Sesli uyarı (tarayıcının İngilizce sesi)</label></div>
+<div class="cp-ch" role="group" aria-label="Bölümler">${(TL.chapters || []).map(c => `<button type="button" class="btn" data-t="${c.t}">${esc(c.label)}</button>`).join('')}</div>`;
+    const bPlay = $('.cp-play', ctl), rng = $('.cp-t', ctl);
+    trOl.innerHTML = (TL.events || []).map((ev, i) => `<li data-i="${i}" class="w-${esc(ev.who)}" hidden><span class="ct">${clk(c0 + off + ev.t)}</span><span class="cw">${esc(WHO[ev.who] || ev.who)}</span><span class="cx">${esc(ev.tx)}</span></li>`).join('');
+    const lis = $$('li', trOl);
+    const wIds = [];
+    (TL.warns || []).forEach(w => { if (!wIds.find(x => x.id === w.id)) wIds.push(w); });
+    ann.innerHTML = wIds.map(w => `<span class="an${w.amber ? ' amber' : ''}" data-id="${esc(w.id)}">${esc(w.label)}</span>`).join('');
+    const anEls = {}; $$('.an', ann).forEach(a => anEls[a.dataset.id] = a);
+
+    const latest = (arr, tt) => { let r = null; for (const x of (arr || [])) if (x.t <= tt) r = x; return r; };
+    const crossed = (x, a, b) => a < x && x <= b;
+
+    function render(fromPlay) {
+      const s = U.caseState(t);
+      (cfg.gauges || []).forEach(g => g(s, t));
+      if (cfg.onUpdate) cfg.onUpdate(s, t);
+      rng.value = t;
+      $('.cp-utc', ctl).textContent = clk(c0 + t) + ' UTC';
+      $('.cp-loc', ctl).textContent = TL.utcOffset != null ? 'yerel ' + clk(c0 + off + t) : '';
+      $('.cp-rel', ctl).textContent = fmtRel(t) + ' / ' + fmtRel(dur);
+      // döküm
+      let n = -1;
+      (TL.events || []).forEach((ev, i) => { if (ev.t <= t + 1e-6) n = i; });
+      if (n !== shownN) {
+        lis.forEach((li, i) => { li.hidden = i > n; li.classList.toggle('now', i === n); });
+        const nearBottom = trBox.scrollHeight - trBox.scrollTop - trBox.clientHeight < 80;
+        const toEnd = () => { if (fromPlay) trBox.scrollTop = trBox.scrollHeight; else trBox.scrollTo({ top: trBox.scrollHeight, behavior: 'instant' }); };
+        if (n > shownN && (nearBottom || !fromPlay)) toEnd();
+        if (n < shownN) toEnd();
+        shownN = n;
+      }
+      // açıklama
+      const nt = latest(TL.notes, t);
+      if (t >= dur - .01 && TL.end) { now.innerHTML = `<p class="cp-end">${esc(TL.end)}</p>`; root.classList.add('ended'); }
+      else { root.classList.remove('ended'); now.innerHTML = nt ? `<p>${esc(nt.tx)}</p>` : `<p class="muted">${esc(TL.intro || 'Oynat düğmesine basın.')}</p>`; }
+      // uyarılar
+      const act = {};
+      (TL.warns || []).forEach(w => { if (w.from <= t && t < w.to) act[w.id] = w; });
+      for (const id in anEls) anEls[id].classList.toggle('on', !!act[id]);
+      const md = latest(TL.modes, t); mode.textContent = md ? md.tx : '';
+      // sesler
+      if (fromPlay && playing) {
+        const wantLoop = {};
+        Object.values(act).forEach(w => { if (LOOPS.has(w.snd)) wantLoop[w.snd] = 1; });
+        LOOPS.forEach(l => wantLoop[l] ? loopOn(l) : loopOff(l));
+        (TL.warns || []).forEach(w => { if (w.snd && !LOOPS.has(w.snd) && crossed(w.from, prevT, t)) oneShot(w.snd, w.say); });
+        (TL.events || []).forEach(ev => { if (ev.snd && crossed(ev.t, prevT, t)) oneShot(ev.snd, ev.say); });
+        // karar noktaları
+        for (const d of (TL.decisions || [])) if (!done[d.id] && crossed(d.t, prevT, t)) { t = d.t; rng.value = t; showDec(d); break; }
+      }
+      prevT = t;
+    }
+    function frame(ts) {
+      if (!playing) return;
+      const dt = Math.min(.25, lastTs ? (ts - lastTs) / 1000 : 0); lastTs = ts;
+      t = Math.min(dur, t + dt * speed);
+      render(true);
+      if (t >= dur) { pause(); render(false); return; }
+      raf = requestAnimationFrame(frame);
+    }
+    function play() { if (!dec.hidden) return; ac(); if (t >= dur) { t = 0; prevT = 0; Object.keys(done).forEach(k => delete done[k]); } playing = true; lastTs = 0; bPlay.textContent = '❚❚ Duraklat'; root.classList.add('playing'); raf = requestAnimationFrame(frame); }
+    function pause() { playing = false; cancelAnimationFrame(raf); allOff(); bPlay.textContent = '▶ Oynat'; root.classList.remove('playing'); }
+    function seek(v) { const wasPlaying = playing; if (wasPlaying) allOff(); t = Math.max(0, Math.min(dur, v)); prevT = t; render(false); }
+    bPlay.addEventListener('click', () => playing ? pause() : play());
+    $('.cp-back', ctl).addEventListener('click', () => seek(t - 10));
+    rng.addEventListener('input', () => seek(+rng.value));
+    $$('.cp-speed button', ctl).forEach(b => b.addEventListener('click', () => { speed = +b.dataset.v; $$('.cp-speed button', ctl).forEach(x => x.setAttribute('aria-pressed', x === b)); }));
+    $('.cp-snd', ctl).addEventListener('change', e => { AU.on = e.target.checked; if (!AU.on) allOff(); });
+    $('.cp-voice', ctl).addEventListener('change', e => { AU.voice = e.target.checked; });
+    $$('.cp-ch button', ctl).forEach(b => b.addEventListener('click', () => { pause(); seek(+b.dataset.t); }));
+
+    // karar noktaları
+    function showDec(d) {
+      pause(); dec.hidden = false; root.classList.add('deciding');
+      const prev = U.state.tasks['d-' + d.id];
+      dec.innerHTML = `<p class="cp-dq"><span>Karar noktası · ${clk(c0 + off + d.t)}</span>${esc(d.q)}</p><div class="opts">${d.opts.map((o, i) => `<button type="button" class="opt" data-i="${i}">${esc(o)}</button>`).join('')}</div><div class="cp-dfb" hidden></div>`;
+      $$('.opt', dec).forEach(b => b.addEventListener('click', () => { const i = +b.dataset.i; U.state.tasks['d-' + d.id] = i; U.save(); answerUI(d, i); }));
+      if (prev != null) answerUI(d, prev);
+      dec.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
+    function answerUI(d, i) {
+      $$('.opt', dec).forEach((b, j) => { b.disabled = true; b.classList.toggle('right', j === d.a); b.classList.toggle('wrong', j === i && i !== d.a); });
+      const fb = $('.cp-dfb', dec); fb.hidden = false;
+      fb.innerHTML = `<p><b>${i === d.a ? 'Doğru.' : 'Doğru cevap yeşil işaretlendi.'}</b> ${esc(d.ex)}</p>${d.real ? `<p class="cp-real"><b>Gerçekte:</b> ${esc(d.real)}</p>` : ''}<button type="button" class="btn cp-go">Devam et ▶</button>`;
+      $('.cp-go', fb).addEventListener('click', () => { done[d.id] = 1; dec.hidden = true; dec.innerHTML = ''; root.classList.remove('deciding'); play(); });
+      renderSum();
+    }
+    function renderSum() {
+      if (!sum) return;
+      const ds = TL.decisions || [];
+      const ok = ds.filter(d => U.state.tasks['d-' + d.id] === d.a).length;
+      sum.innerHTML = `<h3>Karar noktaları <span class="muted">${ok}/${ds.length} doğru</span></h3><ol>` + ds.map(d => {
+        const v = U.state.tasks['d-' + d.id];
+        const st = v == null ? '<i class="st">cevaplanmadı</i>' : v === d.a ? '<i class="st ok">doğru</i>' : '<i class="st no">yanlış</i>';
+        return `<li><span>${esc(d.short || d.q)}</span>${st}<button type="button" class="btn cp-goto" data-t="${d.t}">Bu ana git</button></li>`;
+      }).join('') + '</ol>';
+      $$('.cp-goto', sum).forEach(b => b.addEventListener('click', () => { pause(); const d = ds.find(x => String(x.t) === b.dataset.t); seek(Math.max(0, +b.dataset.t - 4)); if (d) { delete done[d.id]; } root.scrollIntoView({ block: 'start', behavior: 'smooth' }); }));
+    }
+    U.onReset(() => { pause(); Object.keys(done).forEach(k => delete done[k]); dec.hidden = true; dec.innerHTML = ''; root.classList.remove('deciding'); seek(0); renderSum(); });
+    renderSum();
+    render(false);
+    U.casePlay = { seek, play, pause, get t() { return t; }, state: () => U.caseState(t), done };
+  };
+}
+
+/* Kaza incelemesi: Birgenair 301 – bölüm etkileşimleri ve oynatıcı göstergeleri */
+{
+  const U = window.UGS, $ = U.$, nf = U.nf, A = U.air;
+  const neg = s => String(s).replace('-', '−');
+  const kt = v => nf(Math.round(v)) + ' kt';
+  const ft = v => nf(Math.round(v)) + ' ft';
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const F = n => (Math.round(n * 10) / 10).toFixed(1);
+
+  /* ---------- Bölüm 2: hava verisi düzeni ---------- */
+  const ARCH = {
+    pitL: 'Kaptan tarafının pitot tüpü ve statik portları. Pitot tüpünün ağzı tıkalıydı (şüphe: eşek arısı yuvası). İçinde yerdeki basınç hapsolduğu için uçak yükseldikçe bu taraf giderek artan sahte bir hız ölçtü.',
+    pitR: 'Yardımcı pilot tarafının kaynağı açıktı. Yardımcı pilotun göstergesi doğru hızı, yani tırmanışta azalan hızı gösterdi.',
+    pitS: 'Yedek göstergelerin bağımsız pitot ve statik kaynağı. Açıktı ve doğru değer gösteriyordu; iki ana gösterge uyuşmadığında hakem olabilirdi.',
+    adcL: 'Sol ADC, kaptan tarafının basınçlarından hava hızı, irtifa ve dikey hız hesaplar. Girdi yanlış olunca sonuç da yanlış olur: ADC tıkanmayı kendisi fark etmez.',
+    adcR: 'Sağ ADC, yardımcı pilot tarafının basınçlarını işler. Bu kaynak doğruydu.',
+    cpt: 'Kaptanın hava hızı göstergesi sol ADC\'den beslenir. Kalkışta sıfırda kaldı, tırmanışta irtifayla birlikte arttı. Aşırı hız uyarısı da bu veriden doğdu.',
+    afds: 'VNAV ve otomatik gaz kaptan tarafının hava hızını kullanıyordu. Sahte hız artışını düzeltmek için burun kaldırıldı ve güç azaltıldı; gerçek hız düştü ve uçak tutunma kaybına sürüklendi.',
+    fo: 'Yardımcı pilot göstergeleri sağ ADC\'den beslenir ve doğruydu. 03:44:46\'da yardımcı pilot "benimki iki yüz ve düşüyor" dedi.',
+    stby: 'Yedek hava hızı göstergesi ve altimetre ham basınçla çalışır, ADC\'ye bağlı değildir. Üç kaynaktan ikisinin aynı değeri göstermesi, hatalı olanı bulmayı sağlar.',
+    sel: 'Kaynak seçici: kaptan kendi göstergelerini sağ ADC\'ye bağlayabilirdi. Hatalı taraf belirlenince otomatik uçuş sistemi de doğru kaynağa alınabilir ya da kapatılabilirdi.'
+  };
+  const arch = $('#arch');
+  if (arch) U.clickable(arch, k => { $('#archinfo').textContent = ARCH[k]; });
+
+  /* ---------- Bölüm 3: tıkalı pitot modeli ---------- */
+  const PT = A.P0;                                  // pitotta hapsolan basınç (deniz seviyesi, hPa)
+  const blocked = h => A.casOf(Math.max(0, PT - A.pAt(h)));
+  const REP = [[4300, 300], [5344, 327], [6688, 352], [7040, 349], [7132, 323]];
+  const svgM = $('#model'), gM = $('#g-m') && U.mount($('#g-m'), 'asim', { vmo: 350, label: 'Kaptan hava hızı göstergesi (model)' });
+  const X0 = 64, X1 = 540, Y0 = 254, Y1 = 22, xs = h => X0 + (X1 - X0) * h / 8000, ys = v => Y0 - (Y0 - Y1) * v / 400;
+  const drawModel = h => {
+    if (!svgM) return;
+    let s = `<rect x="${X0}" y="${Y1}" width="${X1 - X0}" height="${Y0 - Y1}" fill="light-dark(#f7f9fb,#14181c)"/>`;
+    for (let v = 0; v <= 400; v += 100) s += `<line x1="${X0}" y1="${ys(v)}" x2="${X1}" y2="${ys(v)}" stroke="light-dark(#dde2e7,#2b3137)"/><text x="${X0 - 8}" y="${ys(v) + 5}" font-size="13" text-anchor="end" class="f-mut" fill="currentColor">${v}</text>`;
+    for (let k = 0; k <= 8000; k += 2000) s += `<line x1="${xs(k)}" y1="${Y0}" x2="${xs(k)}" y2="${Y0 + 5}" stroke="currentColor" class="f-mut"/><text x="${xs(k)}" y="${Y0 + 20}" font-size="13" text-anchor="middle" class="f-mut" fill="currentColor">${nf(k)}</text>`;
+    s += `<text x="${(X0 + X1) / 2}" y="${Y0 + 40}" font-size="13.5" text-anchor="middle" class="f-mut" fill="currentColor">irtifa (ft)</text><text x="18" y="${(Y0 + Y1) / 2}" font-size="13.5" text-anchor="middle" class="f-mut" fill="currentColor" transform="rotate(-90 18 ${(Y0 + Y1) / 2})">gösterge (kt)</text>`;
+    let d = ''; for (let k = 0; k <= 8000; k += 100) d += (k ? 'L' : 'M') + F(xs(k)) + ' ' + F(ys(blocked(k)));
+    s += `<path d="${d}" fill="none" stroke="var(--sta)" stroke-width="3"/>`;
+    REP.forEach(([a, v]) => s += `<circle cx="${F(xs(a))}" cy="${F(ys(v))}" r="6" fill="#f08c1a" stroke="light-dark(#fff,#111)" stroke-width="1.5"/>`);
+    const v = blocked(h);
+    s += `<line x1="${F(xs(h))}" y1="${Y1}" x2="${F(xs(h))}" y2="${Y0}" stroke="var(--sta)" stroke-dasharray="4 4"/><circle cx="${F(xs(h))}" cy="${F(ys(v))}" r="7" fill="var(--sta)" stroke="light-dark(#fff,#111)" stroke-width="2"/>`;
+    s += `<g font-size="13"><circle cx="${X0 + 16}" cy="${Y1 + 18}" r="5" fill="#f08c1a"/><text x="${X0 + 28}" y="${Y1 + 23}" class="f-ink" fill="currentColor">rapordaki kayıt</text><line x1="${X0 + 140}" y1="${Y1 + 18}" x2="${X0 + 164}" y2="${Y1 + 18}" stroke="var(--sta)" stroke-width="3"/><text x="${X0 + 170}" y="${Y1 + 23}" class="f-ink" fill="currentColor">model (hapsolan 1.013 hPa)</text></g>`;
+    svgM.innerHTML = s;
+    const ps = A.pAt(h);
+    $('#o-mh').textContent = ft(h);
+    $('#m-txt').innerHTML = `Hapsolan basınç <b>${nf(PT, 1)} hPa</b> − statik basınç <b>${nf(ps, 1)} hPa</b> = fark <b>${nf(PT - ps, 1)} hPa</b>. Gösterge bu farkı <b>${kt(v)}</b> olarak okur.`;
+    if (gM) gM.set(v, { mach: v > 0 ? A.machOf(v, ps) : 0 });
+  };
+  const mh = $('#m-h');
+  if (mh) { mh.addEventListener('input', () => drawModel(+mh.value)); drawModel(+mh.value); }
+
+  /* ---------- Bölüm 4: kaza zinciri ---------- */
+  U.caseChain($('#chain'), [
+    { cat: 'bakim', title: 'Uçak 20 günden uzun yerde, pitot kılıfları takılı değil', tx: 'Uçak bakım için 20 günden uzun süre yerde kaldı. Araştırmacılar, pitot kılıflarının bir motor çalıştırma öncesinde ve sonrasında takılmadığını düşünüyor. Açık kalan tüp, böceklerin yuva yapabileceği bir delikti.', fix: 'Uzun beklemede kılıfların takılı tutulması ve takılıp çıkarıldığının kayda geçirilmesi.' },
+    { cat: 'bakim', title: 'Kaptan tarafındaki pitot tüpü tıkandı', tx: 'Siyah-sarı çamur eşek arısının açık deliklere hızla yuva yaptığı biliniyor; tıkanmanın bu yüzden olduğundan şüpheleniliyor. Pitot tüpleri bulunamadığı için kesin neden belirlenemedi.', fix: 'Dış kontrolde pitot ağızlarına bakmak; uzun beklemeden sonra pitot-statik sistemi test etmek.' },
+    { cat: 'bakim', title: 'Hizmete dönüşte pitot-statik kontrolü yapılmadı', tx: 'Üreticinin el kitabı uzun bekleme sonrasında pitot-statik işlev kontrolü ister. Kontrol yapılmadı; yapılsaydı tıkanma büyük olasılıkla bulunurdu.', fix: 'Hizmete dönüş kontrol listesinin eksiksiz uygulanması ve imzayla onaylanması.' },
+    { cat: 'org', title: 'Son anda uçak ve mürettebat değişikliği', tx: '757, kalkıştan yaklaşık 2,5 saat önce arızalı bir 767\'nin yerine verildi ve yeni bir mürettebat çağrıldı. Rapor beklenmedik çağrıya bağlı olası yorgunluğu katkıda bulunan etkenler arasında sayar.', fix: 'Yedek mürettebat planlaması ve görev öncesi dinlenme kurallarına uyulması.' },
+    { cat: 'ekip', title: 'Kalkışta arıza fark edildi, kalkış sürdürüldü', tx: '80 knotta kaptan göstergesinin çalışmadığını söyledi. Kalkış durdurulmadı; kalan hızları yardımcı pilot okudu.', fix: 'Göstergelerin 80 knottan önce karşılaştırılması ve şüphede kalkışın durdurulması.' },
+    { cat: 'sistem', title: 'Otopilot ve otomatik gaz hatalı veriyi izledi', tx: 'VNAV kaptan tarafının hava hızı kaynağını kullanıyordu. Sahte hız artışını düzeltmek için burun kaldırıldı ve güç azaltıldı; gerçek hız düştü.', fix: 'Otopilotun doğru kaynağa alınması ya da kapatılıp bilinen yunuslama açısı ve güçle uçulması.' },
+    { cat: 'sistem', title: 'Çelişen uyarılar, ama hava hızı uyuşmazlığı uyarısı yok', tx: 'RUDDER RATIO, MACH/SPD TRIM, aşırı hız ve stick shaker art arda geldi. EICAS, iki hava hızı göstergesi uyuşmadığında ayrı bir uyarı vermiyordu; el kitabında bu mesajların ortak anlamı yazılı değildi.', fix: 'Rapor ayrı bir hava hızı uyuşmazlığı uyarısı ve el kitabı açıklaması önerdi; Boeing IAS DISAGREE ve ALT DISAGREE uyarılarını ekledi.' },
+    { cat: 'ekip', title: 'Stick shaker tanınmadı, kurtarma uygulanmadı', tx: 'Tutunma kaybı uyarısına burun aşağı ve tam güçle karşılık verilmedi; güç yeniden azaltıldı, sonra asimetrik verildi. Üçüncü pilotun uyarıları karar sürecine yansımadı; rapor CRM eğitimi eksikliğini vurgular.', fix: 'Tutunma kaybından kurtarma ve güvenilmez hava hızı senaryolarıyla simülatör eğitimi; CRM ile kokpitteki herkesin bilgisinin kullanılması.' }
+  ]);
+
+  /* ---------- Oynatıcı göstergeleri ---------- */
+  const g1 = U.mount($('#g-c1'), 'asim', { vmo: 350, label: 'Kaptan hava hızı göstergesi' });
+  const g2 = U.mount($('#g-c2'), 'asim', { vmo: 350, label: 'Yardımcı pilot hava hızı göstergesi' });
+  const gA = U.mount($('#g-ai'), 'ai', { label: 'Yapay ufuk' });
+  const gL = U.mount($('#g-alt'), 'altdrum', { label: 'Altimetre' });
+  const gV = U.mount($('#g-vsi'), 'vsi', { label: 'Dikey hız göstergesi' });
+  const eprSvg = $('#g-epr');
+  const ey = v => 172 - (clamp(v, 1, 1.7) - 1) / .7 * 140;
+  const drawEpr = (l, r) => {
+    let s = '<rect x="4" y="4" width="192" height="192" rx="18" fill="#17191c" stroke="#2b3137"/>';
+    for (let v = 1; v <= 1.7001; v += .1) { const y = ey(v); s += `<line x1="44" y1="${F(y)}" x2="156" y2="${F(y)}" stroke="#2f363d"/>`; if (Math.round(v * 10) % 2 === 0) s += `<text x="38" y="${F(y + 4)}" font-size="12" fill="#9aa6b1" text-anchor="end">${v.toFixed(1).replace('.', ',')}</text>`; }
+    [[l, 66, 'SOL'], [r, 118, 'SAĞ']].forEach(([v, x, lab]) => { const y = ey(v); s += `<rect x="${x}" y="${F(y)}" width="34" height="${F(172 - y)}" rx="4" fill="${v < 1.2 ? '#ffb21f' : '#e7ebee'}"/><text x="${x + 17}" y="190" font-size="12.5" fill="#cfd6dc" text-anchor="middle">${lab}</text>`; });
+    eprSvg.innerHTML = s;
+  };
+  const cap = (id, html) => { $('#' + id).innerHTML = html; };
+  const asiSet = (g, k, v, alt, t, id) => {
+    const src = U.caseSrc(k, t);
+    if (src === 'yok') { g.set(0, { flag: true }); cap(id, '— <i class="sb tahmini">kayıtta değer yok</i>'); return; }
+    g.set(v, { mach: v > 0 ? A.machOf(v, A.pAt(Math.max(0, alt))) : 0 });
+    cap(id, (v < 1 ? '0 kt' : kt(v)) + U.srcBadge(src));
+  };
+  U.casePlayer({
+    root: '#cp',
+    gauges: [
+      (s, t) => asiSet(g1, 'ias1', s.ias1, s.alt, t, 'c-c1'),
+      (s, t) => asiSet(g2, 'ias2', s.ias2, s.alt, t, 'c-c2'),
+      s => { gA.set(s.pitch, s.bank); cap('c-ai', `${neg(nf(+s.pitch.toFixed(1), 1))}° · yatış ${neg(nf(Math.round(s.bank)))}°`); },
+      s => { gL.set(Math.max(0, s.alt), 1013); cap('c-alt', ft(Math.max(0, s.alt))); },
+      s => { const vs = Math.round(s.vs / 10) * 10; gV.set(clamp(vs, -2000, 2000)); cap('c-vsi', neg(nf(vs)) + ' ft/dk' + (Math.abs(vs) > 2000 ? ' <i class="sb tahmini">ibre sınırda</i>' : '')); },
+      s => { drawEpr(s.eprL, s.eprR); cap('c-epr', s.eprL.toFixed(2).replace('.', ',') + ' / ' + s.eprR.toFixed(2).replace('.', ',')); }
+    ]
+  });
+}
+
+/* Sunum modu: her bölüm bir slayt; slayt ekrana sığacak biçimde ölçeklenir.
+   Geçiş: → ← PageDown PageUp Boşluk Home End · Çıkış: Esc · Aç: P tuşu, üst çubuktaki düğme ya da adresin sonuna #sunum */
+{
+  const U = window.UGS, $ = U.$, $$ = U.$$;
+  const root = document.documentElement;
+  const secs = $$('body > section.band');
+  const top = $('header.top');
+  if (secs.length && top) {
+    const QPER = 2, ZMIN = 0.6;
+    let steps = [], cur = 0, on = false;
+    const titleOf = s => (s.dataset.title || ($('h2', s) || $('h1', s) || {}).textContent || '').trim();
+    const wrapOf = s => $(':scope > .wrap', s) || s.firstElementChild;
+    // ekrana en küçük ölçekte bile sığmayan bölüm ikiye bölünür: birden çok .cols varsa her biri, yoksa metin iki parçaya
+    const tooTall = s => { secs.forEach(x => x.classList.toggle('pres-cur', x === s)); const w = wrapOf(s); if (!w) return false; w.style.zoom = ZMIN; const r = s.scrollHeight > s.clientHeight + 2; w.style.zoom = ''; return r; };
+    const partsOf = s => {
+      const w = wrapOf(s), cols = $$(':scope > .cols', w);
+      if (cols.length > 1) return cols.map(c => cols.filter(x => x !== c));
+      const txt = $(':scope > .cols > .txt', w), kids = txt ? [...txt.children] : [];
+      if (kids.length < 2) return null;
+      const hs = kids.map(k => k.getBoundingClientRect().height), tot = hs.reduce((a, b) => a + b, 0);
+      let acc = 0, cut = kids.length - 1;
+      for (let i = 0; i < kids.length; i++) { acc += hs[i]; if (acc >= tot / 2) { cut = Math.min(kids.length - 1, i + 1); break; } }
+      while (cut > 1 && /^H[2-4]$/.test(kids[cut - 1].tagName)) cut--;
+      return [kids.slice(cut), kids.slice(0, cut)];
+    };
+    let hidden = [];
+    const unhide = () => { hidden.forEach(el => { el.style.display = ''; }); hidden = []; };
+    const build = () => {
+      steps = []; unhide();
+      secs.forEach(s => {
+        if (s.id === 'sina') { const n = Math.max(1, Math.ceil($$('#quizlist .q').length / QPER)); for (let p = 0; p < n; p++) steps.push({ s, q: p, qn: n }); return; }
+        const parts = s.id !== 'lab' && tooTall(s) ? partsOf(s) : null;
+        if (parts) parts.forEach((hide, k) => steps.push({ s, hide, q: k, qn: parts.length }));
+        else steps.push({ s });
+      });
+    };
+    const showQ = p => $$('#quizlist .q').forEach((q, i) => { q.style.display = p == null || Math.floor(i / QPER) === p ? '' : 'none'; });
+
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'pres-open'; btn.textContent = '▶ Sunum modu'; btn.title = 'Sunum modu (P tuşu)';
+    top.insertBefore(btn, top.lastElementChild);
+    const bar = document.createElement('div');
+    bar.className = 'pres-bar'; bar.hidden = true; bar.setAttribute('role', 'toolbar'); bar.setAttribute('aria-label', 'Sunum denetimleri');
+    bar.innerHTML = '<i class="pb-prog"></i><button type="button" class="pb-prev" aria-label="Önceki slayt">‹</button><span class="pb-info" aria-live="polite"></span><button type="button" class="pb-next" aria-label="Sonraki slayt">›</button><span class="pb-sp"></span><span class="pb-keys">← → ile geçiş · Esc çıkış</span><button type="button" class="pb-fs" aria-label="Tam ekran">⛶ Tam ekran</button><button type="button" class="pb-x" aria-label="Sunumdan çık">✕ Çık</button>';
+    document.body.appendChild(bar);
+    const fsOk = !!(document.fullscreenEnabled && root.requestFullscreen);
+    if (!fsOk) $('.pb-fs', bar).hidden = true;
+
+    // bölümü ekrana sığdır: önce büyütmeyi dener, sığmazsa küçültür; çok uzunsa okunur boyutta kaydırmaya izin verir
+    const fit = s => {
+      const w = wrapOf(s);
+      if (!w) return;
+      const ok = z => { w.style.zoom = z; return s.scrollHeight <= s.clientHeight + 2; };
+      const zmax = Math.min(1.4, Math.max(1, innerWidth / 1400));
+      s.classList.remove('pres-scroll');
+      if (ok(zmax)) return;
+      if (!ok(ZMIN)) { w.style.zoom = 0.8; s.classList.add('pres-scroll'); return; }
+      let lo = ZMIN, hi = zmax;
+      for (let i = 0; i < 8; i++) { const m = (lo + hi) / 2; if (ok(m)) lo = m; else hi = m; }
+      w.style.zoom = lo;
+    };
+    // laboratuvar slaytı: göstergeler solda, denetimler ve görevler sağda kaydırılabilir sütunda
+    let undoLab = null;
+    const labPrep = () => {
+      const grid = $('#lab .labgrid, #lab .cp');
+      if (!grid) return null;
+      const side = document.createElement('div'); side.className = 'pres-side';
+      const moved = [], take = el => { if (el) { moved.push([el, el.parentNode, el.nextSibling]); side.appendChild(el); } };
+      if (grid.classList.contains('cp')) ['.cp-ctl', '.cp-dec', '.cp-tr', '.cp-sum'].forEach(q => take($(':scope > ' + q, grid)));
+      else { take($(':scope > .lc', grid)); take($(':scope > .ls', grid)); let n = grid.nextElementSibling; while (n) { const nx = n.nextElementSibling; take(n); n = nx; } }
+      grid.appendChild(side);
+      return () => { for (let i = moved.length - 1; i >= 0; i--) { const [el, par, nx] = moved[i]; par.insertBefore(el, nx && nx.parentNode === par ? nx : null); } side.remove(); };
+    };
+    const hidePop = () => { const p = $('#termpop'); if (p) p.hidden = true; };
+    const go = i => {
+      cur = Math.max(0, Math.min(steps.length - 1, i));
+      const st = steps[cur];
+      secs.forEach(s => s.classList.toggle('pres-cur', s === st.s));
+      showQ(st.s.id === 'sina' ? st.q : null);
+      unhide(); if (st.hide) st.hide.forEach(el => { el.style.display = 'none'; hidden.push(el); });
+      hidePop();
+      st.s.scrollTop = 0;
+      fit(st.s);
+      $('.pb-info', bar).textContent = `${cur + 1} / ${steps.length} · ${titleOf(st.s)}${st.qn > 1 ? ` (${st.q + 1}/${st.qn})` : ''}`;
+      $('.pb-prog', bar).style.width = ((cur + 1) / steps.length * 100) + '%';
+      $('.pb-prev', bar).disabled = cur === 0; $('.pb-next', bar).disabled = cur === steps.length - 1;
+    };
+    const enter = i => {
+      if (on) return;
+      on = true;
+      let from = secs[0]; const mid = innerHeight * 0.4;
+      secs.forEach(s => { if (s.getBoundingClientRect().top <= mid) from = s; });
+      root.classList.add('pres'); bar.hidden = false; undoLab = labPrep();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      build();
+      go(i != null ? i : Math.max(0, steps.findIndex(st => st.s === from)));
+    };
+    const exit = () => {
+      if (!on) return;
+      on = false;
+      const s = steps[cur].s;
+      root.classList.remove('pres'); bar.hidden = true;
+      secs.forEach(x => { x.classList.remove('pres-cur', 'pres-scroll'); const w = wrapOf(x); if (w) w.style.zoom = ''; });
+      showQ(null); hidePop(); unhide();
+      if (undoLab) { undoLab(); undoLab = null; }
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => { });
+      window.scrollTo({ top: s.getBoundingClientRect().top + scrollY, behavior: 'instant' });
+    };
+    U.pres = { enter, exit, go: i => on && go(i), goId: id => on && go(Math.max(0, steps.findIndex(st => st.s.id === id))), get on() { return on; }, get cur() { return cur; }, get n() { return steps.length; } };
+
+    btn.addEventListener('click', () => enter());
+    $('.pb-prev', bar).addEventListener('click', () => go(cur - 1));
+    $('.pb-next', bar).addEventListener('click', () => go(cur + 1));
+    $('.pb-x', bar).addEventListener('click', exit);
+    $('.pb-fs', bar).addEventListener('click', () => { if (document.fullscreenElement) document.exitFullscreen().catch(() => { }); else root.requestFullscreen().catch(() => { }); });
+    let popWasOpen = false;
+    document.addEventListener('keydown', () => { const p = $('#termpop'); popWasOpen = !!(p && !p.hidden); }, true);
+    document.addEventListener('keydown', e => {
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+      const a = document.activeElement, tag = a ? a.tagName : '';
+      const typing = tag === 'INPUT' && a.type !== 'range' && a.type !== 'checkbox' || tag === 'SELECT' || tag === 'TEXTAREA' || (a && a.isContentEditable);
+      if (typing) return;
+      if (!on) { if (e.key === 'p' || e.key === 'P') { e.preventDefault(); enter(); } return; }
+      const range = tag === 'INPUT' && a.type === 'range';
+      const inter = a && a !== document.body && a.matches('button,a,input,select,summary,[tabindex]');
+      let d = 0;
+      if (e.key === 'PageDown' || (e.key === 'ArrowRight' && !range) || (e.key === ' ' && !inter)) d = 1;
+      else if (e.key === 'PageUp' || (e.key === 'ArrowLeft' && !range)) d = -1;
+      else if (e.key === 'Home' && !range) { e.preventDefault(); go(0); return; }
+      else if (e.key === 'End' && !range) { e.preventDefault(); go(steps.length - 1); return; }
+      else if (e.key === 'Escape') { if (popWasOpen) return; e.preventDefault(); exit(); return; }
+      if (d) { e.preventDefault(); go(cur + d); }
+    });
+    // sayfa içi bağlantılar (ör. "Bu hafta" listesi) sunumda ilgili slayda gider
+    document.addEventListener('click', e => {
+      if (!on) return;
+      const l = e.target.closest('a[href^="#"]');
+      if (!l) return;
+      const k = steps.findIndex(st => st.s.id === l.getAttribute('href').slice(1));
+      if (k >= 0) { e.preventDefault(); go(k); }
+    });
+    const rebuild = () => { if (!on) return; const s = steps[cur].s; build(); go(Math.max(0, steps.findIndex(st => st.s === s))); };
+    let rt = 0;
+    addEventListener('resize', () => { if (!on) return; clearTimeout(rt); rt = setTimeout(rebuild, 120); });
+    document.addEventListener('fullscreenchange', () => { $('.pb-fs', bar).textContent = document.fullscreenElement ? '⛶ Tam ekrandan çık' : '⛶ Tam ekran'; });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (on) fit(steps[cur].s); });
+    if (location.hash === '#sunum') setTimeout(() => enter(0), 60);
+  }
+}
+
+</script>
+</body>
+</html>
