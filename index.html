@@ -57,7 +57,7 @@
     <!-- Chart.js (only used by the Analysis tab) -->
     <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 
-    <link rel="stylesheet" href="styles/main.css?v=8">
+    <link rel="stylesheet" href="styles/main.css?v=10">
 </head>
 
 <body>
@@ -1319,18 +1319,135 @@
         <div class="container">
             <div class="section-title">
                 <h2>Courses</h2>
-                <div class="label">Teaching</div>
+                <div class="label">Teaching &amp; course materials</div>
             </div>
 
-            <div class="grid-2">
-                <div class="bento-card">
-                    <span class="label">Undergraduate</span>
-                    <h3>Undergraduate <i>Courses</i></h3>
-                    <div class="course-list">
-                        <div class="course-row">
-                            <span class="course-name">Aerospace Instruments</span>
-                            <span class="course-meta"><strong>2022 – <i>Ongoing</i></strong> · English · 3 hrs</span>
-                        </div>
+            <div class="course-grid">
+                <article class="bento-card course-card" id="course-aerospace-instruments">
+                    <div class="course-card-top">
+                        <span class="label">Undergraduate · UUM-421</span>
+                        <span class="course-status">Ongoing</span>
+                    </div>
+                    <h3>Aerospace <i>Instruments</i></h3>
+                    <p class="course-native">Uçuş Gösterge Sistemleri</p>
+                    <p>How the instruments in a cockpit work: from the pitot-static system and the standard atmosphere to gyroscopic instruments, the magnetic compass, the air data computer, and AHRS/IRS. Each week is an interactive page with a hands-on lab, a self-test, a glossary and sources.</p>
+                    <ul class="course-facts"><li><strong>1</strong> / 15 weeks open</li><li>Since 2022</li><li>3 hrs / week</li><li>Materials in Turkish</li></ul>
+                    <details class="course-weeks">
+                        <summary>Weekly topics</summary>
+                        <ol>
+                            <li><a href="courses/aerospace-instruments/week-01.html" title="Pitot-statik sistem"><span class="wk">01</span><span lang="en">Pitot-static system</span></a></li>
+                            <li><span class="is-locked" title="Opens later"><span class="wk">02</span><span lang="en">Airspeed indicator, types of airspeed and colour markings</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></li>
+                            <li><span class="is-locked" title="Opens later"><span class="wk">03</span><span lang="en">International Standard Atmosphere</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></li>
+                            <li><span class="is-locked" title="Opens later"><span class="wk">04</span><span lang="en">How Does an Altimeter Work?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></li>
+                            <li><span class="is-locked" title="Opens later"><span class="wk">05</span><span lang="en">Altimeter Setting Procedures &amp; Abbreviations in Altimetry</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></li>
+                            <li><span class="is-locked" title="Opens later"><span class="wk">06</span><span lang="en">Pressure Altitude, Density Altitude &amp; Types of Altitude</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></li>
+                            <li><span class="is-locked" title="Opens later"><span class="wk">07</span><span lang="en">The Vertical Speed Indicator (VSI)</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></li>
+                            <li><span class="is-locked" title="Opens later"><span class="wk">08</span><span lang="en">The Magnetic Compass and Its Errors</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></li>
+                            <li><span class="is-locked" title="Opens later"><span class="wk">09</span><span lang="en">Gyroscopic System and the Attitude Indicator</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></li>
+                            <li><span class="is-locked" title="Opens later"><span class="wk">10</span><span lang="en">Heading Indicator and Remote Indicating Compass</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></li>
+                            <li><span class="is-locked" title="Opens later"><span class="wk">11</span><span lang="en">Turn Coordinator, Slip and Skid</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></li>
+                            <li><span class="is-locked" title="Opens later"><span class="wk">12</span><span lang="en">Thermometers and the Angle of Attack Indicator</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></li>
+                            <li><span class="is-locked" title="Opens later"><span class="wk">13</span><span lang="en">The Radio Altimeter</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></li>
+                            <li><span class="is-locked" title="Opens later"><span class="wk">14</span><span lang="en">The Machmeter and the Air Data Computer</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></li>
+                            <li><span class="is-locked" title="Opens later"><span class="wk">15</span><span lang="en">AHRS and the Inertial Reference System</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></li>
+                        </ol>
+                    </details>
+                    <div class="course-actions">
+                        <a class="btn primary" href="courses/aerospace-instruments/">Course materials <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                    </div>
+                </article>
+                <article class="bento-card course-card" id="course-business-english">
+                    <div class="course-card-top">
+                        <span class="label">Undergraduate</span>
+                        <span class="course-status is-new">From 2027</span>
+                    </div>
+                    <h3>Business <i>English</i></h3>
+                    <p class="course-native">İş Hayatı İçin İngilizce · Business English for Aviation</p>
+                    <p>English for aviation careers. Each week pairs three short readings (a real incident, a new technology and a career skill) with grammar, listening and speaking practice, YDS-style questions and a word bank. The course builds from B1 to C1.</p>
+                    <ul class="course-facts"><li><strong>1</strong> / 15 weeks open</li><li>Starts 2027</li><li>B1 → C1</li><li>In English</li><li>+ Midterm review</li></ul>
+                    <details class="course-weeks">
+                        <summary>Weekly topics</summary>
+                        <ol>
+                            <li><a href="courses/business-english/week-01.html" title="Three short readings about a famous maintenance lesson, a brand-new takeoff technology and your future job market. Read, listen, click any sentence for Turkish, answer and talk."><span class="wk">01</span><span lang="en">Cracks, code and careers</span></a></li>
+                            <li><span class="is-locked" title="Opens later"><span class="wk">02</span><span lang="en">Say again? Communication under pressure</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></li>
+                            <li><span class="is-locked" title="Opens later"><span class="wk">03</span><span lang="en">Have you ever…? Experience counts</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></li>
+                            <li><span class="is-locked" title="Opens later"><span class="wk">04</span><span lang="en">Rules are rules: must, have to, should</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></li>
+                            <li><span class="is-locked" title="Opens later"><span class="wk">05</span><span lang="en">Bigger, longer, better? Comparing in aviation</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></li>
+                            <li><span class="is-locked" title="Opens later"><span class="wk">06</span><span lang="en">What would you do if…? Thinking ahead</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></li>
+                            <li><span class="is-locked" title="Opens later"><span class="wk">07</span><span lang="en">It was done, it is done: the passive voice</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></li>
+                            <li><span class="is-locked" title="Opens later"><span class="wk">08</span><span lang="en">The people who, the boxes which: relative clauses</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></li>
+                            <li><span class="is-locked" title="Opens later"><span class="wk">MT</span><span>Midterm review</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></li>
+                            <li><span class="is-locked" title="Opens later"><span class="wk">09</span><span lang="en">If only… The third conditional and wish</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></li>
+                            <li><span class="is-locked" title="Opens later"><span class="wk">10</span><span lang="en">He said that… Reported speech</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></li>
+                            <li><span class="is-locked" title="Opens later"><span class="wk">11</span><span lang="en">It is believed that… Hedging</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></li>
+                            <li><span class="is-locked" title="Opens later"><span class="wk">12</span><span lang="en">What matters is… Cleft sentences and inversion</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></li>
+                            <li><span class="is-locked" title="Opens later"><span class="wk">13</span><span lang="en">It must have been… Past modals of deduction</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></li>
+                            <li><span class="is-locked" title="Opens later"><span class="wk">14</span><span lang="en">Having learned the lessons… Participle clauses and nominalisation</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></li>
+                            <li><span class="is-locked" title="Opens later"><span class="wk">15</span><span lang="en">Ready for take-off: the final review</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></li>
+                        </ol>
+                    </details>
+                    <div class="course-actions">
+                        <a class="btn primary" href="courses/business-english/">Course materials <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                    </div>
+                </article>
+                <article class="bento-card course-card" id="course-optimization">
+                    <div class="course-card-top">
+                        <span class="label">Graduate</span>
+                        <span class="course-status">Ongoing</span>
+                    </div>
+                    <h3>Optimization Techniques <i>in Engineering</i></h3>
+                    <p class="course-native">Mühendislikte Optimizasyon Teknikleri</p>
+                    <p>Operations research from first principles: modelling, linear programming, the simplex method, integer and scheduling models, then optimisation in Python with Pyomo for linear, integer, nonlinear and mixed-integer problems. Every week opens with a hands-on puzzle.</p>
+                    <ul class="course-facts"><li><strong>1</strong> / 15 weeks open</li><li>Since 2022</li><li>3 hrs / week</li><li>Materials in Turkish</li></ul>
+                    <details class="course-weeks">
+                        <summary>Weekly topics</summary>
+                        <ol>
+                            <li><a href="courses/optimization/week-01.html" title="Karar vermenin bilimi"><span class="wk">01</span><span lang="tr">Yöneylem araştırmasına giriş ve modelleme yaklaşımı</span></a></li>
+                            <li><span class="is-locked" title="Opens later"><span class="wk">02</span><span lang="tr">Doğrusal programlamanın temelleri</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></li>
+                            <li><span class="is-locked" title="Opens later"><span class="wk">03</span><span lang="tr">Grafiksel çözüm yöntemi ve konvekslik</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></li>
+                            <li><span class="is-locked" title="Opens later"><span class="wk">04</span><span lang="tr">Matris işlemleri, Gauss-Jordan ve simpleks yöntemi</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></li>
+                            <li><span class="is-locked" title="Opens later"><span class="wk">05</span><span lang="tr">Tamsayılı programlama ve modelleme teknikleri</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></li>
+                            <li><span class="is-locked" title="Opens later"><span class="wk">06</span><span lang="tr">Personel çizelgeleme, karışım, üretim süreci ve ürün karması</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></li>
+                            <li><span class="is-locked" title="Opens later"><span class="wk">07</span><span lang="tr">Çok dönemli stok planlama, ulaştırma ve atama</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></li>
+                            <li><span class="is-locked" title="Opens later"><span class="wk">08</span><span lang="tr">Sırt çantası, rüzgâr türbini tasarımı, tek makine çizelgeleme ve gezgin satıcı</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></li>
+                            <li><span class="is-locked" title="Opens later"><span class="wk">09</span><span lang="tr">Kapalı form modeller, üretim planlama, vardiya ve fazla mesai</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></li>
+                            <li><span class="is-locked" title="Opens later"><span class="wk">10</span><span lang="tr">Planlı bakım, proje planlama, sudoku ve nehir geçişi</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></li>
+                            <li><span class="is-locked" title="Opens later"><span class="wk">11</span><span lang="tr">Optimizasyon temelleri ve Pyomo</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></li>
+                            <li><span class="is-locked" title="Opens later"><span class="wk">12</span><span lang="tr">Pyomo ile doğrusal programlama</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></li>
+                            <li><span class="is-locked" title="Opens later"><span class="wk">13</span><span lang="tr">Pyomo ile tamsayılı modeller</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></li>
+                            <li><span class="is-locked" title="Opens later"><span class="wk">14</span><span lang="tr">Pyomo ile doğrusal olmayan modeller</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></li>
+                            <li><span class="is-locked" title="Opens later"><span class="wk">15</span><span lang="tr">Karma tamsayılı doğrusal olmayan modeller ve kapanış</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></li>
+                        </ol>
+                    </details>
+                    <div class="course-actions">
+                        <a class="btn primary" href="courses/optimization/">Course materials <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                    </div>
+                </article>
+                <article class="bento-card course-card" id="course-advanced-optimization">
+                    <div class="course-card-top">
+                        <span class="label">PhD</span>
+                        <span class="course-status is-new">New</span>
+                    </div>
+                    <h3>Advanced Optimization <i>Techniques</i></h3>
+                    <p class="course-native">Aeronautical and Aerospace Engineering · PhD programme</p>
+                    <p>Doctoral course in the Aeronautical and Aerospace Engineering programme. The course readings follow the classic papers behind the methods in Hillier &amp; Lieberman and Winston, and the real-world applications that show what these models achieved in practice.</p>
+                    <ul class="course-facts"><li><strong>1</strong> / 2 readings open</li><li>Doctoral course</li><li>Materials in Turkish</li></ul>
+                    <details class="course-weeks">
+                        <summary>Readings</summary>
+                        <ol>
+                            <li><a href="courses/advanced-optimization/reading-classic-papers.html"><span class="wk">R1</span><span lang="tr">Klasik makalelerin hikâyesi</span></a></li>
+                            <li><span class="is-locked" title="Opens later"><span class="wk">R2</span><span lang="tr">Modeller ne kazandırdı?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></li>
+                        </ol>
+                    </details>
+                    <div class="course-actions">
+                        <a class="btn primary" href="courses/advanced-optimization/">Course materials <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                    </div>
+                </article>
+            </div>
+
+            <div class="bento-card past-courses">
+                <span class="label">Past courses</span>
+                <div class="course-list">
                         <div class="course-row">
                             <span class="course-name">Basic Aircraft Knowledge</span>
                             <span class="course-meta"><strong>2022 – 2024</strong> · English · 2 hrs</span>
@@ -1339,18 +1456,6 @@
                             <span class="course-name">Basic Aerodynamics</span>
                             <span class="course-meta"><strong>2022 – 2024</strong> · English · 7 hrs</span>
                         </div>
-                    </div>
-                </div>
-
-                <div class="bento-card">
-                    <span class="label">Graduate</span>
-                    <h3>Graduate <i>Courses</i></h3>
-                    <div class="course-list">
-                        <div class="course-row">
-                            <span class="course-name">Optimization Techniques in Engineering</span>
-                            <span class="course-meta"><strong>2022 – <i>Ongoing</i></strong> · English · 3 hrs</span>
-                        </div>
-                    </div>
                 </div>
             </div>
         </div>

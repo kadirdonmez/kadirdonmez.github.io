@@ -1,0 +1,549 @@
+#!/usr/bin/env python3
+"""Publish the weekly course pages on the site.
+
+usage: python3 scripts/build_courses.py <dersler-folder> [site-repo]
+
+<dersler-folder> is the Google Drive folder that holds the course folders
+(AEROSPACE INSTRUMENTS/2027, MÜHENDİSLİKTE OPTİMİZASYON TEKNİKLERİ/2027,
+İŞ HAYATI İÇİN İNGİLİZCE). Run it again after updating a presentation:
+
+* copies each course's weekly HTML pages (unchanged) to courses/<slug>/week-NN.html;
+  when a week has several files (e.g. "week 3.html" and "week 3 (1).html")
+  the most recently modified one is used
+* writes a course page courses/<slug>/index.html in the site design
+* rewrites the Courses section of index.html
+
+Which pages are open is set in data/courses.json:
+  {"aerospace-instruments": {"open_weeks": 1}, "business-english": {"open_weeks": 1, "midterm_open": false}, ...}
+Only open pages are copied into the site; locked weeks appear as "locked" cards
+(title only, no link) and their files are not published at all.
+
+The styles for these pages live in styles/main.css ("Courses & course materials").
+"""
+
+import glob
+import html
+import json
+import os
+import re
+import shutil
+import sys
+
+SRC = sys.argv[1]
+REPO = sys.argv[2] if len(sys.argv) > 2 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def text(fragment):
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", fragment))).strip()
+
+
+def esc(value):
+    return html.escape(value, quote=True)
+
+
+def head_info(path):
+    """Return (h1 text, first paragraph after the h1)."""
+    with open(path, encoding="utf-8") as fh:
+        s = fh.read()
+    m = re.search(r"<h1[^>]*>(.*?)</h1>(.*?)(?=<h2|<section)", s, re.S)
+    if not m:
+        raise SystemExit(f"no <h1> in {path}")
+    paras = [text(p) for p in re.findall(r"<(?:p|div)[^>]*>(.*?)</(?:p|div)>", m.group(2), re.S)]
+    paras = [p for p in paras if p]
+    return text(m.group(1)), (paras[0] if paras else "")
+
+
+def newest(paths):
+    return max(paths, key=os.path.getmtime)
+
+
+def collect(pattern, number_re):
+    """Map week number -> newest source file matching pattern."""
+    by_week = {}
+    for path in glob.glob(os.path.join(SRC, pattern)):
+        m = re.search(number_re, os.path.basename(path))
+        if m:
+            by_week.setdefault(int(m.group(1)), []).append(path)
+    return {n: newest(paths) for n, paths in sorted(by_week.items())}
+
+
+# ------------------------------------------------------------------ courses
+
+COURSES = [
+    {
+        "slug": "aerospace-instruments",
+        "title_html": "Aerospace <i>Instruments</i>",
+        "title": "Aerospace Instruments",
+        "native": "Uçuş Gösterge Sistemleri",
+        "level": "Undergraduate · UUM-421",
+        "status": "Ongoing",
+        "facts": ["Since 2022", "3 hrs / week", "Materials in Turkish"],
+        "lede": ("How the instruments in a cockpit work: from the pitot-static system and the standard atmosphere "
+                 "to gyroscopic instruments, the magnetic compass, the air data computer, and AHRS/IRS. Each week is "
+                 "an interactive page with a hands-on lab, a self-test, a glossary and sources."),
+        "meta": [("Open", "{open}"), ("Level", "Undergraduate"), ("Since", "2022"), ("Materials", "Turkish")],
+        "pages_lang": "tr",
+        "weeks_src": ("AEROSPACE INSTRUMENTS/2027/*.html", r"\(Hafta (\d+)\)"),
+        "week_label": "Week",
+    },
+    {
+        "slug": "business-english",
+        "title_html": "Business <i>English</i>",
+        "title": "Business English",
+        "native": "İş Hayatı İçin İngilizce · Business English for Aviation",
+        "level": "Undergraduate",
+        "status": "From 2027",
+        "status_new": True,
+        "facts": ["Starts 2027", "B1 → C1", "In English", "+ Midterm review"],
+        "lede": ("English for aviation careers. Each week pairs three short readings (a real incident, a new "
+                 "technology and a career skill) with grammar, listening and speaking practice, YDS-style questions "
+                 "and a word bank. The course builds from B1 to C1."),
+        "meta": [("Open", "{open}"), ("Level", "B1 → C1"), ("Starts", "2027"), ("Language", "English")],
+        "pages_lang": "en",
+        "weeks_src": ("İŞ HAYATI İÇİN İNGİLİZCE/Aviation reader week *.html", r"week (\d+)\b"),
+        "week_label": "Week",
+        "levels": [("B1", 1, 5), ("B2", 6, 10), ("C1", 11, 15)],
+        "midterm": ("İŞ HAYATI İÇİN İNGİLİZCE/Aviation reader midterm review*.html", "midterm-review.html", 8),
+    },
+    {
+        "slug": "optimization",
+        "title_html": "Optimization Techniques <i>in Engineering</i>",
+        "title": "Optimization Techniques in Engineering",
+        "native": "Mühendislikte Optimizasyon Teknikleri",
+        "level": "Graduate",
+        "status": "Ongoing",
+        "facts": ["Since 2022", "3 hrs / week", "Materials in Turkish"],
+        "lede": ("Operations research from first principles: modelling, linear programming, the simplex method, "
+                 "integer and scheduling models, then optimisation in Python with Pyomo for linear, integer, "
+                 "nonlinear and mixed-integer problems. Every week opens with a hands-on puzzle."),
+        "meta": [("Open", "{open}"), ("Level", "Graduate"), ("Since", "2022"), ("Materials", "Turkish")],
+        "pages_lang": "tr",
+        "weeks_src": ("MÜHENDİSLİKTE OPTİMİZASYON TEKNİKLERİ/2027/Haftalık sayfalar/Hafta_*.html", r"Hafta_(\d+)"),
+        "week_label": "Week",
+        "strip_prefix": r"^\d+\.\s*hafta:\s*",
+    },
+    {
+        "slug": "advanced-optimization",
+        "title_html": "Advanced Optimization <i>Techniques</i>",
+        "title": "Advanced Optimization Techniques",
+        "native": "Aeronautical and Aerospace Engineering · PhD programme",
+        "level": "PhD",
+        "status": "New",
+        "status_new": True,
+        "facts": ["Doctoral course", "Materials in Turkish"],
+        "lede": ("Doctoral course in the Aeronautical and Aerospace Engineering programme. The course readings follow "
+                 "the classic papers behind the methods in Hillier & Lieberman and Winston, and the real-world "
+                 "applications that show what these models achieved in practice."),
+        "meta": [("Level", "PhD"), ("Open", "{open}"), ("Materials", "Turkish"), ("Status", "New")],
+        "pages_lang": "tr",
+        "extras_title": "Course readings",
+        "extras_note": "Reading pages for the doctoral course (in Turkish).",
+        "extras": [
+            ("MÜHENDİSLİKTE OPTİMİZASYON TEKNİKLERİ/2027/Doktora okumaları/Klasik_Makaleler.html",
+             "reading-classic-papers.html", "Reading"),
+            ("MÜHENDİSLİKTE OPTİMİZASYON TEKNİKLERİ/2027/Doktora okumaları/Basari_Hikayeleri.html",
+             "reading-success-stories.html", "Reading"),
+        ],
+    },
+]
+
+PAST_COURSES = [
+    ("Basic Aircraft Knowledge", "2022 – 2024", "English · 2 hrs"),
+    ("Basic Aerodynamics", "2022 – 2024", "English · 7 hrs"),
+]
+
+
+def level_of(course, n):
+    for name, lo, hi in course.get("levels", []):
+        if lo <= n <= hi:
+            return name
+    return None
+
+
+# ------------------------------------------------------------------ open / locked pages
+
+CONFIG_PATH = os.path.join(REPO, "data", "courses.json")
+DEFAULT_CONFIG = {
+    "aerospace-instruments": {"open_weeks": 1},
+    "business-english": {"open_weeks": 1, "midterm_open": False},
+    "optimization": {"open_weeks": 1},
+    "advanced-optimization": {"open_readings": 1},
+}
+if os.path.exists(CONFIG_PATH):
+    with open(CONFIG_PATH, encoding="utf-8") as fh:
+        CONFIG = json.load(fh)
+else:
+    CONFIG = DEFAULT_CONFIG
+    os.makedirs(os.path.dirname(CONFIG_PATH), exist_ok=True)
+    with open(CONFIG_PATH, "w", encoding="utf-8") as fh:
+        json.dump(CONFIG, fh, indent=2)
+        fh.write("\n")
+
+# ------------------------------------------------------------------ copy + metadata
+
+for c in COURSES:
+    cfg = CONFIG.get(c["slug"], {})
+    open_weeks = int(cfg.get("open_weeks", 0))
+    open_readings = int(cfg.get("open_readings", 0))
+    out_dir = os.path.join(REPO, "courses", c["slug"])
+    os.makedirs(out_dir, exist_ok=True)
+    weeks = {}
+    if c.get("weeks_src"):
+        pattern, number_re = c["weeks_src"]
+        weeks = collect(pattern, number_re)
+        if sorted(weeks) != list(range(1, 16)):
+            raise SystemExit(f"{c['slug']}: expected weeks 1-15, found {sorted(weeks)}")
+    c["weeks"] = []
+    for n, src in weeks.items():
+        target = f"week-{n:02d}.html"
+        is_open = n <= open_weeks
+        if is_open:
+            shutil.copyfile(src, os.path.join(out_dir, target))
+        title, sub = head_info(src)
+        if c.get("strip_prefix"):
+            sub = re.sub(c["strip_prefix"], "", sub, flags=re.I)
+        c["weeks"].append({"n": n, "file": target, "title": title, "sub": sub, "level": level_of(c, n),
+                           "open": is_open, "source": os.path.relpath(src, SRC)})
+    c["extra_items"] = []
+    for i, (src_rel, target, kind) in enumerate(c.get("extras", []), start=1):
+        src = os.path.join(SRC, src_rel)
+        is_open = i <= open_readings
+        if is_open:
+            shutil.copyfile(src, os.path.join(out_dir, target))
+        title, sub = head_info(src)
+        c["extra_items"].append({"file": target, "title": title, "sub": sub, "kind": kind, "open": is_open,
+                                 "source": src_rel})
+    if c.get("midterm"):
+        pattern, target, after = c["midterm"]
+        src = newest(glob.glob(os.path.join(SRC, pattern)))
+        is_open = bool(cfg.get("midterm_open", False))
+        if is_open:
+            shutil.copyfile(src, os.path.join(out_dir, target))
+        title, sub = head_info(src)
+        c["midterm_item"] = {"file": target, "title": title, "sub": sub, "after": after, "open": is_open,
+                             "source": os.path.relpath(src, SRC)}
+    if c["weeks"]:
+        c["open_count"], c["total_count"] = sum(w["open"] for w in c["weeks"]), len(c["weeks"])
+    else:
+        c["open_count"], c["total_count"] = sum(i["open"] for i in c["extra_items"]), len(c["extra_items"])
+    # only open pages stay in the site; locked or moved pages are removed
+    keep = {w["file"] for w in c["weeks"] if w["open"]} | {i["file"] for i in c["extra_items"] if i["open"]}
+    keep.add("index.html")
+    if c.get("midterm_item") and c["midterm_item"]["open"]:
+        keep.add(c["midterm_item"]["file"])
+    for old in glob.glob(os.path.join(out_dir, "*.html")):
+        if os.path.basename(old) not in keep:
+            os.remove(old)
+            print(f"removed courses/{c['slug']}/{os.path.basename(old)} (locked or no longer in the course)")
+
+# ------------------------------------------------------------------ shared bits
+
+BRAND_MARK = ('<svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" '
+              'fill="none" stroke="currentColor" stroke-opacity=".5"/><circle cx="16" cy="16" r="9.5" fill="none" '
+              'stroke="currentColor" stroke-opacity=".35"/><circle cx="16" cy="16" r="4.5" fill="none" '
+              'stroke="currentColor" stroke-opacity=".35"/><path d="M16 16 27.2 7.4A14.5 14.5 0 0 1 30.5 16Z" '
+              'fill="currentColor" fill-opacity=".28"/><path d="M16 16 27.2 7.4" stroke="currentColor" '
+              'stroke-width="1.6" stroke-linecap="round"/><circle cx="21.5" cy="21.5" r="1.9" fill="#f5b544"/></svg>')
+SUN = ('<svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" '
+       'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/>'
+       '<path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>')
+MOON = ('<svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" '
+        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+        '<path d="M20 14.6A8.4 8.4 0 0 1 9.4 4 8.4 8.4 0 1 0 20 14.6z"/></svg>')
+ARROW = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" '
+         'stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>')
+LOCK = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" '
+        'stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/>'
+        '<path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>')
+BACK = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" '
+        'stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>')
+
+with open(os.path.join(REPO, "index.html"), encoding="utf-8", newline="") as fh:
+    INDEX_RAW = fh.read()
+CRLF = "\r\n" in INDEX_RAW
+FAVICON = re.search(r'<link rel="icon"[^>]*>', INDEX_RAW).group(0)
+CSS_VERSION = "10"
+
+
+def week_card(c, w):
+    lang = c["pages_lang"]
+    level = f'<span class="week-level">{w["level"]}</span>' if w.get("level") else ""
+    if not w["open"]:
+        return f'''                <div class="week-card is-locked" aria-disabled="true">
+                    <span class="week-num"><span>{esc(c["week_label"])} {w["n"]:02d}</span>{level}</span>
+                    <h3 lang="{lang}">{esc(w["title"])}</h3>
+                    <p lang="{lang}">{esc(w["sub"])}</p>
+                    <span class="week-open">{LOCK} Opens later</span>
+                </div>'''
+    return f'''                <a class="week-card" href="{w["file"]}">
+                    <span class="week-num"><span>{esc(c["week_label"])} {w["n"]:02d}</span>{level}</span>
+                    <h3 lang="{lang}">{esc(w["title"])}</h3>
+                    <p lang="{lang}">{esc(w["sub"])}</p>
+                    <span class="week-open">Open {ARROW}</span>
+                </a>'''
+
+
+def special_card(c, item, tag):
+    lang = c["pages_lang"] if tag != "Reading" else "tr"
+    if not item["open"]:
+        return f'''                <div class="week-card is-special is-locked" aria-disabled="true">
+                    <span class="week-num"><span>{esc(tag)}</span></span>
+                    <h3 lang="{lang}">{esc(item["title"])}</h3>
+                    <p lang="{lang}">{esc(item["sub"])}</p>
+                    <span class="week-open">{LOCK} Opens later</span>
+                </div>'''
+    return f'''                <a class="week-card is-special" href="{item["file"]}">
+                    <span class="week-num"><span>{esc(tag)}</span></span>
+                    <h3 lang="{lang}">{esc(item["title"])}</h3>
+                    <p lang="{lang}">{esc(item["sub"])}</p>
+                    <span class="week-open">Open {ARROW}</span>
+                </a>'''
+
+
+def course_page(c):
+    blocks = []
+    if c.get("levels"):
+        for name, lo, hi in c["levels"]:
+            cards = []
+            for w in c["weeks"]:
+                if lo <= w["n"] <= hi:
+                    cards.append(week_card(c, w))
+                    mid = c.get("midterm_item")
+                    if mid and w["n"] == mid["after"]:
+                        cards.append(special_card(c, mid, "Midterm review"))
+            blocks.append(f'''            <div class="week-group">
+                <h2 class="week-group-title"><span class="label">Level {name}</span><span class="week-group-range">Weeks {lo}–{hi}</span></h2>
+                <div class="week-grid">
+{chr(10).join(cards)}
+                </div>
+            </div>''')
+    elif c["weeks"]:
+        cards = "\n".join(week_card(c, w) for w in c["weeks"])
+        blocks.append(f'''            <div class="week-group">
+                <h2 class="week-group-title"><span class="label">Weekly lecture pages</span><span class="week-group-range">Weeks 1–15</span></h2>
+                <div class="week-grid">
+{cards}
+                </div>
+            </div>''')
+    if c.get("extra_items"):
+        cards = "\n".join(special_card(c, item, item["kind"]) for item in c["extra_items"])
+        blocks.append(f'''            <div class="week-group">
+                <h2 class="week-group-title"><span class="label">{esc(c["extras_title"])}</span><span class="week-group-range">{esc(c["extras_note"])}</span></h2>
+                <div class="week-grid">
+{cards}
+                </div>
+            </div>''')
+
+    opened = f'{c["open_count"]} / {c["total_count"]}'
+    meta = "\n".join(f'                    <div><dt>{esc(k)}</dt><dd>{esc(v.replace("{open}", opened))}</dd></div>'
+                     for k, v in c["meta"])
+    if not c["weeks"]:
+        note = ("Each reading is a self-contained page that runs in the browser on a laptop, tablet or phone. "
+                "The readings are in Turkish. Further readings open during the semester.")
+    elif c["pages_lang"] == "tr":
+        note = ("Each week is a self-contained interactive page that runs in the browser on a laptop, tablet or phone. "
+                "Pages are in Turkish; use the presentation view on the page to show it in class. Answers you enter "
+                "stay in your own browser. New weeks open as the semester progresses.")
+    else:
+        note = ("Each week is a self-contained interactive page: click a word for its meaning, a sentence for its "
+                "Turkish translation, listen to the readings and check your answers. Use <b>Sunum modu</b> to show "
+                "a page in class. Your answers and scores stay in your own browser. New weeks open as the semester "
+                "progresses.")
+    title = esc(c["title"])
+    return f'''<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#050a16" />
+    <title>{title} — Course materials | Kadir Dönmez</title>
+    <meta name="description" content="{esc(c["lede"])}" />
+    <meta property="og:title" content="{title} — Course materials" />
+    <meta property="og:description" content="{esc(c["lede"])}" />
+    <meta property="og:type" content="website" />
+    {FAVICON}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <script>
+        (function () {{
+            var theme = 'dark';
+            try {{ if (localStorage.getItem('kd_theme_v2') === 'light') theme = 'light'; }} catch (e) {{ }}
+            document.documentElement.setAttribute('data-theme', theme);
+        }})();
+    </script>
+    <link rel="stylesheet" href="../../styles/main.css?v={CSS_VERSION}">
+</head>
+
+<body class="course-page">
+    <header class="header">
+        <nav class="nav-pill" aria-label="Main">
+            <a class="brand" href="../../" aria-label="Kadir Dönmez — home">
+                {BRAND_MARK}
+                <span>Kadir Dönmez</span>
+            </a>
+            <div class="menu">
+                <a href="../../#courses">All courses</a>
+            </div>
+            <div class="nav-actions">
+                <button id="themeBtn" class="icon-btn theme-toggle" type="button" aria-label="Toggle light and dark theme">
+                    {SUN}
+                    {MOON}
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="course-hero">
+            <div class="container">
+                <a class="course-back" href="../../#courses">{BACK}All courses</a>
+                <span class="label">{esc(c["level"])} · Course materials</span>
+                <h1>{c["title_html"]}</h1>
+                <p class="course-native">{esc(c["native"])}</p>
+                <p class="course-lede">{esc(c["lede"])}</p>
+                <dl class="course-meta-strip">
+{meta}
+                </dl>
+            </div>
+        </section>
+
+        <section class="course-weeks-section">
+            <div class="container">
+                <p class="course-note">{note}</p>
+{chr(10).join(blocks)}
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer-style">
+        <div class="container footer-flex">
+            <div class="footer-left">
+                <a class="brand" href="../../">{BRAND_MARK}<span>Kadir Dönmez</span></a>
+                <p class="footer-text">© <span id="year">2026</span> Assoc. Prof. Kadir Dönmez · Samsun University</p>
+            </div>
+            <nav class="menu" aria-label="Footer">
+                <a href="../../">Home</a>
+                <a href="../../#courses">Courses</a>
+                <a href="../../#contact">Contact</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="../../js/course.js"></script>
+</body>
+
+</html>
+'''
+
+
+for c in COURSES:
+    with open(os.path.join(REPO, "courses", c["slug"], "index.html"), "w", encoding="utf-8") as fh:
+        fh.write(course_page(c))
+
+# ------------------------------------------------------------------ homepage section
+
+
+def week_list_item(c, w, label_attr):
+    shown = w["sub"] if c["slug"] == "aerospace-instruments" else (
+        w["sub"] if c["slug"] == "optimization" else w["title"])
+    lang = "en" if c["slug"] in ("aerospace-instruments", "business-english") else "tr"
+    tip = w["title"] if c["slug"] != "business-english" else w["sub"]
+    if not w["open"]:
+        return (f'                            <li><span class="is-locked" title="Opens later">'
+                f'<span class="wk">{w["n"]:02d}</span><span lang="{lang}">{esc(shown)}</span>{LOCK}</span></li>')
+    return (f'                            <li><a href="courses/{c["slug"]}/{w["file"]}" title="{esc(tip)}">'
+            f'<span class="wk">{w["n"]:02d}</span><span lang="{lang}">{esc(shown)}</span></a></li>')
+
+
+def course_card(c):
+    items = []
+    for w in c["weeks"]:
+        items.append(week_list_item(c, w, ""))
+        mid = c.get("midterm_item")
+        if mid and w["n"] == mid["after"]:
+            if mid["open"]:
+                items.append(f'                            <li><a href="courses/{c["slug"]}/{mid["file"]}">'
+                             f'<span class="wk">MT</span><span>Midterm review</span></a></li>')
+            else:
+                items.append(f'                            <li><span class="is-locked" title="Opens later">'
+                             f'<span class="wk">MT</span><span>Midterm review</span>{LOCK}</span></li>')
+    for i, item in enumerate(c.get("extra_items", []), start=1):
+        if item["open"]:
+            items.append(f'                            <li><a href="courses/{c["slug"]}/{item["file"]}">'
+                         f'<span class="wk">R{i}</span><span lang="tr">{esc(item["title"])}</span></a></li>')
+        else:
+            items.append(f'                            <li><span class="is-locked" title="Opens later">'
+                         f'<span class="wk">R{i}</span><span lang="tr">{esc(item["title"])}</span>{LOCK}</span></li>')
+    facts = "".join(f"<li>{esc(f)}</li>" for f in c["facts"])
+    unit = "weeks" if c["weeks"] else "readings"
+    facts = f'<li><strong>{c["open_count"]}</strong> / {c["total_count"]} {unit} open</li>' + facts
+    summary = "Weekly topics" if c["weeks"] else "Readings"
+    status_cls = "course-status is-new" if c.get("status_new") else "course-status"
+    return f'''                <article class="bento-card course-card" id="course-{c["slug"]}">
+                    <div class="course-card-top">
+                        <span class="label">{esc(c["level"])}</span>
+                        <span class="{status_cls}">{esc(c["status"])}</span>
+                    </div>
+                    <h3>{c["title_html"]}</h3>
+                    <p class="course-native">{esc(c["native"])}</p>
+                    <p>{esc(c["lede"])}</p>
+                    <ul class="course-facts">{facts}</ul>
+                    <details class="course-weeks">
+                        <summary>{summary}</summary>
+                        <ol>
+{chr(10).join(items)}
+                        </ol>
+                    </details>
+                    <div class="course-actions">
+                        <a class="btn primary" href="courses/{c["slug"]}/">Course materials {ARROW}</a>
+                    </div>
+                </article>'''
+
+
+past = "\n".join(f'''                        <div class="course-row">
+                            <span class="course-name">{esc(name)}</span>
+                            <span class="course-meta"><strong>{esc(years)}</strong> · {esc(meta)}</span>
+                        </div>''' for name, years, meta in PAST_COURSES)
+
+SECTION = f'''    <section id="courses">
+        <div class="container">
+            <div class="section-title">
+                <h2>Courses</h2>
+                <div class="label">Teaching &amp; course materials</div>
+            </div>
+
+            <div class="course-grid">
+{chr(10).join(course_card(c) for c in COURSES)}
+            </div>
+
+            <div class="bento-card past-courses">
+                <span class="label">Past courses</span>
+                <div class="course-list">
+{past}
+                </div>
+            </div>
+        </div>
+    </section>
+'''
+
+s = INDEX_RAW.replace("\r\n", "\n")
+new, n = re.subn(r'    <section id="courses">.*?\n    </section>\n', SECTION.replace("\\", "\\\\"), s, count=1, flags=re.S)
+if n != 1:
+    raise SystemExit("could not find the Courses section in index.html")
+new = re.sub(r'styles/main\.css\?v=\d+', f'styles/main.css?v={CSS_VERSION}', new)
+with open(os.path.join(REPO, "index.html"), "w", encoding="utf-8", newline="") as fh:
+    fh.write(new.replace("\n", "\r\n") if CRLF else new)
+
+# ------------------------------------------------------------------ report
+for c in COURSES:
+    print(c["slug"])
+    for w in c["weeks"]:
+        print(f'  {w["n"]:02d}  {"open  " if w["open"] else "locked"}  {w["title"][:52]:52}  <- {w["source"]}')
+    if c.get("midterm_item"):
+        print(f'  MT  {"open  " if c["midterm_item"]["open"] else "locked"}  {c["midterm_item"]["title"][:52]:52}')
+    for item in c.get("extra_items", []):
+        print(f'  R   {"open  " if item["open"] else "locked"}  {item["title"][:52]:52}  <- {item["source"]}')

@@ -1,0 +1,15 @@
+{
+  "aerospace-instruments": {
+    "open_weeks": 1
+  },
+  "business-english": {
+    "open_weeks": 1,
+    "midterm_open": false
+  },
+  "optimization": {
+    "open_weeks": 1
+  },
+  "advanced-optimization": {
+    "open_readings": 1
+  }
+}
