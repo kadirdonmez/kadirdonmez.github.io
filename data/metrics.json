@@ -1,7 +1,7 @@
 {
   "updated": "2026-12-01",
   "scholar": {
-    "citations": 452,
+    "citations": 472,
     "h_index": 13,
     "i10_index": 16,
     "by_year": {
@@ -13,7 +13,7 @@
       "2023": 57,
       "2024": 65,
       "2025": 104,
-      "2026": 127
+      "2026": 146
     },
     "updated": "2026-12-01",
     "source": "serpapi"

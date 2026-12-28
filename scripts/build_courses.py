@@ -154,6 +154,7 @@ COURSES = [
     },
     {
         "slug": "advanced-optimization",
+        "poster": "poster.svg",
         "title_html": "Advanced Optimization <i>Techniques</i>",
         "title": "Advanced Optimization Techniques",
         "native": "Aeronautical and Aerospace Engineering · PhD programme",
@@ -291,18 +292,6 @@ for c in COURSES:
 
 # ------------------------------------------------------------------ shared bits
 
-BRAND_MARK = ('<svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" '
-              'fill="none" stroke="currentColor" stroke-opacity=".5"/><circle cx="16" cy="16" r="9.5" fill="none" '
-              'stroke="currentColor" stroke-opacity=".35"/><circle cx="16" cy="16" r="4.5" fill="none" '
-              'stroke="currentColor" stroke-opacity=".35"/><path d="M16 16 27.2 7.4A14.5 14.5 0 0 1 30.5 16Z" '
-              'fill="currentColor" fill-opacity=".28"/><path d="M16 16 27.2 7.4" stroke="currentColor" '
-              'stroke-width="1.6" stroke-linecap="round"/><circle cx="21.5" cy="21.5" r="1.9" fill="#f5b544"/></svg>')
-SUN = ('<svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" '
-       'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/>'
-       '<path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>')
-MOON = ('<svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" '
-        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
-        '<path d="M20 14.6A8.4 8.4 0 0 1 9.4 4 8.4 8.4 0 1 0 20 14.6z"/></svg>')
 ARROW = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" '
          'stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>')
 LOCK = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" '
@@ -315,7 +304,7 @@ with open(os.path.join(REPO, "index.html"), encoding="utf-8", newline="") as fh:
     INDEX_RAW = fh.read()
 CRLF = "\r\n" in INDEX_RAW
 FAVICON = re.search(r'<link rel="icon"[^>]*>', INDEX_RAW).group(0)
-CSS_VERSION = "13"
+CSS_VERSION = "20"
 
 
 def edition_labels(c):
@@ -462,52 +451,47 @@ def course_page(c):
                         <a href="trailer.mp4">Watch the {title} course trailer</a>
                     </video>
                 </figure>'''
+    elif c.get("poster"):
+        video = f'''
+                <figure class="course-trailer">
+                    <img src="{c["poster"]}" alt="" width="1600" height="940">
+                </figure>'''
     return f'''<!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#050a16" />
+    <meta name="theme-color" content="#4b7040" />
     <title>{title} — Course materials | Kadir Dönmez</title>
     <meta name="description" content="{esc(c["lede"])}" />
     <meta property="og:title" content="{title} — Course materials" />
     <meta property="og:description" content="{esc(c["lede"])}" />
     <meta property="og:type" content="website" />
     {FAVICON}
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
-        rel="stylesheet">
-    <script>
-        (function () {{
-            var theme = 'dark';
-            try {{ if (localStorage.getItem('kd_theme_v2') === 'light') theme = 'light'; }} catch (e) {{ }}
-            document.documentElement.setAttribute('data-theme', theme);
-        }})();
-    </script>
+    <link rel="preload" href="../../styles/fonts/overpass-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <!-- Day and night: applied before first paint -->
+    <script src="../../js/theme.js?v=1"></script>
     <link rel="stylesheet" href="../../styles/main.css?v={CSS_VERSION}">
-    <link rel="stylesheet" href="../../styles/reviews.css">
+    <link rel="stylesheet" href="../../styles/reviews.css?v=2">
 </head>
 
 <body class="course-page">
-    <header class="header">
-        <nav class="nav-pill" aria-label="Main">
-            <a class="brand" href="../../" aria-label="Kadir Dönmez — home">
-                {BRAND_MARK}
-                <span>Kadir Dönmez</span>
-            </a>
-            <div class="menu">
+    <header class="signs">
+        <nav class="sign-row" aria-label="Main">
+            <a class="sign sign-here" href="../../" aria-label="Kadir Dönmez, home page"><b>KD</b><span>Teaching</span></a>
+            <div class="sign sign-way menu">
                 <a href="../../#courses">All courses</a>
-            </div>
-            <div class="nav-actions">
-                <button id="themeBtn" class="icon-btn theme-toggle" type="button" aria-label="Toggle light and dark theme">
-                    {SUN}
-                    {MOON}
-                </button>
+                <a href="../../">Home</a>
             </div>
         </nav>
+        <div class="sign-tools">
+            <button id="themeBtn" class="tool theme-toggle" type="button" aria-label="Switch between day and night">
+                <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M5.3 5.3 7 7M17 17l1.7 1.7M2.5 12h2.4M19.1 12h2.4M5.3 18.7 7 17M17 7l1.7-1.7"/></svg>
+                <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.6A8.4 8.4 0 0 1 9.4 4 8.4 8.4 0 1 0 20 14.6z"/></svg>
+                <span data-samsun-clock></span>
+            </button>
+        </div>
     </header>
 
     <main>
@@ -533,13 +517,10 @@ def course_page(c):
         </section>
     </main>
 
-    <footer class="footer-style">
+    <footer class="site-foot">
         <div class="container footer-flex">
-            <div class="footer-left">
-                <a class="brand" href="../../">{BRAND_MARK}<span>Kadir Dönmez</span></a>
-                <p class="footer-text">© <span id="year">2026</span> Assoc. Prof. Kadir Dönmez · Samsun University</p>
-            </div>
-            <nav class="menu" aria-label="Footer">
+            <p>© <span id="year">2026</span> Assoc. Prof. Kadir Dönmez, Samsun University</p>
+            <nav aria-label="Footer">
                 <a href="../../">Home</a>
                 <a href="../../#courses">Courses</a>
                 <a href="../../#contact">Contact</a>
@@ -547,7 +528,6 @@ def course_page(c):
         </div>
     </footer>
 
-    <script src="../../js/course.js"></script>
     <script src="../../js/reviews.js"></script>
 </body>
 
@@ -573,8 +553,8 @@ def edition_list_item(c, item, number, topic_html):
 
 def week_list_item(c, w):
     original = f'<span lang="tr">{esc(w["title"])}</span>' if c["pages_lang"] == "tr" else ""
-    topic = (f'<span class="week-topic">{original}<strong lang="en">{esc(w["en_title"])}</strong>'
-             f'<span lang="en">{esc(w["description"])}</span></span>')
+    # titles only: the description of each week is on the course page
+    topic = f'<span class="week-topic">{original}<strong lang="en">{esc(w["en_title"])}</strong></span>'
     if w.get("english_file"):
         return edition_list_item(c, w, f'{w["n"]:02d}', topic)
     if not w["open"]:
@@ -621,7 +601,11 @@ def course_card(c):
                         </ol>
                     </details>''' for summary, entries in groups)
     status_cls = "course-status is-new" if c.get("status_new") else "course-status"
-    return f'''                <article class="bento-card course-card" id="course-{c["slug"]}">
+    poster = c.get("poster") or ("trailer.jpg" if c.get("trailer") else "")
+    cover = (f'''
+                    <a class="course-poster" href="courses/{c["slug"]}/" tabindex="-1" aria-hidden="true"><img src="courses/{c["slug"]}/{poster}" alt="" loading="lazy"></a>'''
+             if poster else "")
+    return f'''                <article class="bento-card course-card" id="course-{c["slug"]}">{cover}
                     <div class="course-card-top">
                         <span class="label">{esc(c["level"])}</span>
                         <span class="{status_cls}">{esc(c["status"])}</span>
@@ -642,11 +626,11 @@ past = "\n".join(f'''                        <div class="course-row">
                             <span class="course-meta"><strong>{esc(years)}</strong> · {esc(meta)}</span>
                         </div>''' for name, years, meta in PAST_COURSES)
 
-SECTION = f'''    <section id="courses">
+SECTION = f'''    <section id="courses" data-name="Teaching">
         <div class="container">
             <div class="section-title">
-                <h2>Courses</h2>
-                <div class="label">Teaching &amp; course materials</div>
+                <h2>Teaching</h2>
+                <div class="label">Course pages open week by week during the semester. Every open page works in the browser, with exercises you can try.</div>
             </div>
 
             <div class="course-grid">
@@ -664,7 +648,7 @@ SECTION = f'''    <section id="courses">
 '''
 
 s = INDEX_RAW.replace("\r\n", "\n")
-new, n = re.subn(r'    <section id="courses">.*?\n    </section>\n', SECTION.replace("\\", "\\\\"), s, count=1, flags=re.S)
+new, n = re.subn(r'    <section id="courses"[^>]*>.*?\n    </section>\n', SECTION.replace("\\", "\\\\"), s, count=1, flags=re.S)
 if n != 1:
     raise SystemExit("could not find the Courses section in index.html")
 new = re.sub(r'styles/main\.css\?v=\d+', f'styles/main.css?v={CSS_VERSION}', new)
