@@ -52,7 +52,7 @@
     <link rel="preload" href="styles/fonts/overpass-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <!-- Day and night: applied before first paint -->
     <script src="js/theme.js?v=1"></script>
-    <link rel="stylesheet" href="styles/main.css?v=21">
+    <link rel="stylesheet" href="styles/main.css?v=24">
 </head>
 
 <body>
@@ -147,367 +147,350 @@
             <p class="container figures-source">Citations and h-index from Google Scholar, <span data-metric-updated="scholar">December 2026</span></p>
         </section>
 
-        <!-- About: the career as five flights. The texts are here; js/journey.js draws the
-             airports and flies the aircraft, js/radar.js draws the small radar.
-             data-unit, data-atc, data-back: the clearance on the radio at that stop. -->
-        <section id="about" class="journey" data-name="About">
-            <span id="career" class="anchor"></span><span id="education" class="anchor"></span><span id="positions" class="anchor"></span>
-            <div class="journey-stage">
-                <div class="journey-view" aria-hidden="true"></div>
-                <div class="instruments" aria-hidden="true">
-                    <div class="radio"><p class="radio-unit"></p><p class="radio-atc"></p><p class="radio-back"></p></div>
-                    <div class="scope"><canvas></canvas><span class="scope-range"></span></div>
+        <!-- One continuous taxiway. Each row is a visit, in chronological order. -->
+        <section id="about" class="career" data-name="About" aria-labelledby="career-title">
+            <span id="career" class="career-anchor"></span>
+            <div class="container career-head">
+                <img src="photos/kadir.jpg" alt="Kadir Dönmez at his desk" width="800" height="800" loading="lazy">
+                <div>
+                    <p class="career-role">Associate Professor, Samsun University</p>
+                    <h2 id="career-title">How I got here</h2>
                 </div>
-                <ol class="stops">
-                    <li class="stop" data-scene="intro" data-year="Gate" data-place="Kocaeli" data-years="2011 – 2015"
-                        data-unit="Kocaeli Ground" data-atc="TC-KD, start-up approved." data-back="Start-up approved, TC-KD.">
-                        <div class="stop-in">
-                            <p class="when" data-at="Kocaeli">Associate Professor, Samsun University</p>
-                            <img class="stop-photo" src="photos/kadir.jpg" alt="Kadir Dönmez at his desk, model aircraft on the shelf behind him" width="800" height="800" loading="lazy">
-                            <h2>How I got here</h2>
-                            <p>I work on optimization and machine learning for airports and air traffic management, and I am founder and co-director of DARE Lab.</p>
-                            <p class="in-3d">My career as a flight plan: Kocaeli, Eskişehir, Samsun, Singapore, and Samsun again. Press Play, or scroll.</p>
-                        </div>
-                    </li>
-                    <li class="stop" data-scene="gate" data-year="2011"
-                        data-unit="Kocaeli Ground" data-atc="TC-KD, pushback approved." data-back="Pushback approved, TC-KD.">
-                        <div class="stop-in">
-                            <p class="when" data-at="Kocaeli">2011 – 2015</p>
-                            <h3>B.Sc., Aircraft Electrical &amp; Electronics</h3>
-                            <p class="where">Kocaeli University, School of Civil Aviation</p>
-                            <p>The degree gave me my foundation in avionics systems.</p>
-                        </div>
-                    </li>
-                    <li class="stop" data-scene="hangar" data-year="2013"
-                        data-unit="Kocaeli Ground" data-atc="TC-KD, taxi to holding point runway 09." data-back="Holding point runway 09, TC-KD.">
-                        <div class="stop-in">
-                            <p class="when" data-at="Kocaeli">2013 and 2015</p>
-                            <h3>Two hangar internships</h3>
-                            <ul class="works">
-                                <li><b class="quart is-plain">2013</b><strong>TUSAŞ (TAI)</strong><span>F-16 Modernization Hangar, June</span></li>
-                                <li><b class="quart is-plain">2015</b><strong>Turkish Technic (THY)</strong><span>Narrow-Body Hangar, February to May</span></li>
-                            </ul>
-                        </div>
-                    </li>
-                    <li class="stop is-flight" data-scene="kocaeli" data-year="2015"
-                        data-unit="Kocaeli Tower" data-atc="TC-KD, runway 09, cleared for take-off." data-back="Runway 09, cleared for take-off, TC-KD.">
-                        <div class="stop-in">
-                            <p class="when" data-at="Kocaeli to Eskişehir">2015</p>
-                            <h3>Graduated, and off to Eskişehir</h3>
-                            <p>From aircraft systems to the people who guide aircraft: air traffic control.</p>
-                        </div>
-                    </li>
-                    <li class="stop" data-scene="master" data-year="2016" data-place="Eskişehir" data-years="2016 – 2022"
-                        data-unit="Eskişehir Tower" data-atc="TC-KD, runway 09, cleared to land." data-back="Runway 09, cleared to land, TC-KD.">
-                        <div class="stop-in">
-                            <p class="when" data-at="Eskişehir">2016 – 2018</p>
-                            <h3>M.Sc., Air Traffic Control</h3>
-                            <p class="where">Research Assistant, Anadolu University</p>
-                            <p>My thesis asked how organizations shape aviation incidents. It earned the Master’s Thesis Success Award.</p>
-                            <p class="in-list">Thesis: “The relationship between operation and organization in 21st century aviation incidents: HFACS application”. Advisor: Dr. Suat Uslu.</p>
-                            <ul class="works">
-                                <li><b class="quart">Q1</b>
-                                    <a href="https://doi.org/10.1016/j.jairtraman.2020.101784" target="_blank" rel="noopener">The effect of management practices on aircraft incidents</a>
-                                    <span>Journal of Air Transport Management, 2020, with Suat Uslu</span>
-                                    <p>328 incident reports, and the management decisions behind the cockpit errors.</p>
-                                </li>
-                            </ul>
-                        </div>
-                    </li>
-                    <li class="stop" data-scene="tower" data-year="2016"
-                        data-unit="Eskişehir Ground" data-atc="TC-KD, taxi to holding point runway 09." data-back="Holding point runway 09, TC-KD.">
-                        <div class="stop-in">
-                            <p class="when" data-at="Eskişehir">2016 – 2022</p>
-                            <h3>Six years as a pseudo-pilot</h3>
-                            <p class="where">Anadolu University and Eskişehir Technical University, full-time</p>
-                            <p>I was the pilot on the radio for trainee controllers, in aerodrome, approach, area and procedural control.</p>
-                            <ul class="works">
-                                <li><b class="quart">Q1</b>
-                                    <a href="https://doi.org/10.1016/j.jairtraman.2020.101934" target="_blank" rel="noopener">Handling the pseudo pilot assignment problem in air traffic control training by using NASA TLX</a>
-                                    <span>Journal of Air Transport Management, 2020, with Soner Demirel and Mustafa Özdemir</span>
-                                    <p>A model that shares the workload fairly in our own simulator courses.</p>
-                                </li>
-                                <li><b class="quart">Q2</b>
-                                    <a href="https://doi.org/10.1177/03611981231169529" target="_blank" rel="noopener">Determining the Key Factors Affecting Pseudo-Pilot Workload Based on Real-Time Simulations</a>
-                                    <span>Transportation Research Record, 2023</span>
-                                </li>
-                            </ul>
-                        </div>
-                    </li>
-                    <li class="stop" data-scene="radar" data-year="2017">
-                        <div class="stop-in">
-                            <p class="when" data-at="Eskişehir">Sep 2017 – Oct 2020</p>
-                            <h3>ATCOSIMA, an EU project</h3>
-                            <p class="where">Erasmus+, 270,000 EURO. Researcher</p>
-                            <p>Common assessment criteria for air traffic control simulation training, for Pan-European Single Sky objectives. I designed metrics, ran simulations and analyzed the data with international partners.</p>
-                            <ul class="works">
-                                <li><b class="quart is-plain">Conf.</b>
-                                    <a href="https://doi.org/10.1016/j.trpro.2022.09.038" target="_blank" rel="noopener">Service Quality and Efficiency-Oriented Training Design in ATM</a>
-                                    <span>ZIRP 2022, with partners from the project</span>
-                                </li>
-                            </ul>
-                        </div>
-                    </li>
-                    <li class="stop" data-scene="phd" data-year="2018"
-                        data-unit="Eskişehir Tower" data-atc="TC-KD, line up runway 09 and wait." data-back="Lining up runway 09 and waiting, TC-KD.">
-                        <div class="stop-in">
-                            <p class="when" data-at="Eskişehir">2018 – 2022</p>
-                            <h3>Ph.D., Air Traffic Control</h3>
-                            <p class="where">Research Assistant, Eskişehir Technical University</p>
-                            <p>How do you schedule several runways when the wind and the taxi times are uncertain? Stochastic optimization for fuel, punctuality and emissions, advised by Cem Çetek and Onur Kaya.</p>
-                            <ul class="works">
-                                <li><b class="quart">Q2</b>
-                                    <a href="https://doi.org/10.1177/03611981211049410" target="_blank" rel="noopener">Aircraft Sequencing and Scheduling in Parallel-Point Merge Systems for Multiple Parallel Runways</a>
-                                    <span>Transportation Research Record, 2022, with Cem Çetek and Onur Kaya</span>
-                                </li>
-                            </ul>
-                        </div>
-                    </li>
-                    <li class="stop" data-scene="eskisehir" data-year="2022"
-                        data-unit="Eskişehir Tower" data-atc="TC-KD, runway 09, cleared for take-off." data-back="Runway 09, cleared for take-off, TC-KD.">
-                        <div class="stop-in">
-                            <p class="when" data-at="Eskişehir to Samsun">2022</p>
-                            <h3>Doctorate completed, cleared for take-off</h3>
-                            <p>Thesis: “Multi-objective stochastic programming model for runway scheduling problem in multi-runway airports with parallel point merge system”.</p>
-                            <p>With the Article Performance Award on board. Next stop, Samsun.</p>
-                        </div>
-                    </li>
-                    <li class="stop is-paper" data-scene="merge" data-year="2022" data-place="Samsun" data-years="2022 – 2025"
-                        data-unit="Samsun Approach" data-atc="TC-KD, turn right, direct to the merge point." data-back="Right turn, direct to the merge point, TC-KD.">
-                        <div class="stop-in">
-                            <p class="when" data-at="Approaching Samsun">My thesis, in the air</p>
-                            <h3><a href="https://doi.org/10.1016/j.jairtraman.2022.102268" target="_blank" rel="noopener">Air traffic management in parallel-point merge systems under wind uncertainties</a></h3>
-                            <p class="source"><b class="quart">Q1</b> <strong>Journal of Air Transport Management, 2022</strong> <span>with Cem Çetek and Onur Kaya</span></p>
-                            <p>Aircraft fly along the yellow arcs until each is turned to the merge point. The paper decides who turns when, although the wind is uncertain, with real traffic and wind data from Istanbul Airport.</p>
-                        </div>
-                    </li>
-                    <li class="stop" data-scene="samsun" data-year="2022"
-                        data-unit="Samsun Tower" data-atc="TC-KD, runway 13, cleared to land." data-back="Runway 13, cleared to land, TC-KD.">
-                        <div class="stop-in">
-                            <p class="when" data-at="Samsun">May – Sep 2022</p>
-                            <h3>Research Assistant</h3>
-                            <p class="where">Air Traffic Control Dept., Samsun University</p>
-                            <ul class="works">
-                                <li><b class="quart">Q2</b>
-                                    <a href="https://doi.org/10.1017/aer.2022.91" target="_blank" rel="noopener">Aircraft sequencing under the uncertainty of the runway occupancy times of arrivals during the backtrack procedure</a>
-                                    <span>The Aeronautical Journal, 2023, sole author</span>
-                                    <p>For airports where aircraft have to turn around on the runway.</p>
-                                </li>
-                            </ul>
-                        </div>
-                    </li>
-                    <li class="stop" data-scene="assist" data-year="2022"
-                        data-unit="Samsun Ground" data-atc="TC-KD, taxi to stand 5 via Alpha." data-back="Stand 5 via Alpha, TC-KD.">
-                        <div class="stop-in">
-                            <p class="when" data-at="Samsun">2022 – 2024</p>
-                            <h3>Assistant Professor</h3>
-                            <p class="where">Aircraft Maintenance &amp; Repair Dept., Samsun University</p>
-                            <p>I began teaching aerodynamics, instruments and optimization: nearly 50 problems, from model to Python code.</p>
-                            <ul class="works">
-                                <li><b class="quart">Q1</b>
-                                    <a href="https://doi.org/10.3390/aerospace10010006" target="_blank" rel="noopener">The Impact of Taxiway System Development Stages on Runway Capacity and Delay under Demand Volatility</a>
-                                    <span>Aerospace, 2023, with Emre Aydoğan, Cem Çetek and Erdem Emin Maraş</span>
-                                    <p>A study of this very airport, Samsun Çarşamba.</p>
-                                </li>
-                                <li class="in-list"><b class="quart">Q1</b>
-                                    <a href="https://doi.org/10.3390/aerospace10030305" target="_blank" rel="noopener">GIS-Based Determination of the Optimal Heliport and Water Source Locations for Forest Fire Suppression Using Multi-Objective Programming</a>
-                                    <span>Aerospace, 2023</span>
-                                </li>
-                            </ul>
-                        </div>
-                    </li>
-                    <li class="stop" data-scene="uam" data-year="2023">
-                        <div class="stop-in">
-                            <p class="when" data-at="Samsun">2023 – 2025</p>
-                            <h3>Head of Department</h3>
-                            <p class="where">Aircraft Maintenance &amp; Repair Dept., Samsun University</p>
-                            <p>Course scheduling, Civil Aviation Regulation compliance and internships. I also supervised my first master’s thesis, and a paper followed from it.</p>
-                            <p class="in-list">First master’s thesis I supervised: “Investigation of terminal airspace complexity factors using multi-criteria decision making methods”, Eskişehir Teknik Üniversitesi, 2023.</p>
-                            <ul class="works">
-                                <li><b class="quart is-plain">1001</b><a href="#projects">Urban Air Mobility in the Turkish Aviation Sector</a><span>TÜBİTAK project, researcher, since Sep 2023</span></li>
-                                <li><b class="quart">Q2</b>
-                                    <a href="https://doi.org/10.1017/aer.2025.3" target="_blank" rel="noopener">Analysing complexity in approach control units of metroplex airspaces</a>
-                                    <span>The Aeronautical Journal, 2025</span>
-                                </li>
-                            </ul>
-                        </div>
-                    </li>
-                    <li class="stop" data-scene="ago" data-year="2024">
-                        <div class="stop-in">
-                            <p class="when" data-at="Samsun">Since 2024</p>
-                            <h3>Associate Professor</h3>
-                            <p class="where">Aircraft, Aeronautics and Aerospace Engineering, Inter-University Council of Türkiye</p>
-                            <p class="in-list">The Rector of Samsun University gave me a Certificate of Appreciation. AGO was also a poster at SESAR Innovation Days 2024.</p>
-                            <ul class="works">
-                                <li><b class="quart">Q1</b>
-                                    <a href="https://doi.org/10.1016/j.jairtraman.2024.102648" target="_blank" rel="noopener">Airport Ground Optimizer (AGO): A decision support system initiative for air traffic controllers</a>
-                                    <span>Journal of Air Transport Management, 2024, sole author</span>
-                                    <p>Finds taxi conflicts ahead of time. Against first come, first served:</p>
-                                </li>
-                            </ul>
-                            <dl class="facts">
-                                <div><dt>less hold fuel</dt><dd>27.9%</dd></div>
-                                <div><dt>less delay</dt><dd>21.6%</dd></div>
-                                <div><dt>less time in queues</dt><dd>26.6%</dd></div>
-                            </dl>
-                        </div>
-                    </li>
-                    <li class="stop" data-scene="drone" data-year="2025"
-                        data-unit="Samsun Ground" data-atc="TC-KD, taxi to holding point runway 13." data-back="Holding point runway 13, TC-KD.">
-                        <div class="stop-in">
-                            <p class="when" data-at="Samsun">Apr 2025 – 2026</p>
-                            <h3>Drones that look for damage</h3>
-                            <p class="where">TÜBİTAK 1002, principal investigator, 100,000 TL</p>
-                            <p>UAV-assisted deep learning that finds several kinds of damage on an aircraft, with Suat Toraman, Hakan Aygün and Ömer Osman Dursun.</p>
-                        </div>
-                    </li>
-                    <li class="stop" data-scene="runways" data-year="2025">
-                        <div class="stop-in">
-                            <p class="when" data-at="Samsun">2024 and 2025</p>
-                            <h3>What real traffic data shows</h3>
-                            <ul class="works">
-                                <li><b class="quart">Q1</b>
-                                    <a href="https://doi.org/10.1016/j.jtte.2024.09.011" target="_blank" rel="noopener">Algorithm-based runway configuration management: A comprehensive ADS-B data analysis</a>
-                                    <span>Journal of Traffic and Transportation Engineering, 2025, sole author</span>
-                                    <p>How each runway configuration really performs on the ground.</p>
-                                </li>
-                                <li><b class="quart">Q2</b>
-                                    <a href="https://doi.org/10.1016/j.cstp.2024.101303" target="_blank" rel="noopener">The operational dynamics of end-around taxiways: Insights from Istanbul Airport</a>
-                                    <span>Case Studies on Transport Policy, 2024, sole author</span>
-                                    <p>They spare aircraft the runway crossing, but the taxi gets longer.</p>
-                                </li>
-                            </ul>
-                        </div>
-                    </li>
-                    <li class="stop is-flight" data-scene="leave" data-year="2025"
-                        data-unit="Samsun Tower" data-atc="TC-KD, runway 13, cleared for take-off." data-back="Runway 13, cleared for take-off, TC-KD.">
-                        <div class="stop-in">
-                            <p class="when" data-at="Samsun to Singapore">June 2025</p>
-                            <h3>Samsun to Singapore</h3>
-                            <p>8,000 km, for a summer of research at Nanyang Technological University.</p>
-                        </div>
-                    </li>
-                    <li class="stop" data-scene="singapore" data-year="2025" data-place="Singapore" data-years="2025"
-                        data-unit="Singapore Tower" data-atc="TC-KD, runway 02L, cleared to land." data-back="Runway 02L, cleared to land, TC-KD.">
-                        <div class="stop-in">
-                            <p class="when" data-at="Singapore">Jun – Sep 2025</p>
-                            <h3>Visiting Researcher, NTU Singapore</h3>
-                            <p class="where">Air Traffic Management Research Institute (ATMRI)</p>
-                            <p>Next-generation airside operations and decision support for airport surface movement, with Sameer Alam, Hasnain Ali and their colleagues.</p>
-                            <p>We wrote three papers here. They were published after I was back in Samsun.</p>
-                        </div>
-                    </li>
-                    <li class="stop is-paper" data-scene="gates" data-year="2025"
-                        data-unit="Singapore Ground" data-atc="TC-KD, taxi to holding point runway 02L." data-back="Holding point runway 02L, TC-KD.">
-                        <div class="stop-in">
-                            <p class="when" data-at="Paper 1 of 3">Written in Singapore</p>
-                            <h3><a href="https://doi.org/10.1016/j.tre.2026.104734" target="_blank" rel="noopener">Machine learning algorithms and models for airport gate assignment problem: A systematic literature review</a></h3>
-                            <p class="source"><b class="quart">Q1</b> <strong>Transportation Research Part E, 2026</strong> <span>with Hasnain Ali, Wei Lun Lim and Sameer Alam</span></p>
-                            <p>What does machine learning add when gates are assigned? Reinforcement learning and delay prediction look promising, but most studies rest on data from a single airport.</p>
-                            <dl class="facts">
-                                <div><dt>studies reviewed</dt><dd>21</dd></div>
-                                <div><dt>years covered</dt><dd>2016 – 2025</dd></div>
-                            </dl>
-                        </div>
-                    </li>
-                    <li class="stop is-paper" data-scene="surface" data-year="2025">
-                        <div class="stop-in">
-                            <p class="when" data-at="Paper 2 of 3">Written in Singapore</p>
-                            <h3><a href="https://doi.org/10.1016/j.trc.2026.105990" target="_blank" rel="noopener">Scenario-robust gate assignment with real-time surface scheduling: A generalizable two-stage framework for uncertainty-aware airside operations</a></h3>
-                            <p class="source"><b class="quart">Q1</b> <strong>Transportation Research Part C, 2027</strong> <span>with Hasnain Ali, Duc-Thinh Pham and Sameer Alam</span></p>
-                            <p>One gate and taxi plan that still works when flights run late, then real-time corrections. Tested on Singapore Changi and Istanbul Airport.</p>
-                            <dl class="facts">
-                                <div><dt>planned gate conflicts at peak load</dt><dd>0%</dd></div>
-                                <div><dt>median real-time solution</dt><dd>12 s</dd></div>
-                            </dl>
-                        </div>
-                    </li>
-                    <li class="stop is-paper" data-scene="departures" data-year="2025"
-                        data-unit="Singapore Tower" data-atc="TC-KD, line up runway 02L and wait." data-back="Lining up runway 02L and waiting, TC-KD.">
-                        <div class="stop-in">
-                            <p class="when" data-at="Paper 3 of 3">Written in Singapore</p>
-                            <h3><a href="https://doi.org/10.1016/j.trip.2026.102206" target="_blank" rel="noopener">Policy-based Bayesian-MILP optimization framework for airport departure sequencing under uncertainty</a></h3>
-                            <p class="source"><b class="quart">Q1</b> <strong>Transportation Research Interdisciplinary Perspectives, 2026</strong> <span>with Hasnain Ali, Saqib Gulzar and Sameer Alam</span></p>
-                            <p>An optimizer that tunes its own priorities. At Antalya Airport, against a static schedule:</p>
-                            <dl class="facts">
-                                <div><dt>less average delay</dt><dd>36%</dd></div>
-                                <div><dt>less hold fuel</dt><dd>80%+</dd></div>
-                                <div><dt>lower delay-related emissions</dt><dd>69%</dd></div>
-                            </dl>
-                        </div>
-                    </li>
-                    <li class="stop" data-scene="dean" data-year="2025" data-place="Samsun" data-years="2025 – today"
-                        data-unit="Samsun Tower" data-atc="TC-KD, runway 13, cleared to land." data-back="Runway 13, cleared to land, TC-KD.">
-                        <div class="stop-in">
-                            <p class="when" data-at="Samsun">Oct 2025 – Aug 2026</p>
-                            <h3>Vice Dean</h3>
-                            <p class="where">Özdemir Bayraktar Faculty of Aeronautics &amp; Astronautics, Samsun University</p>
-                            <p>Back home I also serve on the University Education Commission and the Strategic Planning Commission.</p>
-                            <p class="in-list">Foreign language: English, YDS 88.75, YÖKDİL 95.</p>
-                        </div>
-                    </li>
-                    <li class="stop" data-scene="papers" data-year="2026"
-                        data-unit="Samsun Ground" data-atc="TC-KD, taxi to stand 5 via Alpha." data-back="Stand 5 via Alpha, TC-KD.">
-                        <div class="stop-in">
-                            <p class="when" data-at="Samsun">2026</p>
-                            <h3>The papers land</h3>
-                            <ul class="works">
-                                <li><b class="quart">Q1</b>
-                                    <a href="https://doi.org/10.1016/j.tre.2026.104734" target="_blank" rel="noopener">Machine learning for airport gate assignment</a>
-                                    <span>Transportation Research Part E, written in Singapore</span>
-                                </li>
-                                <li><b class="quart">Q1</b>
-                                    <a href="https://doi.org/10.1016/j.trip.2026.102206" target="_blank" rel="noopener">Departure sequencing under uncertainty</a>
-                                    <span>Transportation Research Interdisciplinary Perspectives, written in Singapore</span>
-                                </li>
-                                <li><b class="quart">Q1</b>
-                                    <a href="https://doi.org/10.1016/j.trc.2026.105990" target="_blank" rel="noopener">Scenario-robust gate assignment</a>
-                                    <span>Transportation Research Part C, written in Singapore</span>
-                                </li>
-                                <li><b class="quart">Q1</b>
-                                    <a href="https://doi.org/10.1016/j.eswa.2025.129172" target="_blank" rel="noopener">The best single objective for aircraft sequencing</a>
-                                    <span>Expert Systems with Applications, with Mahmut Bakır and Ramazan Kürşat Çeçen</span>
-                                </li>
-                                <li><b class="quart">Q2</b>
-                                    <a href="https://doi.org/10.1017/aer.2026.10146" target="_blank" rel="noopener">Explainable and efficient departure sequencing</a>
-                                    <span>The Aeronautical Journal</span>
-                                </li>
-                            </ul>
-                        </div>
-                    </li>
-                    <li class="stop" data-scene="platform" data-year="2026">
-                        <div class="stop-in">
-                            <p class="when" data-at="Samsun">Oct 2026 – Mar 2028</p>
-                            <h3>A drone platform that tracks damage in 3D</h3>
-                            <p class="where">TÜBİTAK 1501, researcher, 9,939,946 TL</p>
-                            <p>Drones with RGB, thermal and LiDAR sensors find surface damage in the hangar and track it over time on a digital twin of the aircraft.</p>
-                            <p class="go"><a href="https://samsun.edu.tr/ogretim-elemanlarimizdan-tubitak-proje-basarisi/" target="_blank" rel="noopener">Project news</a></p>
-                        </div>
-                    </li>
-                    <li class="stop" data-scene="today" data-year="Today">
-                        <div class="stop-in">
-                            <p class="when" data-at="Samsun">Today</p>
-                            <h3>On stand, ready for the next flight</h3>
-                            <dl class="facts">
-                                <div><dt>publications</dt><dd>45</dd></div>
-                                <div><dt>in Q1 or Q2 journals</dt><dd>24</dd></div>
-                                <div><dt>funded projects</dt><dd>11</dd></div>
-                            </dl>
-                            <p>I code optimization models in GAMS and Pyomo, simulate in MICRONAV BEST and SIMMOD PRO, mentor student teams, sit on M.Sc. and Ph.D. juries, and consult for a company in the defense industry.</p>
-                            <p class="in-list">Areas: Air Traffic Management, Airport Operations, Runway Scheduling, Urban Air Mobility, Stochastic Optimization, Multi-Objective Programming, Machine Learning, Deep Learning, Decision Support Systems, Human Factors, Intelligent Transportation Systems and Sustainability.</p>
-                            <p class="go"><a href="#list">All publications</a> <a href="#projects">Projects</a> <a href="#courses">Courses</a> <a href="#contact">Get in touch</a></p>
-                        </div>
-                    </li>
-                </ol>
-                <div class="route" role="group" aria-label="The route">
-                    <button type="button" class="route-play" data-play aria-pressed="false"><span aria-hidden="true"></span><b>Play</b></button>
-                    <button type="button" class="route-play route-sound" data-sound aria-pressed="false" hidden><span aria-hidden="true"><i></i><i></i><i></i></span><b>Sound</b></button>
-                    <button type="button" class="route-step" data-step="-1">Back</button>
-                    <ol class="route-stops"></ol>
-                    <button type="button" class="route-step" data-as-list aria-pressed="false">List</button>
-                    <button type="button" class="route-step is-next" data-step="1">Next</button>
+                <div class="career-bio">
+                    <p>I work on optimization and machine learning for airports and air traffic management, and I am founder and co-director of DARE Lab.</p>
+                    <p class="career-hint">Select a stop to explore my work.</p>
                 </div>
             </div>
+            <svg class="stand-art" aria-hidden="true" width="0" height="0">
+                <defs>
+                    <g id="apron-bay">
+                        <path class="apron-slab" d="M-52 -110H52V-22L38 -12H-38L-52 -22Z"/>
+                        <path class="slab-joints" d="M-50 -43h100M-50 -71h100M-50 -99h100M-26 -109v91M26 -109v91"/>
+                        <path class="clearance" d="M-20 -20H-35L-45 -35V-69L-26 -88V-104H26V-88L45 -69V-35L35 -20H20"/>
+                        <path class="bay-corners" d="M-45 -48v-18M45 -48v-18M-26 -91v-11M26 -91v-11"/>
+                        <path class="terminal" d="M-56 -126H56V-111H-56Z"/>
+                        <path class="windows" d="M-50 -114h100"/>
+                        <path class="bridge-shadow" d="M-35 -118v25l23 11"/>
+                        <path class="bridge" d="M-35 -118v25l23 11"/>
+                        <path class="cabin" d="M-17 -88h11v11h-11Z"/>
+                        <path class="service-box" d="M31 -100h11v14H31Z"/>
+                        <path class="hatching" d="M31 -97l3 -3m-3 9 9 -9m-9 14 11 -11m-6 11 6 -6"/>
+                    </g>
+                </defs>
+            </svg>
+            <ol class="career-map" aria-label="Career timeline">
+                <li class="career-row" id="education">
+                    <h3 class="city"><span>Kocaeli<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-8-8 8 8-8 8"/></svg></span><small>2011–2015</small></h3>
+                    <ol class="milestones">
+                        <li class="degree">
+                            <button type="button" class="milestone" aria-haspopup="dialog">
+                                <span class="degree-dates">
+                                    <span class="started">Started <b>2011</b></span>
+                                    <span class="finished">Finished <b>2015</b></span>
+                                </span>
+                                <span class="degree-strip" aria-hidden="true"><i></i></span>
+                                <strong>B.Sc. in Aircraft Electrical and Electronics</strong>
+                                <span class="subject">Kocaeli University</span>
+                            </button>
+                            <div class="career-details">
+                                <article class="stop">
+                                    <p class="when" data-at="Kocaeli">2011 – 2015</p>
+                                    <h3>B.Sc., Aircraft Electrical and Electronics</h3>
+                                    <p class="where">Kocaeli University, School of Civil Aviation</p>
+                                    <p>I studied aircraft electrical and electronic systems.</p>
+                                </article>
+                                <article class="stop">
+                                    <p class="when" data-at="Kocaeli">2013 and 2015</p>
+                                    <h3>Two hangar internships</h3>
+                                    <ul class="works">
+                                        <li><b class="quart is-plain">2013</b><strong>TUSAŞ (TAI)</strong><span>F-16 Modernization Hangar, June</span></li>
+                                        <li><b class="quart is-plain">2015</b><strong>Turkish Technic (THY)</strong><span>Narrow-Body Hangar, February to May</span></li>
+                                    </ul>
+                                </article>
+                                <article class="stop">
+                                    <p class="when" data-at="Kocaeli to Eskişehir">2015</p>
+                                    <h3>Graduated, and off to Eskişehir</h3>
+                                    <p>From aircraft systems to the people who guide aircraft: air traffic control.</p>
+                                </article>
+                            </div>
+                        </li>
+                    </ol>
+                </li>
+                <li class="career-row">
+                    <h3 class="city"><span>Eskişehir<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-8-8 8 8-8 8"/></svg></span><small>2016–2022</small></h3>
+                    <ol class="milestones">
+                        <li class="degree">
+                            <button type="button" class="milestone" aria-haspopup="dialog">
+                                <span class="degree-dates">
+                                    <span class="started">Started <b>2016</b></span>
+                                    <span class="finished">Finished <b>2018</b></span>
+                                </span>
+                                <span class="degree-strip" aria-hidden="true"><i></i></span>
+                                <strong>M.Sc. in Air Traffic Control</strong>
+                                <span class="subject">Anadolu University</span>
+                            </button>
+                            <div class="career-details">
+                                <article class="stop">
+                                    <p class="when" data-at="Eskişehir">2016 – 2018</p>
+                                    <h3>M.Sc., Air Traffic Control</h3>
+                                    <p class="where">Research Assistant, Anadolu University</p>
+                                    <p>My thesis asked how organizations shape aviation incidents. It earned the Master’s Thesis Success Award.</p>
+                                    <p class="in-list">Thesis: “The relationship between operation and organization in 21st century aviation incidents: HFACS application”. Advisor: Dr. Suat Uslu.</p>
+                                </article>
+                                <article class="stop">
+                                    <p class="when" data-at="Eskişehir">2016 – 2022</p>
+                                    <h3>Six years as a pseudo-pilot</h3>
+                                    <p class="where">Anadolu University and Eskişehir Technical University, full-time</p>
+                                    <p>I was the pilot on the radio for trainee controllers, in aerodrome, approach, area and procedural control.</p>
+                                </article>
+                                <article class="stop">
+                                    <p class="when" data-at="Eskişehir">Sep 2017 – Oct 2020</p>
+                                    <h3>ATCOSIMA, an EU project</h3>
+                                    <p class="where">Erasmus+, 270,000 EURO. Researcher</p>
+                                    <p>Common assessment criteria for air traffic control simulation training, for Pan-European Single Sky objectives. I designed metrics, ran simulations and analyzed the data with international partners.</p>
+                                </article>
+                            </div>
+                        </li>
+                        <li class="degree">
+                            <button type="button" class="milestone" aria-haspopup="dialog">
+                                <span class="degree-dates">
+                                    <span class="started">Started <b>2018</b></span>
+                                    <span class="finished">Finished <b>2022</b></span>
+                                </span>
+                                <span class="degree-strip" aria-hidden="true"><i></i></span>
+                                <strong>Ph.D. in Air Traffic Control</strong>
+                                <span class="subject">Eskişehir Technical University</span>
+                            </button>
+                            <div class="career-details">
+                                <article class="stop">
+                                    <p class="when" data-at="Eskişehir">2018 – 2022</p>
+                                    <h3>Ph.D., Air Traffic Control</h3>
+                                    <p class="where">Research Assistant, Eskişehir Technical University</p>
+                                    <p>How do you schedule several runways when the wind and the taxi times are uncertain? Stochastic optimization for fuel, punctuality and emissions, advised by Cem Çetek and Onur Kaya.</p>
+                                </article>
+                                <article class="stop">
+                                    <p class="when" data-at="Eskişehir to Samsun">2022</p>
+                                    <h3>Doctorate completed, cleared for take-off</h3>
+                                    <p>Thesis: “Multi-objective stochastic programming model for runway scheduling problem in multi-runway airports with parallel point merge system”.</p>
+                                    <p>With the Article Performance Award on board. Next stop, Samsun.</p>
+                                </article>
+                            </div>
+                        </li>
+                    </ol>
+                </li>
+                <li class="career-row" id="positions">
+                    <h3 class="city"><span>Samsun<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-8-8 8 8-8 8"/></svg></span><small>2022–2025</small></h3>
+                    <ol class="milestones">
+                        <li class="gate">
+                            <button type="button" class="milestone" aria-haspopup="dialog">
+                                <span class="gate-info"><span class="gate-id">Gate A1</span><span class="gate-date">2022</span></span>
+                                <span class="stand" aria-hidden="true">
+                                    <svg viewBox="-60 -130 120 130">
+                                        <use href="#apron-bay"/>
+                                        <path class="lead-in" d="M-36 0 A36 36 0 0 0 0 -36 V-98"/>
+                                        <path class="stop-bar" d="M-8 -98h16 M-5 -94h10 M-4 -90h8"/>
+                                    </svg>
+                                </span>
+                                <strong>Assistant Professor</strong>
+                                <span class="subject">Samsun University</span>
+                            </button>
+                            <div class="career-details">
+                                <article class="stop">
+                                    <p class="when" data-at="Samsun">May – Sep 2022</p>
+                                    <h3>Research Assistant</h3>
+                                    <p class="where">Air Traffic Control Dept., Samsun University</p>
+                                </article>
+                                <article class="stop">
+                                    <p class="when" data-at="Samsun">2022 – 2024</p>
+                                    <h3>Assistant Professor</h3>
+                                    <p class="where">Aircraft Maintenance &amp; Repair Dept., Samsun University</p>
+                                    <p>I began teaching aerodynamics, instruments and optimization: nearly 50 problems, from model to Python code.</p>
+                                </article>
+                            </div>
+                        </li>
+                        <li class="gate">
+                            <button type="button" class="milestone" aria-haspopup="dialog">
+                                <span class="gate-info"><span class="gate-id">Gate A2</span><span class="gate-date">2023</span></span>
+                                <span class="stand" aria-hidden="true">
+                                    <svg viewBox="-60 -130 120 130">
+                                        <use href="#apron-bay"/>
+                                        <path class="lead-in" d="M-36 0 A36 36 0 0 0 0 -36 V-98"/>
+                                        <path class="stop-bar" d="M-8 -98h16 M-5 -94h10 M-4 -90h8"/>
+                                    </svg>
+                                </span>
+                                <strong>Department Head</strong>
+                                <span class="subject">Aircraft Maintenance &amp; Repair</span>
+                            </button>
+                            <div class="career-details">
+                                <article class="stop">
+                                    <p class="when" data-at="Samsun">2023 – 2025</p>
+                                    <h3>Head of Department</h3>
+                                    <p class="where">Aircraft Maintenance &amp; Repair Dept., Samsun University</p>
+                                    <p>Course scheduling, Civil Aviation Regulation compliance and internships. I also supervised my first master’s thesis.</p>
+                                    <p class="in-list">First master’s thesis I supervised: “Investigation of terminal airspace complexity factors using multi-criteria decision making methods”, Eskişehir Teknik Üniversitesi, 2023.</p>
+                                    <ul class="works">
+                                        <li><b class="quart is-plain">1001</b><a href="#projects">Urban Air Mobility in the Turkish Aviation Sector</a><span>TÜBİTAK project, researcher, since Sep 2023</span></li>
+                                    </ul>
+                                </article>
+                            </div>
+                        </li>
+                        <li class="gate">
+                            <button type="button" class="milestone" aria-haspopup="dialog">
+                                <span class="gate-info"><span class="gate-id">Gate A3</span><span class="gate-date">2024</span></span>
+                                <span class="stand" aria-hidden="true">
+                                    <svg viewBox="-60 -130 120 130">
+                                        <use href="#apron-bay"/>
+                                        <path class="lead-in" d="M-36 0 A36 36 0 0 0 0 -36 V-98"/>
+                                        <path class="stop-bar" d="M-8 -98h16 M-5 -94h10 M-4 -90h8"/>
+                                    </svg>
+                                </span>
+                                <strong>Associate Professor</strong>
+                                <span class="subject">Airport operations research</span>
+                            </button>
+                            <div class="career-details">
+                                <article class="stop">
+                                    <p class="when" data-at="Samsun">Since 2024</p>
+                                    <h3>Associate Professor</h3>
+                                    <p class="where">Aircraft, Aeronautics and Aerospace Engineering, Inter-University Council of Türkiye</p>
+                                    <p class="in-list">The Rector of Samsun University gave me a Certificate of Appreciation.</p>
+                                </article>
+                                <article class="stop">
+                                    <p class="when" data-at="Samsun">Apr 2025 – 2026</p>
+                                    <h3>Drones that look for damage</h3>
+                                    <p class="where">TÜBİTAK 1002, principal investigator, 100,000 TL</p>
+                                    <p>UAV-assisted deep learning that finds several kinds of damage on an aircraft, with Suat Toraman, Hakan Aygün and Ömer Osman Dursun.</p>
+                                </article>
+                            </div>
+                        </li>
+                    </ol>
+                </li>
+                <li class="career-row">
+                    <h3 class="city"><span>Singapore<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-8-8 8 8-8 8"/></svg></span><small>Jun–Sep 2025</small></h3>
+                    <ol class="milestones">
+                        <li class="gate">
+                            <button type="button" class="milestone" aria-haspopup="dialog">
+                                <span class="gate-info"><span class="gate-id">Gate B1</span><span class="gate-date">2025</span></span>
+                                <span class="stand" aria-hidden="true">
+                                    <svg viewBox="-60 -130 120 130">
+                                        <use href="#apron-bay"/>
+                                        <path class="lead-in" d="M-36 0 A36 36 0 0 0 0 -36 V-98"/>
+                                        <path class="stop-bar" d="M-8 -98h16 M-5 -94h10 M-4 -90h8"/>
+                                    </svg>
+                                </span>
+                                <strong>Visiting Researcher</strong>
+                                <span class="subject">NTU Singapore</span>
+                            </button>
+                            <div class="career-details">
+                                <article class="stop">
+                                    <p class="when" data-at="Samsun to Singapore">June 2025</p>
+                                    <h3>Samsun to Singapore</h3>
+                                    <p>8,000 km, for a summer of research at Nanyang Technological University.</p>
+                                </article>
+                                <article class="stop">
+                                    <p class="when" data-at="Singapore">Jun – Sep 2025</p>
+                                    <h3>Visiting Researcher, NTU Singapore</h3>
+                                    <p class="where">Air Traffic Management Research Institute (ATMRI)</p>
+                                    <p>Next-generation airside operations and decision support for airport surface movement.</p>
+                                </article>
+                            </div>
+                        </li>
+                    </ol>
+                </li>
+                <li class="career-row">
+                    <h3 class="city"><span>Samsun<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-8-8 8 8-8 8"/></svg></span><small>2025–today</small></h3>
+                    <ol class="milestones">
+                        <li class="gate">
+                            <button type="button" class="milestone" aria-haspopup="dialog">
+                                <span class="gate-info"><span class="gate-id">Gate C1</span><span class="gate-date">2025</span></span>
+                                <span class="stand" aria-hidden="true">
+                                    <svg viewBox="-60 -130 120 130">
+                                        <use href="#apron-bay"/>
+                                        <path class="lead-in" d="M-36 0 A36 36 0 0 0 0 -36 V-98"/>
+                                        <path class="stop-bar" d="M-8 -98h16 M-5 -94h10 M-4 -90h8"/>
+                                    </svg>
+                                </span>
+                                <strong>Vice Dean</strong>
+                                <span class="subject">Samsun University</span>
+                            </button>
+                            <div class="career-details">
+                                <article class="stop">
+                                    <p class="when" data-at="Samsun">Oct 2025 – Aug 2026</p>
+                                    <h3>Vice Dean</h3>
+                                    <p class="where">Özdemir Bayraktar Faculty of Aeronautics &amp; Astronautics, Samsun University</p>
+                                    <p>Back home I also serve on the University Education Commission and the Strategic Planning Commission.</p>
+                                    <p class="in-list">Foreign language: English, YDS 88.75, YÖKDİL 95.</p>
+                                </article>
+                            </div>
+                        </li>
+                        <li>
+                            <button type="button" class="milestone" aria-haspopup="dialog">
+                                <span class="period">2026</span>
+                                <span class="pin" aria-hidden="true"></span>
+                                <strong>Drone platform</strong>
+                                <span class="subject">TÜBİTAK 1501</span>
+                            </button>
+                            <div class="career-details">
+                                <article class="stop">
+                                    <p class="when" data-at="Samsun">Oct 2026 – Mar 2028</p>
+                                    <h3>A drone platform that tracks damage in 3D</h3>
+                                    <p class="where">TÜBİTAK 1501, researcher, 9,939,946 TL</p>
+                                    <p>Drones with RGB, thermal and LiDAR sensors find surface damage in the hangar and track it over time on a digital twin of the aircraft.</p>
+                                    <p class="go"><a href="https://samsun.edu.tr/ogretim-elemanlarimizdan-tubitak-proje-basarisi/" target="_blank" rel="noopener">Project news</a></p>
+                                </article>
+                            </div>
+                        </li>
+                        <li class="gate">
+                            <button type="button" class="milestone" aria-haspopup="dialog">
+                                <span class="gate-info"><span class="gate-id">Gate C2</span><span class="gate-date">Today</span></span>
+                                <span class="stand" aria-hidden="true">
+                                    <svg viewBox="-60 -130 120 130">
+                                        <use href="#apron-bay"/>
+                                        <path class="lead-in" d="M-36 0 A36 36 0 0 0 0 -36 V-98"/>
+                                        <path class="stop-bar" d="M-8 -98h16 M-5 -94h10 M-4 -90h8"/>
+                                    </svg>
+                                </span>
+                                <strong>DARE Lab</strong>
+                                <span class="subject">Founder &amp; co-director</span>
+                            </button>
+                            <div class="career-details">
+                                <article class="stop">
+                                    <p class="when" data-at="Samsun">Today</p>
+                                    <h3>On stand, ready for the next flight</h3>
+                                    <p>I am the founder and co-director of DARE Lab. I have worked on 11 funded projects.</p>
+                                    <p>I code optimization models in GAMS and Pyomo, simulate in MICRONAV BEST and SIMMOD PRO, mentor student teams, sit on M.Sc. and Ph.D. juries, and consult for a company in the defense industry.</p>
+                                    <p class="in-list">Areas: Air Traffic Management, Airport Operations, Runway Scheduling, Urban Air Mobility, Stochastic Optimization, Multi-Objective Programming, Machine Learning, Deep Learning, Decision Support Systems, Human Factors, Intelligent Transportation Systems and Sustainability.</p>
+                                    <p class="go"><a href="#projects">Projects</a> <a href="#courses">Courses</a> <a href="#contact">Get in touch</a></p>
+                                </article>
+                            </div>
+                        </li>
+                    </ol>
+                </li>
+            </ol>
+            <details class="career-story">
+                <summary><span>Read my full story</span><span>Close my story</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></summary>
+                <div class="biography">
+                    <h3>Academic &amp; Professional Biography</h3>
+                    <p>I earned my Bachelor’s degree in Aircraft Electrical and Electronics from Kocaeli University in 2015. In 2016, I began a Master’s in Air Traffic Control (ATC) at Anadolu University, researching how organizational practices affect aviation incidents. This work underscored the impact of operational and management factors on safety, earning me the Master’s Thesis Success Award (best MS thesis). From 2017–2018, as a Research Assistant at Anadolu University, I contributed to academic and national ATM projects, expanding my expertise.</p>
+                    <p>In 2018, I began a Ph.D. in Air Traffic Control at Eskişehir Technical University. My doctoral research developed multi-objective stochastic optimization models for multi-runway airports, addressing wind uncertainties and taxi-time variability—improving fuel efficiency, punctuality, performance, and emissions. I received the Article Performance Award for high-impact publications. From 2018–2022, I served as a Research Assistant and participated in the Erasmus+ ATCOSIMA project, which established standardized ATC simulation training criteria for Pan-European Single Sky objectives. My role involved designing metrics, running simulations, analyzing data, and co-authoring papers with international partners.</p>
+                    <p>Alongside research, I spent six years as a pseudo-pilot in ATCo training, simulating multiple ATC positions (Aerodrome Control, Radar Approach/Area Control, Coordination, Procedural Control), providing hands-on insights into ATM operations.</p>
+                    <p>In 2023, I was appointed Head of the Aircraft Maintenance Department at Samsun University, overseeing course scheduling, Civil Aviation Regulation compliance, and internship/OJT collaborations. In 2024, I became an Associate Professor of Aircraft, Aeronautics, and Aerospace Engineering (Inter-University Council of Türkiye) and received a Certificate of Appreciation from the Rector of Samsun University for advancing aviation education, research, and the university’s reputation in aviation and space sciences.</p>
+                    <p>Since 2022, I have been actively teaching a range of undergraduate and graduate courses. These include Basic Aircraft Knowledge and Basic Aerodynamics for undergraduate students in the Department of Aircraft Maintenance, as well as Aerospace Instruments for students in Aeronautics and Astronautics Engineering. It offers students a comprehensive understanding of working principles of instruments. At the graduate level, I teach Optimization Techniques in Engineering, guiding students through nearly 50 optimization problems, model formulation, Python coding, and solution analysis. In 2023, I mentored my first Master’s student on terminal airspace complexity using multi-criteria decision-making tools.</p>
+                    <p>From October 2025 to August 2026, I served as Vice Dean of the Faculty of Aeronautics and Astronautics. I serve on the University Education Commission and the Strategic Planning Commission, shaping educational strategies and long-term goals. I also mentor several student teams and frequently serve as a jury member in numerous M.Sc. and Ph.D. thesis defenses.</p>
+                    <p>Throughout my professional career, I have been actively involved in various research and development projects, including those funded by the EU, TÜBİTAK, and university programs, serving as a project coordinator, advisor, and expert. Additionally, I currently provide project-based consultancy services to a company in the defense industry.</p>
+                    <p>As of September 2026, my publication record features 45 works (31 journal papers, 13 conference proceedings, and 1 book chapter). Of these, 24 are Q1/Q2 indexed papers (12 in Q1, 12 in Q2).</p>
+                    <p>In my courses and research, I use a variety of technologies and tools. My expertise includes coding optimization models with GAMS and Pyomo, focusing on Linear, Multi-Objective, and Stochastic Programming, as well as Metaheuristics and Matheuristics. I have practical experience with MICRONAV BEST for real-time ATC simulations, SIMMOD PRO for fast-time ATC simulations, and I am integrating machine learning techniques into my research.</p>
+                    <p>Between June and September 2025, I spent four months at Nanyang Technological University (NTU) in Singapore as a Research Fellow, where I had the opportunity to observe and work on next-generation airside operations and intelligent decision support systems for airport surface movement.</p>
+                </div>
+            </details>
+            <dialog class="career-dialog" aria-labelledby="visit">
+                <div class="visit-head">
+                    <h3 id="visit"></h3>
+                    <button type="button" aria-label="Close details" autofocus>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg>
+                    </button>
+                </div>
+                <div class="visit-body"></div>
+            </dialog>
         </section>
 
         <!-- Publications -->
@@ -1366,7 +1349,7 @@
 
     <!-- Scripts -->
     <script src="js/airfield.js?v=1"></script>
-    <script src="js/main.js?v=21"></script>
+    <script src="js/main.js?v=24"></script>
 
     <!-- Libraries used only by the local CV generator (js/cv-generator.js) -->
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>

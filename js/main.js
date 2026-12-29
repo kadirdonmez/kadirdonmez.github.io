@@ -351,109 +351,222 @@ function buildNews() {
 }
 
 // ------------------------------------------------------------
-// The taxiway centreline: a path in the page margins that swings
-// across between sections, with an aircraft that follows the scroll.
-// ------------------------------------------------------------
+// The full career text is always in document order. Enhance it into a route
+// only when native dialogs are available.
+function initCareer() {
+    const root = $('.career'), dialog = $('.career-dialog', root);
+    if (!root || !dialog?.showModal) return;
+    const body = $('.visit-body', dialog);
+    root.classList.add('has-map');
+    root.addEventListener('click', e => {
+        const stop = e.target.closest('.milestone');
+        if (!stop) return;
+        const city = $('.city span', stop.closest('.career-row')).textContent;
+        $('#visit', dialog).textContent = city + ' · ' + $('strong', stop).textContent;
+        body.replaceChildren(...Array.from(stop.nextElementSibling.children, item => item.cloneNode(true)));
+        dialog.showModal();
+        dialog.scrollTop = 0;
+    });
+    $('.visit-head button', dialog).addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => {
+        if (!dialog.open) body.replaceChildren();
+    });
+    dialog.addEventListener('click', e => {
+        if (e.target.closest('a[href^="#"]')) dialog.close();
+        if (e.target !== dialog) return;
+        const r = dialog.getBoundingClientRect();
+        if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
+    });
+}
+
+// One centreline for the whole page. Each turn has a real length in the SVG
+// and a scroll interval, including the straight horizontal part of each row.
 function initTaxiLine() {
     const wrap = $('.taxi'), main = $('main'), air = window.KDAir;
     if (!wrap || !air) return;
-    const paths = $$('path', wrap), svg = $('svg', wrap), plane = $('canvas', wrap);
-    let table = [], pos = null, want = 0, at = 0, heading = Math.PI / 2, facing = 1, raf = 0, top0 = 0;
+    const paths = $$('path', wrap), route = paths[0], svg = $('svg', wrap), plane = $('canvas', wrap);
+    let scale = [], pins = [], gates = [], want = 0, at = 0, heading = Math.PI / 2, facing = 1;
+    let half = 0, length = 0, raf = 0, lastFrame = 0;
 
     function build() {
-        if (getComputedStyle(wrap).display === 'none') { table = []; return; }
         const W = main.clientWidth, H = main.scrollHeight;
-        const box = $('.figures dl').getBoundingClientRect();
-        const L = Math.max(24, box.left * .5), R = W - L;
-        const scroll = window.scrollY, y = n => n.getBoundingClientRect().top + scroll - main.offsetTop;
-        svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-        top0 = y($('.figures'));
-        const stops = ['#papers', '#projects', '#courses', '#labs', '#news'].map(s => y($(s)));
-        const end = y($('.runway-strip')) + $('.runway-strip').offsetHeight / 2;
-        let x = L, d = `M${x} ${top0}`;
-        stops.forEach((s, i) => {
-            if (i % 2) return;           // swing across at every other boundary
-            const to = x === L ? R : L, r = 46, m = to > x ? 1 : -1;
-            d += `L${x} ${s - r}A${r} ${r} 0 0 ${m > 0 ? 0 : 1} ${x + m * r} ${s}L${to - m * r} ${s}A${r} ${r} 0 0 ${m > 0 ? 1 : 0} ${to} ${s + r}`;
-            x = to;
+        if (!W || !H || !svg.clientWidth) return;
+        const origin = main.getBoundingClientRect().top;
+        const y = node => node.getBoundingClientRect().top - origin;
+        const L = Math.max(17, $('.figures dl').getBoundingClientRect().left / 2), R = W - L;
+        const rows = $$('.has-map .career-row');
+        const start = y($('.figures')), end = y($('.runway-strip')) + $('.runway-strip').offsetHeight / 2;
+        const centres = rows.map(row => {
+            const mark = $('.pin, .degree-strip, .stand', row);
+            const b = mark.getBoundingClientRect();
+            return b.top - origin + (mark.classList.contains('stand') ? b.height : b.height / 2);
         });
-        if (x === L) { const s = stops[stops.length - 1], r = 46; d += `L${x} ${s - r}A${r} ${r} 0 0 0 ${x + r} ${s}L${R - r} ${s}A${r} ${r} 0 0 1 ${R} ${s + r}`; x = R; }
-        d += `L${x} ${end - 46}A46 46 0 0 1 ${x - 46} ${end}L${x - 90} ${end}`;
-        paths.forEach(p => p.setAttribute('d', d));
-        const len = paths[0].getTotalLength();
-        // read the path by scroll position: horizontal runs get 420 px of scroll
-        table = [];
-        const step = 12;
-        let v = 0, prev = paths[0].getPointAtLength(0);
-        for (let s = 0; s <= len; s += step) {
-            const p = paths[0].getPointAtLength(s);
-            table.push({ s, x: p.x, y: p.y });
-            prev = p;
+        const pitch = rows.length > 1 ? centres[1] - centres[0] : 180;
+        // Visiting #about brings the plane just past the first bend. As the
+        // reader scrolls, the plane gently settles toward the viewport centre.
+        const reference = window.innerHeight * .49;
+        // Leave each runway entirely on the straight part of its crossing.
+        const strips = $$('.has-map .degree-strip').map(node => node.getBoundingClientRect());
+        const radius = Math.max(8, Math.min(pitch * .5, W * .105,
+            ...strips.map(box => Math.min(box.left - L, R - box.right) - 5)));
+        // Give the vertical parts of narrow turns the same speed as the
+        // rest of the route. At full width the two arcs meet in a hairpin.
+        const bend = R - L + (Math.PI - 2) * radius;
+        const halfRun = gap => gap * .5 * bend / (bend + Math.max(0, gap - 2*radius));
+        const entry = W <= 720 ? .055 : .22;
+        // Align #about with the approach to the first threshold, and ease
+        // back to normal scroll tracking over the next two bends.
+        const shift = rows.length ? clampTo(y($('.career')) + reference - centres[0]
+            + (1 - 2*entry) * halfRun(pitch), -pitch * .45, pitch * .95) : 0;
+        const first = centres[0] - halfRun(pitch) + shift;
+        const lead = index => shift * Math.max(0, 1 - index * .22);
+        // Runways and stands have different row heights. Split the scroll
+        // interval at the midpoint between adjacent centrelines.
+        const size = Math.min(64.8, Math.max(34, 2 * L - 2));
+        let extra = 0;
+        svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+        let x = L, d = `M${L} ${start}`, distance = 0, bottom = start;
+        scale = [{ y: start, s: 0 }];
+        pins = []; gates = [];
+        function crossing(mid, span, r, row) {
+            const to = x === L ? R : L, m = to > x ? 1 : -1;
+            const before = distance + mid - r - bottom, tangent = x + m * r;
+            const straight = R - L - 2 * r;
+            d += `V${mid - r}a${r} ${r} 0 0 ${m > 0 ? 0 : 1} ${m*r} ${r}H${to-m*r}a${r} ${r} 0 0 ${m > 0 ? 1 : 0} ${m*r} ${r}`;
+            const virtualStart = before + extra;
+            if (row) {
+                for (const button of $$('.milestone', row)) {
+                    const strip = $('.degree-strip', button);
+                    const stand = $('.stand', button);
+                    const b = (strip || stand || $('.pin', button)).getBoundingClientRect();
+                    const along = pos => before + Math.PI * r / 2 + m * (pos - tangent) + extra;
+                    if (strip) {
+                        pins.push({ button: $('.started', button), s: along(m > 0 ? b.left : b.right) });
+                        pins.push({ button: $('.finished', button), s: along(m > 0 ? b.right : b.left) });
+                    } else if (stand) {
+                        // Local coordinates match the 120 × 130 stand drawing.
+                        const unit = b.height / 130, radius = 36 * unit;
+                        const nose = size * .5, depth = 98 * unit - nose;
+                        const cx = b.left + b.width / 2;
+                        const entry = cx - m * radius;
+                        const start = along(entry), travel = .56 * straight + 200;
+                        gates.push({ button, entry, cx, mid, radius, depth, m, start, travel, base: start - extra });
+                        pins.push({ button, s: start + travel * .34 });
+                        extra += travel;
+                    } else {
+                        pins.push({ button, s: along(b.left + b.width/2) });
+                    }
+                }
+            }
+            distance = before + straight + Math.PI * r;
+            if (row) {
+                const idx = rows.indexOf(row);
+                const prev = mid - centres[idx - 1];
+                const next = idx+1 < rows.length ? centres[idx+1] - mid : row.offsetHeight;
+                if (!idx || prev > 2*r + .01) scale.push({ y: idx ? mid - halfRun(prev) + lead(idx) : first, s: virtualStart });
+                scale.push({ y: mid + halfRun(next) + lead(idx+1), s: distance + extra });
+            } else {
+                scale.push({ y: mid - span, s: virtualStart }, { y: mid + span, s: distance + extra });
+            }
+            x = to;
+            bottom = mid + r;
         }
-        table.end = end;
-        const px = 54;
-        const sp = air.sprite('B738', '#c8102e', px * 1.2, night());
-        plane.width = sp.top.width; plane.height = sp.top.height;
-        plane.style.width = plane.style.height = sp.css + 'px';
-        plane.dataset.half = sp.css / 2;
-        const c = plane.getContext('2d');
-        c.globalAlpha = .34; c.drawImage(sp.under, 5, 8); c.globalAlpha = 1; c.drawImage(sp.top, 0, 0);
+        for (const [i, centre] of centres.entries()) {
+            crossing(centre, 0, radius, rows[i]);
+        }
+        // Five passes already leave the plane on the Publications side.
+        if (x === L) crossing(y($('#papers')), 144, 46);
+        for (const id of ['#courses', '#news']) crossing(y($(id)), 148, 46);
+        d += `V${end - 46}a46 46 0 0 1 -46 46h-44`;
+        paths.forEach(p => p.setAttribute('d', d));
+        length = route.getTotalLength();
+        scale.push({ y: end, s: length + extra });
+
+        const sprite = air.sprite('B738', '#c8102e', size, night());
+        plane.width = sprite.top.width; plane.height = sprite.top.height;
+        plane.style.width = plane.style.height = sprite.css + 'px';
+        half = sprite.css / 2;
+        const ctx = plane.getContext('2d');
+        ctx.globalAlpha = .34; ctx.drawImage(sprite.under, 5, 8);
+        ctx.globalAlpha = 1; ctx.drawImage(sprite.top, 0, 0);
         aim();
         at = want;
-        place();
+        place(1);
     }
-    // aircraft sits near the middle of the window; on a crossing it moves
-    // sideways while the window scrolls the last and next 160 px
+
     function aim() {
-        if (!table.length) return;
-        const target = window.scrollY - main.offsetTop + window.innerHeight * .52;
-        let lo = 0, hi = table.length - 1;
-        while (lo < hi) { const m = (lo + hi) >> 1; if (table[m].y < target) lo = m + 1; else hi = m; }
-        let i = lo;
-        const y = table[i].y;
-        let a = i, b = i;
-        while (a > 0 && Math.abs(table[a - 1].y - y) < 1) a--;
-        while (b < table.length - 1 && Math.abs(table[b + 1].y - y) < 1) b++;
-        want = table[i].s;
-        if (b - a > 6) want = table[b].s;
+        if (!scale.length) return;
+        const target = window.innerHeight * .49 - main.getBoundingClientRect().top;
+        let i = 1;
+        while (i < scale.length - 1 && scale[i].y < target) i++;
+        const a = scale[i - 1], b = scale[i];
+        const t = clampTo((target - a.y) / (b.y - a.y), 0, 1);
+        want = a.s + (b.s - a.s) * t;
     }
-    function place() {
-        if (!table.length) return;
-        const f = clampTo(at / 12, 0, table.length - 1.001), i = Math.floor(f), u = f - i;
-        const p = table[i], n = table[i + 1];
-        const x = p.x + (n.x - p.x) * u, y = p.y + (n.y - p.y) * u;
-        const h = Math.atan2(n.y - p.y, n.x - p.x) + (facing < 0 ? Math.PI : 0);
-        let d = (h - heading) % (Math.PI * 2);
-        if (d > Math.PI) d -= Math.PI * 2; if (d < -Math.PI) d += Math.PI * 2;
-        heading += d * (reducedMotion ? 1 : .16);
-        const half = +plane.dataset.half || 0;
-        plane.style.transform = `translate(${x - half}px, ${y - half}px) rotate(${heading}rad)`;
-        plane.style.opacity = y > table.end - 30 || at < 4 ? 0 : 1;
-        return Math.abs(d) > .01;
+    function standPose(g) {
+        // Taxi in along the quarter-circle, hold nose-in, then push back
+        // over the same line. Heading stays nose-in during the pushback.
+        const u = clampTo((at - g.start) / g.travel, 0, 1);
+        const t = Math.min(1, Math.min(u, 1-u) / .34);
+        const arc = Math.PI * g.radius / 2;
+        const d = (arc + g.depth - g.radius) * (t * (2 - t));
+        const angle = Math.min(Math.PI / 2, d / g.radius);
+        const x = g.entry + g.m * g.radius * Math.sin(angle);
+        const y = g.mid - g.radius * (1 - Math.cos(angle)) - Math.max(0, d - arc);
+        return { x, y, heading: g.m === 1 ? -angle : Math.PI + angle };
     }
-    function run() {
+
+    function place(turn) {
+        if (!length) return false;
+        let s = at, stand = null;
+        for (const g of gates) {
+            const u = (at - g.start) / g.travel;
+            g.button.classList.toggle('docked', u >= .34 && u <= .66);
+            if (u >= 1) s -= g.travel;
+            else if (u >= 0) { stand = g; s = g.base; }
+        }
+        const p = stand ? standPose(stand) : route.getPointAtLength(s);
+        const a = route.getPointAtLength(Math.max(0, s - 4)), b = route.getPointAtLength(Math.min(length, s + 4));
+        const direction = stand ? p.heading : Math.atan2(b.y - a.y, b.x - a.x) + (facing < 0 ? Math.PI : 0);
+        const delta = Math.atan2(Math.sin(direction - heading), Math.cos(direction - heading));
+        heading += delta * (stand && Math.abs(delta) < Math.PI/2 ? 1 : turn);
+        plane.style.transform = `translate(${p.x - half}px, ${p.y - half}px) rotate(${heading}rad)`;
+        plane.style.opacity = s < 4 || length - s < 76 ? 0 : 1;
+        for (const pin of pins) pin.button.classList.toggle('passed', pin.s <= at);
+        return Math.abs(delta) > .01;
+    }
+    function run(now) {
+        const dt = clampTo(now - lastFrame, 1, 40);
+        lastFrame = now;
         const gap = want - at;
-        const v = clampTo(gap * .09, -46, 46);
-        if (Math.abs(gap) > 3) facing = gap > 0 ? 1 : -1;
-        at += Math.abs(gap) < .5 ? gap : v;
-        const turning = place();
+        if (Math.abs(gap) > 4) facing = gap > 0 ? 1 : -1;
+        // Track a fast fling without leaving the plane multiple rows behind.
+        const step = gap * (1 - Math.exp(-dt / 94));
+        at += Math.abs(gap) < .6 ? gap : step;
+        const turning = place(1 - Math.exp(-dt / 36));
         raf = Math.abs(want - at) > .5 || turning ? requestAnimationFrame(run) : 0;
     }
+    let previous = window.scrollY;
     addEventListener('scroll', () => {
         aim();
-        if (reducedMotion) { at = want; place(); return; }
-        // after a jump the aircraft is simply there
-        if (Math.abs(want - at) > 2600) at = want;
-        if (!raf) raf = requestAnimationFrame(run);
+        const jump = Math.abs(window.scrollY - previous) > window.innerHeight * .9;
+        previous = window.scrollY;
+        if (jump || reducedMotion) {
+            cancelAnimationFrame(raf); raf = 0;
+            at = want; facing = 1; place(1);
+        } else if (!raf) {
+            lastFrame = performance.now();
+            raf = requestAnimationFrame(run);
+        }
     }, { passive: true });
-    let t = 0, seen = '';
-    new ResizeObserver(() => {
-        const key = main.clientWidth + 'x' + main.scrollHeight;
-        if (key === seen) return;
-        seen = key;
-        clearTimeout(t); t = setTimeout(build, 140);
-    }).observe(main);
-    new MutationObserver(build).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    let pending;
+    const schedule = () => { cancelAnimationFrame(pending); pending = requestAnimationFrame(build); };
+    addEventListener('resize', schedule);
+    const resize = new ResizeObserver(schedule);
+    for (const node of [main, $('.career'), $('.figures')]) if (node) resize.observe(node);
+    new MutationObserver(schedule).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    document.fonts.ready.then(schedule);
+    addEventListener('pageshow', schedule);
     build();
 }
 
@@ -528,219 +641,12 @@ function initLinks() {
 }
 
 // ------------------------------------------------------------
-// The journey: scrolling flies the aircraft from stop to stop. Each
-// stop has a card; the clearances show on the small radio, the place
-// on the map on the small radar (js/radar.js).
-// The 3D scene (js/journey.js and three.js) is loaded only when the
-// section comes near. Without WebGL, or with reduced motion, the
-// section is a plain list.
-// ------------------------------------------------------------
-function initJourney() {
-    const root = $('.journey');
-    if (!root) return;
-    const stops = $$('.stop', root), last = stops.length - 1;
-    const bar = $('.route-stops', root), back = $('[data-step="-1"]', root), next = $('[data-step="1"]', root), play = $('[data-play]', root), loud = $('[data-sound]', root), asList = $('[data-as-list]', root);
-    let scene = null, scope = null, loading = false, current = -1, near = false;
-    const isList = () => root.classList.contains('is-list');
-
-    // a stop that lies a flight away gets more of the page than one down the taxiway
-    const starts = [0], flown = { master: 1.1, merge: 1.1, samsun: .8, singapore: 1.4, dean: 1.4 };
-    for (let i = 1; i <= last; i++) starts.push(starts[i - 1] + 1 + (flown[stops[i].dataset.scene] || 0));
-    const total = starts[last];
-    root.style.setProperty('--length', total);
-    const unit = () => (root.offsetHeight - window.innerHeight) / total;
-    const toPage = f => { const i = Math.min(last - 1, Math.floor(f)); return root.offsetTop + (starts[i] + (starts[i + 1] - starts[i]) * (f - i)) * unit(); };
-    const where = () => {
-        const u = clampTo((window.scrollY - root.offsetTop) / unit(), 0, total);
-        let i = 0; while (i < last - 1 && starts[i + 1] <= u) i++;
-        return i + (u - starts[i]) / (starts[i + 1] - starts[i]);
-    };
-
-    // the route: the airports, with their stops in between
-    let group = null;
-    const dots = stops.map((li, i) => {
-        if (li.dataset.place) {
-            const leg = el('li', 'leg'), name = el('span', 'leg-name', li.dataset.place + ' ');
-            name.append(el('small', '', li.dataset.years));
-            leg.append(name, group = el('ol'));
-            bar.append(leg);
-        }
-        const item = el('li'), b = el('button');
-        b.type = 'button';
-        b.setAttribute('aria-label', `${$('.when', li).textContent}: ${$('h2, h3', li).textContent}`);
-        b.addEventListener('click', () => { stopPlaying(); fly(i); });
-        item.append(b);
-        group.append(item);
-        return item;
-    });
-    $$('.leg', bar).forEach(g => { g.style.flexGrow = Math.max(4, $$('li', g).length); });
-    // where the dots are along the bar, 0 to 1
-    let spots = [];
-    const measure = () => { const b = bar.getBoundingClientRect(), w = Math.max(1, b.width - 16); spots = dots.map(d => { const q = d.getBoundingClientRect(); return (q.left + q.width / 2 - b.left - 8) / w; }); };
-    measure();
-
-    // ---- moving along the route
-    let trip = 0;
-    function halt() { cancelAnimationFrame(trip); trip = 0; }
-    function fly(to, done) {
-        halt();
-        to = clampTo(to, 0, last);
-        const from = where(), far = Math.abs(to - from);
-        if (reducedMotion || !scene || far > 1.6) {
-            // too far to fly: cut
-            root.classList.add('is-cut');
-            setTimeout(() => { scrollTo({ top: Math.round(toPage(to)) + 1, behavior: 'instant' }); if (scene) { scene.jump(to); chart(true); } root.classList.remove('is-cut'); if (done) done(); }, 260);
-            return;
-        }
-        const i = Math.min(last - 1, Math.floor(Math.min(from, to) + .001)), time = Math.max(700, far * (starts[i + 1] - starts[i]) * 2900), t0 = performance.now();
-        (function tick(now) {
-            const t = clampTo((now - t0) / time, 0, 1), k = t < .5 ? 2 * t * t : 1 - 2 * (1 - t) * (1 - t);
-            scrollTo({ top: toPage(from + (to - from) * (t * .6 + k * .4)), behavior: 'instant' });
-            if (t < 1) trip = requestAnimationFrame(tick); else { trip = 0; if (done) done(); }
-        })(t0);
-    }
-    back.addEventListener('click', () => { stopPlaying(); fly(current - 1); });
-    next.addEventListener('click', () => { stopPlaying(); if (current < last) fly(current + 1); else $('#papers').scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' }); });
-    // the reader takes over at any time
-    for (const type of ['wheel', 'touchstart']) addEventListener(type, () => { if (trip || playing) { halt(); stopPlaying(); } }, { passive: true });
-    addEventListener('keydown', e => { if ((trip || playing) && ['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(e.key) && !e.target.closest('button, a')) { halt(); stopPlaying(); } });
-
-    // ---- play: time to read the card, then on to the next stop
-    let playing = false, pause = 0;
-    function stopPlaying() { playing = false; clearTimeout(pause); play.setAttribute('aria-pressed', 'false'); $('b', play).textContent = 'Play'; }
-    function goOn() {
-        clearTimeout(pause);
-        if (!playing) return;
-        const words = stops[current].innerText.trim().split(/\s+/).length;
-        pause = setTimeout(() => { if (!playing) return; if (current >= last) stopPlaying(); else fly(current + 1, goOn); }, clampTo(1400 + words * 230, 3200, 15000));
-    }
-    play.addEventListener('click', () => {
-        if (playing) { stopPlaying(); halt(); return; }
-        playing = true; play.setAttribute('aria-pressed', 'true'); $('b', play).textContent = 'Pause';
-        if (current >= last) fly(0, goOn); else fly(current + 1, goOn);
-    });
-
-    // ---- the radio: the last clearance given, then its readback
-    const radio = $('.radio', root), said = [$('.radio-unit', radio), $('.radio-atc', radio), $('.radio-back', radio)];
-    let message = null, timers = [];
-    function transmit(i) {
-        while (i > 0 && !stops[i].dataset.atc) i--;
-        const d = stops[i].dataset;
-        if (message === i) return;
-        message = i; timers.forEach(clearTimeout);
-        [d.unit, d.atc, d.back].forEach((text, k) => { said[k].textContent = text.replace('TC-KD', 'TC-\u2060KD').replace(/runway (\d)/g, 'runway\u00a0$1'); });
-        said[2].classList.remove('is-in'); radio.classList.add('is-live');
-        const spoken = noise && noise.on;      // the voices take longer than the eye
-        timers = [setTimeout(() => said[2].classList.add('is-in'), spoken ? 4900 : 1500), setTimeout(() => radio.classList.remove('is-live'), spoken ? 9200 : 3400)];
-    }
-
-    // ---- the sound, off until somebody asks for it (js/sound.js)
-    let maker = null, noise = null, wanted = false, hearing = false, heard = 0;
-    const speak = () => { if (noise && noise.on && current >= 0) noise.say(stops[current].dataset.scene, Boolean(stops[current].dataset.atc)); };
-    function hear(ms) {
-        if (!noise || !noise.on || !scene) { hearing = false; return; }
-        if (ms - heard > 32) { noise.update(scene.motion(), Math.min(.12, (ms - heard) / 1000)); heard = ms; }
-        requestAnimationFrame(hear);
-    }
-    function ears() {
-        const should = Boolean(wanted && scene && near && !isList() && !document.hidden);
-        if (!noise || should === noise.on) return;
-        if (!should) { noise.stop(); return; }
-        noise.start(); speak();
-        if (!hearing) { hearing = true; heard = performance.now(); requestAnimationFrame(hear); }
-    }
-    loud.addEventListener('click', () => {
-        wanted = !wanted;
-        loud.setAttribute('aria-pressed', String(wanted));
-        if (wanted && !noise) noise = maker();
-        ears();
-    });
-    document.addEventListener('visibilitychange', ears);
-
-    // ---- the radar
-    const range = $('.scope-range', root);
-    let turning = false, clock = 0;
-    function chart(cut) { if (scope && scene) { scope.set(scene.flight()); if (cut) scope.jump(); } }
-    function sweep(ms) {
-        if (!near || isList() || !scope) { turning = false; return; }
-        if (ms - clock > 30) { clock = ms; chart(); const nm = `${scope.draw(ms / 1000)} NM`; if (range.textContent !== nm) range.textContent = nm; }
-        requestAnimationFrame(sweep);
-    }
-    function look() { if (!turning && near && scope && !isList()) { turning = true; requestAnimationFrame(sweep); } }
-
-    function mark(f) {
-        const i = Math.round(f), k = Math.min(last - 1, Math.floor(f));
-        bar.style.setProperty('--at', (spots[k] + (spots[k + 1] - spots[k]) * (f - k)).toFixed(4));
-        if (i === current) return;
-        current = i;
-        stops.forEach((s, n) => s.classList.toggle('is-on', n === i));
-        stops[i].scrollTop = 0;
-        transmit(i); speak();
-        dots.forEach((d, n) => {
-            d.classList.toggle('is-past', n < i);
-            if (n === i) d.firstChild.setAttribute('aria-current', 'step'); else d.firstChild.removeAttribute('aria-current');
-        });
-        $$('.leg', bar).forEach(g => g.classList.toggle('is-here', g.contains(dots[i])));
-        back.disabled = i === 0;
-        next.textContent = i === last ? 'Papers' : 'Next';
-    }
-    let seen = 0;
-    function sync() {
-        if (isList()) return;
-        const f = where(), leap = Math.abs(f - seen) > 2.2;
-        seen = f;
-        if (!scene) mark(f);
-        else if (leap) { scene.jump(f); mark(f); chart(true); }     // a jump, not a flight
-        else scene.to(f);
-    }
-    async function load() {
-        if (scene || loading || isList()) return;
-        loading = true;
-        try {
-            const [{ start }, { radar }] = await Promise.all([import('./journey.js?v=2'), import('./radar.js?v=1')]);
-            import('./sound.js?v=1').then(({ sound }) => { if (window.AudioContext || window.webkitAudioContext) { maker = sound; loud.hidden = false; measure(); mark(where()); } }).catch(() => {});
-            scene = await start(root);
-            scope = radar($('.scope canvas', root));
-            scene.onmove = mark;
-            scene.onlost = () => { list(true); asList.hidden = true; };
-            scene.jump(where());
-            chart(true); scope.draw(0);
-            root.classList.add('is-live');
-            scene.show(near); look();
-            setTimeout(() => root.classList.add('is-open'), 900);
-        } catch (e) { list(true); }
-    }
-    function list(on) {
-        root.classList.toggle('is-list', on);
-        asList.setAttribute('aria-pressed', String(on));
-        asList.textContent = on ? 'Fly through it instead' : 'List';
-        stopPlaying(); halt();
-        if (scene) scene.show(!on && near);
-        ears();
-        if (!on) { current = -1; measure(); mark(0); load(); look(); }
-    }
-    asList.addEventListener('click', () => { list(!isList()); root.scrollIntoView({ behavior: 'instant' }); });
-
-    new IntersectionObserver(es => { if (es[0].isIntersecting) load(); }, { rootMargin: '1200px 0px' }).observe(root);
-    new IntersectionObserver(es => {
-        near = es[es.length - 1].isIntersecting;
-        if (scene) scene.show(near && !isList());
-        if (near) { chart(true); look(); } else stopPlaying();
-        ears();
-    }).observe(root);
-    addEventListener('scroll', sync, { passive: true });
-    addEventListener('resize', () => { measure(); sync(); if (scope) scope.resize(); });
-    mark(0);
-    const gl = (() => { try { return Boolean(document.createElement('canvas').getContext('webgl2')); } catch (e) { return false; } })();
-    if (!gl) { list(true); asList.hidden = true; } else if (reducedMotion) list(true);
-}
-
 document.addEventListener('DOMContentLoaded', () => {
     buildNews();
     drawCitations();
     initPublications();
     initProjects();
-    initJourney();
+    initCareer();
     initSigns();
     initTaxiLine();
     initRunway();
