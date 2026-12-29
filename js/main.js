@@ -102,12 +102,11 @@ const night = () => document.documentElement.getAttribute('data-theme') === 'dar
 const clampTo = (v, a, b) => Math.min(b, Math.max(a, v));
 
 // ------------------------------------------------------------
-// Signs: the black sign shows where you are, the yellow one
-// lists the places you can go from here.
+// Highlight the current section without moving KD or hiding destinations.
 // ------------------------------------------------------------
 function initSigns() {
-    const here = $('[data-here]');
-    const links = $$('.sign-way a');
+    const bar = $('.sign-way');
+    const links = $$('a', bar);
     const sections = $$('main > section[data-name]');
     let current = null;
     const update = () => {
@@ -116,11 +115,16 @@ function initSigns() {
         for (const s of sections) if (s.getBoundingClientRect().top <= y) now = s;
         if (now === current) return;
         current = now;
-        here.textContent = now.dataset.name;
+        const active = links.find(a => a.hash === '#' + now.id);
         links.forEach(a => {
-            const on = a.hash === '#' + now.id;
-            if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+            if (a === active) a.setAttribute('aria-current', 'location');
+            else a.removeAttribute('aria-current');
         });
+        if (now.id === 'top') bar.scrollLeft = 0;
+        if (active && bar.scrollWidth > bar.clientWidth) {
+            const left = active.offsetLeft - (bar.clientWidth - active.offsetWidth) / 2;
+            bar.scrollTo({ left, behavior: reducedMotion ? 'instant' : 'smooth' });
+        }
     };
     addEventListener('scroll', update, { passive: true });
     addEventListener('load', update);

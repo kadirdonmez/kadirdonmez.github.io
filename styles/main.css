@@ -101,7 +101,17 @@ main > section { padding-block: var(--band); }
 .sign-way { background: var(--yellow); }
 .sign-way a { display: flex; align-items: center; padding: 4px 15px 0; color: var(--black); text-decoration: none; border-left: 2px solid var(--black); transition: background-color .14s; }
 .sign-way a:hover { background: #ffe27a; }
-.sign-way a[aria-current] { display: none; }
+.home-signs .sign-here { flex: none; }
+.home-signs .sign-way {
+    position: relative;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+}
+.home-signs .sign-way::-webkit-scrollbar { display: none; }
+.home-signs .sign-way a { flex: 1 0 auto; justify-content: center; white-space: nowrap; }
+.home-signs .sign-way a[aria-current] { color: var(--yellow); background: var(--black); }
+.home-signs .sign-way a:focus-visible { outline-offset: -4px; outline-color: var(--red); }
 .sign-tools { display: flex; gap: 8px; }
 .tool { display: inline-flex; align-items: center; gap: 9px; height: 48px; padding: 4px 14px 0; border: 2px solid var(--black); border-radius: 4px; background: var(--black); color: #fff; font-weight: 650; font-size: .95rem; white-space: nowrap; box-shadow: 0 10px 26px -10px #000a; }
 .tool svg { width: 20px; height: 20px; margin-top: -4px; color: var(--yellow); }
@@ -707,13 +717,25 @@ a.week-card .week-open { background: var(--yellow); color: var(--black); padding
 
 /* 18. Smaller screens --------------------------------------- */
 @media (max-width: 1180px) {
-    .sign-way { display: none; }
+    .course-page .sign-way { display: none; }
+    .home-signs { inset-inline: 2.5vw; gap: 8px; }
+    .home-signs .sign { font-size: .92rem; }
+    .home-signs .sign-row { flex: 1; }
+    .home-signs .sign-way { flex: 1; }
+    .home-signs .sign-way a { padding-inline: 8px; }
+    .home-signs .tool { padding-inline: 10px; }
     .menu-btn { display: inline-flex; }
     .section-head, main .section-title { grid-template-columns: minmax(0, 1fr); }
     .section-head p { max-width: 56ch; }
     .bay { width: 384px; }
     .hero-copy { width: calc(100% - 2 * var(--gutter) - 408px); }
     .profile-links-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 26px; }
+}
+@media (max-width: 990px) {
+    .home-signs [data-samsun-clock] { display: none; }
+}
+@media (max-width: 820px) {
+    .home-signs #downloadCvBtn { display: none; }
 }
 @media (max-width: 999px) {
     .hero { height: auto; background: var(--black); }
@@ -740,10 +762,11 @@ a.week-card .week-open { background: var(--yellow); color: var(--black); padding
     body { font-size: 16.5px; }
     html { scroll-padding-top: 76px; --pad-top: 76px; }
     .signs { inset: 10px var(--gutter) auto; }
+    .home-signs { inset-inline: 12px; }
+    .home-signs .sign-here { padding-inline: 6px; }
     .sign-here { height: 34px; } .tool { height: 44px; padding-inline: 11px; }
     .hero-copy { top: 84px; }
     .stage { height: clamp(500px, 69svh, 640px); }
-    #downloadCvBtn { display: none !important; }
     .figures dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 18px; }
     .figures dd { font-size: 4.3rem; }
     .ledger > li, .honours .ledger > li { grid-template-columns: minmax(0, 1fr); gap: 0; }

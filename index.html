@@ -52,16 +52,16 @@
     <link rel="preload" href="styles/fonts/overpass-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <!-- Day and night: applied before first paint -->
     <script src="js/theme.js?v=1"></script>
-    <link rel="stylesheet" href="styles/main.css?v=24">
+    <link rel="stylesheet" href="styles/main.css?v=26">
 </head>
 
 <body>
     <a class="skip-link" href="#about">Skip to content</a>
 
-    <!-- Airfield signs: black = where you are, yellow = where you can go -->
-    <header class="signs">
+    <!-- Fixed KD home link and horizontally scrollable airfield signs -->
+    <header class="signs home-signs">
         <nav class="sign-row" aria-label="Main">
-            <a class="sign sign-here" href="#top" aria-label="Kadir Dönmez, back to top"><b>KD</b><span data-here></span></a>
+            <a class="sign sign-here" href="#top" aria-label="Kadir Dönmez, back to top"><b>KD</b></a>
             <div class="sign sign-way">
                 <a href="#about">About</a>
                 <a href="#papers">Publications</a>
@@ -433,7 +433,7 @@
                                 <article class="stop">
                                     <p class="when" data-at="Samsun">Oct 2026 – Mar 2028</p>
                                     <h3>A drone platform that tracks damage in 3D</h3>
-                                    <p class="where">TÜBİTAK 1501, researcher, 9,939,946 TL</p>
+                                    <p class="where">TÜBİTAK 1501, researcher and project idea owner, 9,939,946 TL</p>
                                     <p>Drones with RGB, thermal and LiDAR sensors find surface damage in the hangar and track it over time on a digital twin of the aircraft.</p>
                                     <p class="go"><a href="https://samsun.edu.tr/ogretim-elemanlarimizdan-tubitak-proje-basarisi/" target="_blank" rel="noopener">Project news</a></p>
                                 </article>
@@ -971,7 +971,7 @@
                     <h3>Development of a Drone-Based Damage Detection Platform for Aircraft Maintenance Operations</h3>
                     <p>An AI-powered drone platform with RGB, thermal and LiDAR sensing that detects aircraft surface
                         damage in the hangar and tracks it over time on a 3D digital twin.</p>
-                    <p>Researcher — PI: Mehmet Talha Tınastepe. With Muammer Türkoğlu, Sema Gül, Mehmet Mürsel Uçar, and
+                    <p>Researcher and project idea owner — PI: Mehmet Talha Tınastepe. With Muammer Türkoğlu, Sema Gül, Mehmet Mürsel Uçar, and
                         Alaaddin Bağceçi; advisors Erdem Emin Maraş, Hakan Aygün, and Ömer Osman Dursun. Partners:
                         AEROCODE, ADAPHA, and 3M Havacılık. Oct 2026 – Mar 2028.</p>
                     <div>
@@ -1349,7 +1349,7 @@
 
     <!-- Scripts -->
     <script src="js/airfield.js?v=1"></script>
-    <script src="js/main.js?v=24"></script>
+    <script src="js/main.js?v=26"></script>
 
     <!-- Libraries used only by the local CV generator (js/cv-generator.js) -->
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
