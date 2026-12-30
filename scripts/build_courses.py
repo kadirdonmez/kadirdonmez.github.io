@@ -304,7 +304,7 @@ with open(os.path.join(REPO, "index.html"), encoding="utf-8", newline="") as fh:
     INDEX_RAW = fh.read()
 CRLF = "\r\n" in INDEX_RAW
 FAVICON = re.search(r'<link rel="icon"[^>]*>', INDEX_RAW).group(0)
-CSS_VERSION = "20"
+CSS_VERSION = "27"
 
 
 def edition_labels(c):
@@ -564,6 +564,25 @@ def week_list_item(c, w):
             f'<span class="wk">{w["n"]:02d}</span>{topic}</a></li>')
 
 
+def course_cover(c):
+    trailer = c.get("trailer")
+    poster = c.get("poster") or ("trailer.jpg" if trailer else "")
+    if not poster:
+        return ""
+    folder = f'courses/{c["slug"]}/'
+    title = esc(c["title"])
+    if trailer:
+        duration = esc(trailer["duration"])
+        return f'''
+                    <a class="course-poster" href="{folder}trailer.mp4" aria-label="Play {title} trailer ({duration})">
+                        <img src="{folder}{poster}" alt="" loading="lazy">
+                        <span class="course-play" aria-hidden="true"></span>
+                        <span class="course-duration">{duration}</span>
+                    </a>'''
+    return f'''
+                    <a class="course-poster" href="{folder}" aria-label="Open {title} course materials"><img src="{folder}{poster}" alt="" loading="lazy"></a>'''
+
+
 def course_card(c):
     items = []
     for w in c["weeks"]:
@@ -589,7 +608,7 @@ def course_card(c):
                           f'<span class="wk">{prefix}{i}</span><span lang="tr">{esc(item["title"])}</span>{LOCK}</span></li>')
     facts = "".join(f"<li>{esc(f)}</li>" for f in c["facts"])
     unit = "weeks" if c["weeks"] else "readings"
-    facts = f'<li><strong>{c["open_count"]}</strong> / {c["total_count"]} {unit} open</li>' + facts
+    progress = f'<strong>{c["open_count"]}</strong> / {c["total_count"]} {unit} open'
     groups = [("Weekly topics", items)] if c["weeks"] else []
     if extras:
         summary = f'{c["extras_title"]} · {c["extras_open"]} / {len(extras)} open' if c["weeks"] else "Readings"
@@ -601,23 +620,23 @@ def course_card(c):
                         </ol>
                     </details>''' for summary, entries in groups)
     status_cls = "course-status is-new" if c.get("status_new") else "course-status"
-    poster = c.get("poster") or ("trailer.jpg" if c.get("trailer") else "")
-    cover = (f'''
-                    <a class="course-poster" href="courses/{c["slug"]}/" tabindex="-1" aria-hidden="true"><img src="courses/{c["slug"]}/{poster}" alt="" loading="lazy"></a>'''
-             if poster else "")
-    return f'''                <article class="bento-card course-card" id="course-{c["slug"]}">{cover}
+    return f'''                <article class="bento-card course-card" id="course-{c["slug"]}">{course_cover(c)}
                     <div class="course-card-top">
                         <span class="label">{esc(c["level"])}</span>
                         <span class="{status_cls}">{esc(c["status"])}</span>
                     </div>
                     <h3>{c["title_html"]}</h3>
-                    <p class="course-native">{esc(c["native"])}</p>
-                    <p>{esc(c["lede"])}</p>
-                    <ul class="course-facts">{facts}</ul>
-{details}
+                    <p class="course-progress">{progress}</p>
                     <div class="course-actions">
                         <a class="btn primary" href="courses/{c["slug"]}/">Course materials {ARROW}</a>
                     </div>
+                    <details class="course-weeks course-overview">
+                        <summary>Course overview</summary>
+                        <p class="course-native">{esc(c["native"])}</p>
+                        <p>{esc(c["lede"])}</p>
+                        <ul class="course-facts">{facts}</ul>
+                    </details>
+{details}
                 </article>'''
 
 
@@ -636,6 +655,14 @@ SECTION = f'''    <section id="courses" data-name="Teaching">
             <div class="course-grid">
 {chr(10).join(course_card(c) for c in COURSES)}
             </div>
+
+            <dialog class="trailer-dialog" aria-labelledby="trailer-title">
+                <div class="trailer-head">
+                    <h3 id="trailer-title"></h3>
+                    <button type="button" aria-label="Close trailer">×</button>
+                </div>
+                <video controls playsinline preload="none" aria-labelledby="trailer-title"></video>
+            </dialog>
 
             <div class="bento-card past-courses">
                 <span class="label">Past courses</span>

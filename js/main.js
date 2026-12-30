@@ -645,11 +645,43 @@ function initLinks() {
 }
 
 // ------------------------------------------------------------
+// Course trailers load only after a click. The MP4 link also works without a dialog.
+function initTrailers() {
+    const dialog = $('.trailer-dialog');
+    if (!dialog?.showModal) return;
+    const player = $('video', dialog);
+    const title = $('#trailer-title', dialog);
+    $$('.course-poster[href$=".mp4"]').forEach(link => {
+        link.setAttribute('aria-haspopup', 'dialog');
+        link.addEventListener('click', e => {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+            e.preventDefault();
+            title.textContent = $('h3', link.closest('.course-card')).textContent;
+            const poster = $('img', link);
+            if (poster.naturalHeight) dialog.style.setProperty('--ratio', poster.naturalWidth / poster.naturalHeight);
+            player.poster = poster.src;
+            player.src = link.href;
+            dialog.showModal();
+            player.play().catch(() => { /* Native controls remain available. */ });
+        });
+    });
+    $('button', dialog).addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', e => {
+        if (e.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('close', () => {
+        player.pause();
+        player.removeAttribute('src');
+        player.load();
+    });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     buildNews();
     drawCitations();
     initPublications();
     initProjects();
+    initTrailers();
     initCareer();
     initSigns();
     initTaxiLine();
